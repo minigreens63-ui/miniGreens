@@ -1,0 +1,1252 @@
+{
+  "responseContext": {
+    "serviceTrackingParams": [
+      {
+        "service": "CSI",
+        "params": [
+          {
+            "key": "c",
+            "value": "WEB"
+          },
+          {
+            "key": "cver",
+            "value": "2.20261118.01.00"
+          },
+          {
+            "key": "yt_li",
+            "value": "0"
+          },
+          {
+            "key": "GetLiveChat_rid",
+            "value": "0x97aa05fcb48fde85"
+          }
+        ]
+      },
+      {
+        "service": "GFEEDBACK",
+        "params": [
+          {
+            "key": "logged_in",
+            "value": "0"
+          },
+          {
+            "key": "visitor_data",
+            "value": "CgtDcUVCVnUxYUIzayjC8PrXBjIKCgJJThIEGgAgPkgBYqoCCqcCQ3RvQkNBVVNqQUVCREI2UERKVG0xcHQtU3U3ajNZakhPdkZyYmNsUHNFSWdIQ3ZBd0NvZGxxNThyWi0yRV9aT3o2YUxQMUQ2bDE4c1dISHF5d3dSSVhtRjQ0SjdWQ0hXUmNQdGxMMXdCR3RzdU94WlZQVjdOdDlCcWY2bktIejJvWEhvbkcxaDVrYlVReno5SU1zZzJnelVEcUFUUUtUR3JKY3FqekFMTERLd0dZS2k1V0MzMHFYQm12OE5jcnVHNVlTQWVTZ0ZNa1VCSEZqMWFwNnFDSi1FUFQxVi1JcHlfMkVMaGd3TnM4LXloX2lYQnRmYWlWaFAyWGpRMEZHUy1Dams1THdaTEwwZ3BUQi1OWlFyVlhUelFyaHVaTjNOcnE2NEVBaw%3D%3D"
+          }
+        ]
+      },
+      {
+        "service": "GUIDED_HELP",
+        "params": [
+          {
+            "key": "logged_in",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "service": "ECATCHER",
+        "params": [
+          {
+            "key": "client.version",
+            "value": "2.20261118"
+          },
+          {
+            "key": "client.name",
+            "value": "WEB"
+          }
+        ]
+      }
+    ],
+    "mainAppWebResponseContext": {
+      "loggedOut": true,
+      "trackingParam": "kVAfmPxhojaR7iPh3xbOXdVOjSS_K0b5TgP-HMTl_gWKkdLp3xPGYzIZ3evW7APac10ZbpiBwOcC069TnuslLKPQSTS"
+    },
+    "responseId": "IhMInNPr7tWTmAMVygy3AB28YzW1",
+    "webResponseContextExtensionData": {
+      "webResponseContextPreloadData": {
+        "preloadMessageNames": [
+          "liveChatContinuation",
+          "liveChatTextMessageRenderer",
+          "interactivityWidgetRenderer",
+          "giftAttributionItemViewModel",
+          "avatarViewModel",
+          "elementRenderer",
+          "giftMessageViewModel"
+        ]
+      },
+      "hasDecorated": true
+    }
+  },
+  "continuationContents": {
+    "liveChatContinuation": {
+      "continuations": [
+        {
+          "timedContinuationData": {
+            "timeoutMs": 5215,
+            "continuation": "0ofMyAOLAxp2Q2lrcUp3b1lWVU5YYzBSR1kwbG9XVEpFUW1relIwSTFkWGxyUjFoQkVndHhVM2x2TldRdFpGWjZRUm9sNnFqZHVRRWZDZ3R4VTNsdk5XUXRaRlo2UVVvUU1HZGpTa05STkVKWlIyTnNSMTh4YXlBQk1BQSUzRCj4y4bu1ZOYAzAAQAFKzAEIABgAIABKCggBEAAYACAAMABQv5r-utOTmANYBHgAogECGgCqAQwQABoAIgAqBAgAEACwAQDAAQDIAb-a_rrTk5gD4gEMCMfw-tcGEOrwhsEB6AEA-AEAiAIAkAIAmgIMCMf1-tcGEJj-stcB2AIA4gIAiAMAqAMBuAMBwAMB0AMB4gNHCAEQBhgEIAAoAjADOjlMaXZlQ2hhdFN0cmVhbWluZ0Nvbm5lY3Rpb25MZW5ndGhMYXVuY2g6OkxhdW5jaEV4cGVyaW1lbnRQ5sq17tWTmANY_Ye7i8aNmAOCAQYIBBgBMACIAQCgAaOM7O7Vk5gDsgEAugECCAXQAcv1-tcG",
+            "clickTrackingParams": "CAEQl98BIhMInNPr7tWTmAMVygy3AB28YzW1ygEEFgDTfA=="
+          }
+        }
+      ],
+      "actions": [
+        {
+          "clickTrackingParams": "CAEQl98BIhMInNPr7tWTmAMVygy3AB28YzW1ygEEFgDTfA==",
+          "addChatItemAction": {
+            "item": {
+              "liveChatTextMessageRenderer": {
+                "message": {
+                  "runs": [
+                    {
+                      "text": "Love u from Cambodia "
+                    },
+                    {
+                      "emoji": {
+                        "emojiId": "🇰🇭",
+                        "image": {
+                          "thumbnails": [
+                            {
+                              "url": "https://fonts.gstatic.com/s/e/notoemoji/15.1/1f1f0_1f1ed/72.png"
+                            }
+                          ],
+                          "accessibility": {
+                            "accessibilityData": {
+                              "label": "🇰🇭"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "text": " "
+                    }
+                  ]
+                },
+                "authorName": {
+                  "simpleText": "@phannvichea-15"
+                },
+                "authorPhoto": {
+                  "thumbnails": [
+                    {
+                      "url": "https://yt4.ggpht.com/okDJW8NEzyKpfmli-bvJqelFeWE8mdmvSVdLcMzKwpUHbfujwcnsSxc6SkLVzcPe2EdTqwmkwDw=s32-c-k-c0x00ffffff-no-rj",
+                      "width": 32,
+                      "height": 32
+                    },
+                    {
+                      "url": "https://yt4.ggpht.com/okDJW8NEzyKpfmli-bvJqelFeWE8mdmvSVdLcMzKwpUHbfujwcnsSxc6SkLVzcPe2EdTqwmkwDw=s64-c-k-c0x00ffffff-no-rj",
+                      "width": 64,
+                      "height": 64
+                    }
+                  ]
+                },
+                "contextMenuEndpoint": {
+                  "clickTrackingParams": "CAEQl98BIhMInNPr7tWTmAMVygy3AB28YzW1ygEEFgDTfA==",
+                  "commandMetadata": {
+                    "webCommandMetadata": {
+                      "ignoreNavigation": true
+                    }
+                  },
+                  "liveChatItemContextMenuEndpoint": {
+                    "params": "Q2g0S0hBb2FRMHhJTFhSUGRsWnJOV2RFUm1aS1pWUkJaMlJ6TW1OaVFXY2FLU29uQ2hoVlExZHpSRVpqU1doWk1rUkNhVE5IUWpWMWVXdEhXRUVTQzNGVGVXODFaQzFrVm5wQklBRW9CRElhQ2hoVlEzZFNVRzg0V2pWRlpFWnZZamhQWjNCT1IwZ3hNMUU0QWtnQVVBRSUzRA=="
+                  }
+                },
+                "id": "ChwKGkNMSC10T3ZWazVnREZmSmVUQWdkczJjYkFn",
+                "timestampUsec": "1795078853840498",
+                "authorExternalChannelId": "UCwRPo8Z5EdFob8OgpNGH13Q",
+                "contextMenuAccessibility": {
+                  "accessibilityData": {
+                    "label": "Chat actions"
+                  }
+                },
+                "trackingParams": "CAEQl98BIhMInNPr7tWTmAMVygy3AB28YzW1"
+              }
+            },
+            "clientId": "CLH-tOvVk5gDFfJeTAgds2cbAg"
+          }
+        },
+        {
+          "clickTrackingParams": "CAEQl98BIhMInNPr7tWTmAMVygy3AB28YzW1ygEEFgDTfA==",
+          "addChatItemAction": {
+            "item": {
+              "liveChatTextMessageRenderer": {
+                "message": {
+                  "runs": [
+                    {
+                      "text": "lambo is behind u"
+                    }
+                  ]
+                },
+                "authorName": {
+                  "simpleText": "@jaiteja-h2p"
+                },
+                "authorPhoto": {
+                  "thumbnails": [
+                    {
+                      "url": "https://yt4.ggpht.com/ytc/AIdro_kHG4dkmUEUMTVF9yscSHBSzugKAZzFufP6v7Iez7PMCwbg5AQjv5OrtfSZI_72r078Zg=s32-c-k-c0x00ffffff-no-rj",
+                      "width": 32,
+                      "height": 32
+                    },
+                    {
+                      "url": "https://yt4.ggpht.com/ytc/AIdro_kHG4dkmUEUMTVF9yscSHBSzugKAZzFufP6v7Iez7PMCwbg5AQjv5OrtfSZI_72r078Zg=s64-c-k-c0x00ffffff-no-rj",
+                      "width": 64,
+                      "height": 64
+                    }
+                  ]
+                },
+                "contextMenuEndpoint": {
+                  "clickTrackingParams": "CAEQl98BIhMInNPr7tWTmAMVygy3AB28YzW1ygEEFgDTfA==",
+                  "commandMetadata": {
+                    "webCommandMetadata": {
+                      "ignoreNavigation": true
+                    }
+                  },
+                  "liveChatItemContextMenuEndpoint": {
+                    "params": "Q2g0S0hBb2FRMGxUV0hSMWRsWnJOV2RFUmxkMlNEVjNUV1F3TVVVM1JrRWFLU29uQ2hoVlExZHpSRVpqU1doWk1rUkNhVE5IUWpWMWVXdEhXRUVTQzNGVGVXODFaQzFrVm5wQklBRW9CRElhQ2hoVlExSnpaWGhFUzJwVFQxQk5jRE5KWHpZMGIzZDZSMUU0QWtnQVVBRSUzRA=="
+                  }
+                },
+                "id": "ChwKGkNJU1h0dXZWazVnREZXdkg1d01kMDFFN0ZB",
+                "timestampUsec": "1795078853860359",
+                "authorExternalChannelId": "UCRsexDKjSOPMp3I_64owzGQ",
+                "contextMenuAccessibility": {
+                  "accessibilityData": {
+                    "label": "Chat actions"
+                  }
+                },
+                "trackingParams": "CAEQl98BIhMInNPr7tWTmAMVygy3AB28YzW1"
+              }
+            },
+            "clientId": "CISXtuvVk5gDFWvH5wMd01E7FA"
+          }
+        },
+        {
+          "clickTrackingParams": "CAEQl98BIhMInNPr7tWTmAMVygy3AB28YzW1ygEEFgDTfA==",
+          "addChatItemAction": {
+            "item": {
+              "liveChatTextMessageRenderer": {
+                "message": {
+                  "runs": [
+                    {
+                      "emoji": {
+                        "emojiId": "😂",
+                        "shortcuts": [
+                          ":face_with_tears_of_joy:",
+                          ":joy:"
+                        ],
+                        "searchTerms": [
+                          "face",
+                          "with",
+                          "tears",
+                          "of",
+                          "joy"
+                        ],
+                        "image": {
+                          "thumbnails": [
+                            {
+                              "url": "https://fonts.gstatic.com/s/e/notoemoji/15.1/1f602/72.png"
+                            }
+                          ],
+                          "accessibility": {
+                            "accessibilityData": {
+                              "label": "😂"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                },
+                "authorName": {
+                  "simpleText": "@Nashfam256"
+                },
+                "authorPhoto": {
+                  "thumbnails": [
+                    {
+                      "url": "https://yt4.ggpht.com/MlOQ5or7kuZLZclx3KuV7xzhnuLdfPw7nSnwBAoZtK5R8YUaHtJ8IG8mrRmXoSyfK3kMftTi=s32-c-k-c0x00ffffff-no-rj",
+                      "width": 32,
+                      "height": 32
+                    },
+                    {
+                      "url": "https://yt4.ggpht.com/MlOQ5or7kuZLZclx3KuV7xzhnuLdfPw7nSnwBAoZtK5R8YUaHtJ8IG8mrRmXoSyfK3kMftTi=s64-c-k-c0x00ffffff-no-rj",
+                      "width": 64,
+                      "height": 64
+                    }
+                  ]
+                },
+                "contextMenuEndpoint": {
+                  "clickTrackingParams": "CAEQl98BIhMInNPr7tWTmAMVygy3AB28YzW1ygEEFgDTfA==",
+                  "commandMetadata": {
+                    "webCommandMetadata": {
+                      "ignoreNavigation": true
+                    }
+                  },
+                  "liveChatItemContextMenuEndpoint": {
+                    "params": "Q2g0S0hBb2FRMDF5VVRZdGRsWnJOV2RFUmxwM0xYSlJXV1JQTUhOblNrRWFLU29uQ2hoVlExZHpSRVpqU1doWk1rUkNhVE5IUWpWMWVXdEhXRUVTQzNGVGVXODFaQzFrVm5wQklBRW9CRElhQ2hoVlEyUndkMDgzTVRkTE0xUXhhakZsVGtSRE1XaDVlRUU0QWtnQVVBRSUzRA=="
+                  }
+                },
+                "id": "ChwKGkNNclE2LXZWazVnREZady1yUVlkTzBzZ0pB",
+                "timestampUsec": "1795078854736121",
+                "authorExternalChannelId": "UCdpwO717K3T1j1eNDC1hyxA",
+                "contextMenuAccessibility": {
+                  "accessibilityData": {
+                    "label": "Chat actions"
+                  }
+                },
+                "trackingParams": "CAEQl98BIhMInNPr7tWTmAMVygy3AB28YzW1"
+              }
+            },
+            "clientId": "CMrQ6-vVk5gDFZw-rQYdO0sgJA"
+          }
+        },
+        {
+          "clickTrackingParams": "CAEQl98BIhMInNPr7tWTmAMVygy3AB28YzW1ygEEFgDTfA==",
+          "addChatItemAction": {
+            "item": {
+              "liveChatTextMessageRenderer": {
+                "message": {
+                  "runs": [
+                    {
+                      "text": "W"
+                    }
+                  ]
+                },
+                "authorName": {
+                  "simpleText": "@me0nin0"
+                },
+                "authorPhoto": {
+                  "thumbnails": [
+                    {
+                      "url": "https://yt4.ggpht.com/lS6CCZhA3lqbN5BfmizgfSdL8Q1gRR6Xg2O3jKQSY46QIRHyEznPrAk6DcibvGBoRml39pgKut0=s32-c-k-c0x00ffffff-no-rj",
+                      "width": 32,
+                      "height": 32
+                    },
+                    {
+                      "url": "https://yt4.ggpht.com/lS6CCZhA3lqbN5BfmizgfSdL8Q1gRR6Xg2O3jKQSY46QIRHyEznPrAk6DcibvGBoRml39pgKut0=s64-c-k-c0x00ffffff-no-rj",
+                      "width": 64,
+                      "height": 64
+                    }
+                  ]
+                },
+                "contextMenuEndpoint": {
+                  "clickTrackingParams": "CAEQl98BIhMInNPr7tWTmAMVygy3AB28YzW1ygEEFgDTfA==",
+                  "commandMetadata": {
+                    "webCommandMetadata": {
+                      "ignoreNavigation": true
+                    }
+                  },
+                  "liveChatItemContextMenuEndpoint": {
+                    "params": "Q2g0S0hBb2FRMDF4TmkxMWRsWnJOV2RFUm1SdlgzSlJXV1JxU1dOU1QzY2FLU29uQ2hoVlExZHpSRVpqU1doWk1rUkNhVE5IUWpWMWVXdEhXRUVTQzNGVGVXODFaQzFrVm5wQklBRW9CRElhQ2hoVlEwRllhVVI1VDNVMVN6ZDZXSFIwZDJKS1ZpMWtVbEU0QWtnQVVBRSUzRA=="
+                  }
+                },
+                "id": "ChwKGkNNcTYtdXZWazVnREZkb19yUVlkakljUk93",
+                "timestampUsec": "1795078854986501",
+                "authorExternalChannelId": "UCAXiDyOu5K7zXttwbJV-dRQ",
+                "contextMenuAccessibility": {
+                  "accessibilityData": {
+                    "label": "Chat actions"
+                  }
+                },
+                "trackingParams": "CAEQl98BIhMInNPr7tWTmAMVygy3AB28YzW1"
+              }
+            },
+            "clientId": "CMq6-uvVk5gDFdo_rQYdjIcROw"
+          }
+        },
+        {
+          "clickTrackingParams": "CAEQl98BIhMInNPr7tWTmAMVygy3AB28YzW1ygEEFgDTfA==",
+          "addChatItemAction": {
+            "item": {
+              "liveChatTextMessageRenderer": {
+                "message": {
+                  "runs": [
+                    {
+                      "text": "W"
+                    }
+                  ]
+                },
+                "authorName": {
+                  "simpleText": "@me0nin0"
+                },
+                "authorPhoto": {
+                  "thumbnails": [
+                    {
+                      "url": "https://yt4.ggpht.com/lS6CCZhA3lqbN5BfmizgfSdL8Q1gRR6Xg2O3jKQSY46QIRHyEznPrAk6DcibvGBoRml39pgKut0=s32-c-k-c0x00ffffff-no-rj",
+                      "width": 32,
+                      "height": 32
+                    },
+                    {
+                      "url": "https://yt4.ggpht.com/lS6CCZhA3lqbN5BfmizgfSdL8Q1gRR6Xg2O3jKQSY46QIRHyEznPrAk6DcibvGBoRml39pgKut0=s64-c-k-c0x00ffffff-no-rj",
+                      "width": 64,
+                      "height": 64
+                    }
+                  ]
+                },
+                "contextMenuEndpoint": {
+                  "clickTrackingParams": "CAEQl98BIhMInNPr7tWTmAMVygy3AB28YzW1ygEEFgDTfA==",
+                  "commandMetadata": {
+                    "webCommandMetadata": {
+                      "ignoreNavigation": true
+                    }
+                  },
+                  "liveChatItemContextMenuEndpoint": {
+                    "params": "Q2g0S0hBb2FRMGxYTVdobGVsWnJOV2RFUm1JM1NIZG5VV1JCVkUxQ1NYY2FLU29uQ2hoVlExZHpSRVpqU1doWk1rUkNhVE5IUWpWMWVXdEhXRUVTQzNGVGVXODFaQzFrVm5wQklBRW9CRElhQ2hoVlEwRllhVVI1VDNVMVN6ZDZXSFIwZDJKS1ZpMWtVbEU0QWtnQVVBRSUzRA=="
+                  }
+                },
+                "id": "ChwKGkNJVzFoZXpWazVnREZiN0h3Z1FkQVRNQkl3",
+                "timestampUsec": "1795078855157675",
+                "authorExternalChannelId": "UCAXiDyOu5K7zXttwbJV-dRQ",
+                "contextMenuAccessibility": {
+                  "accessibilityData": {
+                    "label": "Chat actions"
+                  }
+                },
+                "trackingParams": "CAEQl98BIhMInNPr7tWTmAMVygy3AB28YzW1"
+              }
+            },
+            "clientId": "CIW1hezVk5gDFb7HwgQdATMBIw"
+          }
+        },
+        {
+          "clickTrackingParams": "CAEQl98BIhMInNPr7tWTmAMVygy3AB28YzW1ygEEFgDTfA==",
+          "addChatItemAction": {
+            "item": {
+              "liveChatTextMessageRenderer": {
+                "message": {
+                  "runs": [
+                    {
+                      "text": "sleep"
+                    }
+                  ]
+                },
+                "authorName": {
+                  "simpleText": "@shahzainmuhammed-t6r"
+                },
+                "authorPhoto": {
+                  "thumbnails": [
+                    {
+                      "url": "https://yt4.ggpht.com/_jcqL6Xy6ga5o7Wkr-VTcqpWFiNzR19IZWy8ZzlNOrmF2ADA2X1ubM3fryFXUlFGbImqtgMNpg=s32-c-k-c0x00ffffff-no-rj",
+                      "width": 32,
+                      "height": 32
+                    },
+                    {
+                      "url": "https://yt4.ggpht.com/_jcqL6Xy6ga5o7Wkr-VTcqpWFiNzR19IZWy8ZzlNOrmF2ADA2X1ubM3fryFXUlFGbImqtgMNpg=s64-c-k-c0x00ffffff-no-rj",
+                      "width": 64,
+                      "height": 64
+                    }
+                  ]
+                },
+                "contextMenuEndpoint": {
+                  "clickTrackingParams": "CAEQl98BIhMInNPr7tWTmAMVygy3AB28YzW1ygEEFgDTfA==",
+                  "commandMetadata": {
+                    "webCommandMetadata": {
+                      "ignoreNavigation": true
+                    }
+                  },
+                  "liveChatItemContextMenuEndpoint": {
+                    "params": "Q2g0S0hBb2FRMHh5WWw5bGRsWnJOV2RFUmxOak1qRm5RV1JvYURRM0xXY2FLU29uQ2hoVlExZHpSRVpqU1doWk1rUkNhVE5IUWpWMWVXdEhXRUVTQzNGVGVXODFaQzFrVm5wQklBRW9CRElhQ2hoVlExZFRRVEZOZERGS1NERXRiV1JwZUhCR1ExUnNPSGM0QWtnQVVBRSUzRA=="
+                  }
+                },
+                "id": "ChwKGkNMcmJfZXZWazVnREZTYzIxZ0FkaGg0Ny1n",
+                "timestampUsec": "1795078855042384",
+                "authorExternalChannelId": "UCWSA1Mt1JH1-mdixpFCTl8w",
+                "contextMenuAccessibility": {
+                  "accessibilityData": {
+                    "label": "Chat actions"
+                  }
+                },
+                "trackingParams": "CAEQl98BIhMInNPr7tWTmAMVygy3AB28YzW1"
+              }
+            },
+            "clientId": "CLrb_evVk5gDFSc21gAdhh47-g"
+          }
+        },
+        {
+          "clickTrackingParams": "CAEQl98BIhMInNPr7tWTmAMVygy3AB28YzW1ygEEFgDTfA==",
+          "addChatItemAction": {
+            "item": {
+              "liveChatTextMessageRenderer": {
+                "message": {
+                  "runs": [
+                    {
+                      "text": "w"
+                    }
+                  ]
+                },
+                "authorName": {
+                  "simpleText": "@ellisnwokedi2013"
+                },
+                "authorPhoto": {
+                  "thumbnails": [
+                    {
+                      "url": "https://yt4.ggpht.com/GTQw9w4Nx6W2iQRVHG5pupOeyPmNzlk3rinUCtskQbkg2f1eqdSSeIdTeGMKKTnPfU3_Txaokg=s32-c-k-c0x00ffffff-no-rj",
+                      "width": 32,
+                      "height": 32
+                    },
+                    {
+                      "url": "https://yt4.ggpht.com/GTQw9w4Nx6W2iQRVHG5pupOeyPmNzlk3rinUCtskQbkg2f1eqdSSeIdTeGMKKTnPfU3_Txaokg=s64-c-k-c0x00ffffff-no-rj",
+                      "width": 64,
+                      "height": 64
+                    }
+                  ]
+                },
+                "contextMenuEndpoint": {
+                  "clickTrackingParams": "CAEQl98BIhMInNPr7tWTmAMVygy3AB28YzW1ygEEFgDTfA==",
+                  "commandMetadata": {
+                    "webCommandMetadata": {
+                      "ignoreNavigation": true
+                    }
+                  },
+                  "liveChatItemContextMenuEndpoint": {
+                    "params": "Q2g0S0hBb2FRMUJMV21wbGVsWnJOV2RFUm1SV1RYRjNTV1E0T1c5UU1WRWFLU29uQ2hoVlExZHpSRVpqU1doWk1rUkNhVE5IUWpWMWVXdEhXRUVTQzNGVGVXODFaQzFrVm5wQklBRW9CRElhQ2hoVlEwb3RZelZWVWpKcmVYRkdNVWhEU1VZemRVdG9XbmM0QWtnQVVBRSUzRA=="
+                  }
+                },
+                "id": "ChwKGkNQS1pqZXpWazVnREZkVk1xd0lkODlvUDFR",
+                "timestampUsec": "1795078855287286",
+                "authorExternalChannelId": "UCJ-c5UR2kyqF1HCIF3uKhZw",
+                "contextMenuAccessibility": {
+                  "accessibilityData": {
+                    "label": "Chat actions"
+                  }
+                },
+                "trackingParams": "CAEQl98BIhMInNPr7tWTmAMVygy3AB28YzW1"
+              }
+            },
+            "clientId": "CPKZjezVk5gDFdVMqwId89oP1Q"
+          }
+        },
+        {
+          "clickTrackingParams": "CAEQl98BIhMInNPr7tWTmAMVygy3AB28YzW1ygEEFgDTfA==",
+          "addChatItemAction": {
+            "item": {
+              "liveChatTextMessageRenderer": {
+                "message": {
+                  "runs": [
+                    {
+                      "text": "w"
+                    }
+                  ]
+                },
+                "authorName": {
+                  "simpleText": "@ellisnwokedi2013"
+                },
+                "authorPhoto": {
+                  "thumbnails": [
+                    {
+                      "url": "https://yt4.ggpht.com/GTQw9w4Nx6W2iQRVHG5pupOeyPmNzlk3rinUCtskQbkg2f1eqdSSeIdTeGMKKTnPfU3_Txaokg=s32-c-k-c0x00ffffff-no-rj",
+                      "width": 32,
+                      "height": 32
+                    },
+                    {
+                      "url": "https://yt4.ggpht.com/GTQw9w4Nx6W2iQRVHG5pupOeyPmNzlk3rinUCtskQbkg2f1eqdSSeIdTeGMKKTnPfU3_Txaokg=s64-c-k-c0x00ffffff-no-rj",
+                      "width": 64,
+                      "height": 64
+                    }
+                  ]
+                },
+                "contextMenuEndpoint": {
+                  "clickTrackingParams": "CAEQl98BIhMInNPr7tWTmAMVygy3AB28YzW1ygEEFgDTfA==",
+                  "commandMetadata": {
+                    "webCommandMetadata": {
+                      "ignoreNavigation": true
+                    }
+                  },
+                  "liveChatItemContextMenuEndpoint": {
+                    "params": "Q2g0S0hBb2FRMDU2Ym0xMWVsWnJOV2RFUmxkQ1NIRjNTV1JsUXpRNVRtY2FLU29uQ2hoVlExZHpSRVpqU1doWk1rUkNhVE5IUWpWMWVXdEhXRUVTQzNGVGVXODFaQzFrVm5wQklBRW9CRElhQ2hoVlEwb3RZelZWVWpKcmVYRkdNVWhEU1VZemRVdG9XbmM0QWtnQVVBRSUzRA=="
+                  }
+                },
+                "id": "ChwKGkNOem5tdXpWazVnREZXQkhxd0lkZUM0OU5n",
+                "timestampUsec": "1795078855509240",
+                "authorExternalChannelId": "UCJ-c5UR2kyqF1HCIF3uKhZw",
+                "contextMenuAccessibility": {
+                  "accessibilityData": {
+                    "label": "Chat actions"
+                  }
+                },
+                "trackingParams": "CAEQl98BIhMInNPr7tWTmAMVygy3AB28YzW1"
+              }
+            },
+            "clientId": "CNznmuzVk5gDFWBHqwIdeC49Ng"
+          }
+        },
+        {
+          "clickTrackingParams": "CAEQl98BIhMInNPr7tWTmAMVygy3AB28YzW1ygEEFgDTfA==",
+          "addChatItemAction": {
+            "item": {
+              "liveChatTextMessageRenderer": {
+                "message": {
+                  "runs": [
+                    {
+                      "text": "w"
+                    }
+                  ]
+                },
+                "authorName": {
+                  "simpleText": "@ellisnwokedi2013"
+                },
+                "authorPhoto": {
+                  "thumbnails": [
+                    {
+                      "url": "https://yt4.ggpht.com/GTQw9w4Nx6W2iQRVHG5pupOeyPmNzlk3rinUCtskQbkg2f1eqdSSeIdTeGMKKTnPfU3_Txaokg=s32-c-k-c0x00ffffff-no-rj",
+                      "width": 32,
+                      "height": 32
+                    },
+                    {
+                      "url": "https://yt4.ggpht.com/GTQw9w4Nx6W2iQRVHG5pupOeyPmNzlk3rinUCtskQbkg2f1eqdSSeIdTeGMKKTnPfU3_Txaokg=s64-c-k-c0x00ffffff-no-rj",
+                      "width": 64,
+                      "height": 64
+                    }
+                  ]
+                },
+                "contextMenuEndpoint": {
+                  "clickTrackingParams": "CAEQl98BIhMInNPr7tWTmAMVygy3AB28YzW1ygEEFgDTfA==",
+                  "commandMetadata": {
+                    "webCommandMetadata": {
+                      "ignoreNavigation": true
+                    }
+                  },
+                  "liveChatItemContextMenuEndpoint": {
+                    "params": "Q2g0S0hBb2FRMDF4ZDNobGVsWnJOV2RFUmxSbFNVeFJhMlJOZVZWclRrRWFLU29uQ2hoVlExZHpSRVpqU1doWk1rUkNhVE5IUWpWMWVXdEhXRUVTQzNGVGVXODFaQzFrVm5wQklBRW9CRElhQ2hoVlEwb3RZelZWVWpKcmVYRkdNVWhEU1VZemRVdG9XbmM0QWtnQVVBRSUzRA=="
+                  }
+                },
+                "id": "ChwKGkNNcXd4ZXpWazVnREZUZUlMUWtkTXlVa05B",
+                "timestampUsec": "1795078856206255",
+                "authorExternalChannelId": "UCJ-c5UR2kyqF1HCIF3uKhZw",
+                "contextMenuAccessibility": {
+                  "accessibilityData": {
+                    "label": "Chat actions"
+                  }
+                },
+                "trackingParams": "CAEQl98BIhMInNPr7tWTmAMVygy3AB28YzW1"
+              }
+            },
+            "clientId": "CMqwxezVk5gDFTeILQkdMyUkNA"
+          }
+        },
+        {
+          "clickTrackingParams": "CAEQl98BIhMInNPr7tWTmAMVygy3AB28YzW1ygEEFgDTfA==",
+          "addChatItemAction": {
+            "item": {
+              "liveChatTextMessageRenderer": {
+                "message": {
+                  "runs": [
+                    {
+                      "text": "w"
+                    }
+                  ]
+                },
+                "authorName": {
+                  "simpleText": "@JaySt-r2c"
+                },
+                "authorPhoto": {
+                  "thumbnails": [
+                    {
+                      "url": "https://yt4.ggpht.com/ytc/AIdro_mZTaHB_dUrjdxVPzWHPSBBiQ8yLcuryhd4EkW86K1c1ICS_z_qpEkyUfbcf4p_XGWlCw=s32-c-k-c0x00ffffff-no-rj",
+                      "width": 32,
+                      "height": 32
+                    },
+                    {
+                      "url": "https://yt4.ggpht.com/ytc/AIdro_mZTaHB_dUrjdxVPzWHPSBBiQ8yLcuryhd4EkW86K1c1ICS_z_qpEkyUfbcf4p_XGWlCw=s64-c-k-c0x00ffffff-no-rj",
+                      "width": 64,
+                      "height": 64
+                    }
+                  ]
+                },
+                "contextMenuEndpoint": {
+                  "clickTrackingParams": "CAEQl98BIhMInNPr7tWTmAMVygy3AB28YzW1ygEEFgDTfA==",
+                  "commandMetadata": {
+                    "webCommandMetadata": {
+                      "ignoreNavigation": true
+                    }
+                  },
+                  "liveChatItemContextMenuEndpoint": {
+                    "params": "Q2g0S0hBb2FRMHRQYWpNdGVsWnJOV2RFUmxKUlZERm5RV1IyZVZrNE9YY2FLU29uQ2hoVlExZHpSRVpqU1doWk1rUkNhVE5IUWpWMWVXdEhXRUVTQzNGVGVXODFaQzFrVm5wQklBRW9CRElhQ2hoVlExVXdSMlZSY1dSRWFrczBVWHBtVkY5MlJUQnBNSGM0QWtnQVVBRSUzRA=="
+                  }
+                },
+                "id": "ChwKGkNLT2ozLXpWazVnREZSUVQxZ0FkdnlZODl3",
+                "timestampUsec": "1795078856630608",
+                "authorExternalChannelId": "UCU0GeQqdDjK4QzfT_vE0i0w",
+                "contextMenuAccessibility": {
+                  "accessibilityData": {
+                    "label": "Chat actions"
+                  }
+                },
+                "trackingParams": "CAEQl98BIhMInNPr7tWTmAMVygy3AB28YzW1"
+              }
+            },
+            "clientId": "CKOj3-zVk5gDFRQT1gAdvyY89w"
+          }
+        },
+        {
+          "clickTrackingParams": "CAEQl98BIhMInNPr7tWTmAMVygy3AB28YzW1ygEEFgDTfA==",
+          "addChatItemAction": {
+            "item": {
+              "liveChatTextMessageRenderer": {
+                "message": {
+                  "runs": [
+                    {
+                      "text": "noo"
+                    }
+                  ]
+                },
+                "authorName": {
+                  "simpleText": "@DJTRFATİH_42"
+                },
+                "authorPhoto": {
+                  "thumbnails": [
+                    {
+                      "url": "https://yt4.ggpht.com/gruck9pOhG8nBOplEbKS_lCq5ecp9Txig18qgoHjrlDZyXs2p5s3d7vWZbCV9BnMRtHM9NERlQ=s32-c-k-c0x00ffffff-no-rj",
+                      "width": 32,
+                      "height": 32
+                    },
+                    {
+                      "url": "https://yt4.ggpht.com/gruck9pOhG8nBOplEbKS_lCq5ecp9Txig18qgoHjrlDZyXs2p5s3d7vWZbCV9BnMRtHM9NERlQ=s64-c-k-c0x00ffffff-no-rj",
+                      "width": 64,
+                      "height": 64
+                    }
+                  ]
+                },
+                "contextMenuEndpoint": {
+                  "clickTrackingParams": "CAEQl98BIhMInNPr7tWTmAMVygy3AB28YzW1ygEEFgDTfA==",
+                  "commandMetadata": {
+                    "webCommandMetadata": {
+                      "ignoreNavigation": true
+                    }
+                  },
+                  "liveChatItemContextMenuEndpoint": {
+                    "params": "Q2g0S0hBb2FRMHBJYnpNdGVsWnJOV2RFUmxKUlZERm5RV1IyZVZrNE9YY2FLU29uQ2hoVlExZHpSRVpqU1doWk1rUkNhVE5IUWpWMWVXdEhXRUVTQzNGVGVXODFaQzFrVm5wQklBRW9CRElhQ2hoVlEzZHNNbFZ3VTFnelFtcG9aekpsYmt4cE16RlFjWGM0QWtnQVVBRSUzRA=="
+                  }
+                },
+                "id": "ChwKGkNKSG8zLXpWazVnREZSUVQxZ0FkdnlZODl3",
+                "timestampUsec": "1795078856639092",
+                "authorExternalChannelId": "UCwl2UpSX3Bjhg2enLi31Pqw",
+                "contextMenuAccessibility": {
+                  "accessibilityData": {
+                    "label": "Chat actions"
+                  }
+                },
+                "trackingParams": "CAEQl98BIhMInNPr7tWTmAMVygy3AB28YzW1"
+              }
+            },
+            "clientId": "CJHo3-zVk5gDFRQT1gAdvyY89w"
+          }
+        },
+        {
+          "clickTrackingParams": "CAEQl98BIhMInNPr7tWTmAMVygy3AB28YzW1ygEEFgDTfA==",
+          "removeChatItemAction": {
+            "targetItemId": "ChwKGkNKX3F4dXZWazVnREZWcUlMUWtkRDFBZ2tB"
+          }
+        },
+        {
+          "clickTrackingParams": "CAEQl98BIhMInNPr7tWTmAMVygy3AB28YzW1ygEEFgDTfA==",
+          "addChatItemAction": {
+            "item": {
+              "liveChatTextMessageRenderer": {
+                "message": {
+                  "runs": [
+                    {
+                      "text": "W MESSI"
+                    }
+                  ]
+                },
+                "authorName": {
+                  "simpleText": "@rockaway920"
+                },
+                "authorPhoto": {
+                  "thumbnails": [
+                    {
+                      "url": "https://yt4.ggpht.com/d6Xtlov4KpLdh0AFv6Ddp5KnNlDTPntk0kbtkzJZQJAuEpP6mViAEoCJ0E8zp8mym_h5AXzLsgI=s32-c-k-c0x00ffffff-no-rj",
+                      "width": 32,
+                      "height": 32
+                    },
+                    {
+                      "url": "https://yt4.ggpht.com/d6Xtlov4KpLdh0AFv6Ddp5KnNlDTPntk0kbtkzJZQJAuEpP6mViAEoCJ0E8zp8mym_h5AXzLsgI=s64-c-k-c0x00ffffff-no-rj",
+                      "width": 64,
+                      "height": 64
+                    }
+                  ]
+                },
+                "contextMenuEndpoint": {
+                  "clickTrackingParams": "CAEQl98BIhMInNPr7tWTmAMVygy3AB28YzW1ygEEFgDTfA==",
+                  "commandMetadata": {
+                    "webCommandMetadata": {
+                      "ignoreNavigation": true
+                    }
+                  },
+                  "liveChatItemContextMenuEndpoint": {
+                    "params": "Q2g0S0hBb2FRMHRmV2pRdGVsWnJOV2RFUmxNNU4xUkJaMlJ0WHpoRFlVRWFLU29uQ2hoVlExZHpSRVpqU1doWk1rUkNhVE5IUWpWMWVXdEhXRUVTQzNGVGVXODFaQzFrVm5wQklBRW9CRElhQ2hoVlF6UlJXVGcyYW5CMGJEaElRbTVJVDNneFQybHdTMUU0QWtnQVVBRSUzRA=="
+                  }
+                },
+                "id": "ChwKGkNLX1o0LXpWazVnREZTOTdUQWdkbV84Q2FB",
+                "timestampUsec": "1795078856702973",
+                "authorExternalChannelId": "UC4QY86jptl8HBnHOx1OipKQ",
+                "contextMenuAccessibility": {
+                  "accessibilityData": {
+                    "label": "Chat actions"
+                  }
+                },
+                "trackingParams": "CAEQl98BIhMInNPr7tWTmAMVygy3AB28YzW1"
+              }
+            },
+            "clientId": "CK_Z4-zVk5gDFS97TAgdm_8CaA"
+          }
+        },
+        {
+          "clickTrackingParams": "CAEQl98BIhMInNPr7tWTmAMVygy3AB28YzW1ygEEFgDTfA==",
+          "updateOrAddInteractivityWidgetAction": {
+            "widgetRenderer": {
+              "interactivityWidgetRenderer": {
+                "id": "UgwB1We8qkI1tK3f5Dd4AaABDqgBpueKhgI",
+                "position": {
+                  "width": "INTERACTIVITY_WIDGET_LAYOUT_CONSTRAINT_WRAP_CONTENT",
+                  "height": "INTERACTIVITY_WIDGET_LAYOUT_CONSTRAINT_WRAP_CONTENT",
+                  "specialPlacement": "SPECIAL_PLACEMENT_BELOW_ANCHOR_START_ALIGNED"
+                },
+                "timeoutMs": 3000,
+                "enterAnimation": "INTERACTIVITY_WIDGET_ANIMATION_TYPE_SLIDE_DOWN_AND_FADE_IN_CLIPPED",
+                "exitAnimation": "INTERACTIVITY_WIDGET_ANIMATION_TYPE_SLIDE_UP_AND_FADE_OUT",
+                "content": {
+                  "giftAttributionItemViewModel": {
+                    "id": "UgwB1We8qkI1tK3f5Dd4AaABDqgBpueKhgI",
+                    "authorAvatar": {
+                      "avatarViewModel": {
+                        "image": {
+                          "sources": [
+                            {
+                              "url": "https://yt4.ggpht.com/EF_-gRFaOuYkBgvqIUbUgwTOYeLaHZgqAf1zDC6ve5MWx9zSwYRGRNQQpnP03tc0WhQfpA0oBA=s32-c-k-c0x00ffffff-no-rj",
+                              "width": 32,
+                              "height": 32
+                            },
+                            {
+                              "url": "https://yt4.ggpht.com/EF_-gRFaOuYkBgvqIUbUgwTOYeLaHZgqAf1zDC6ve5MWx9zSwYRGRNQQpnP03tc0WhQfpA0oBA=s64-c-k-c0x00ffffff-no-rj",
+                              "width": 64,
+                              "height": 64
+                            }
+                          ],
+                          "processor": {
+                            "borderImageProcessor": {
+                              "circular": true
+                            }
+                          }
+                        },
+                        "avatarImageSize": "AVATAR_SIZE_XS"
+                      }
+                    },
+                    "authorName": {
+                      "content": "@gvardiol1026"
+                    },
+                    "detailText": {
+                      "content": "Sent a gift"
+                    },
+                    "attributionImage": {
+                      "sources": [
+                        {
+                          "url": "//www.gstatic.com/youtube/img/pdg/gift/assets/gold_coin_v2_320x320.png=w80-h80",
+                          "width": 80,
+                          "height": 80
+                        },
+                        {
+                          "url": "//www.gstatic.com/youtube/img/pdg/gift/assets/gold_coin_v2_320x320.png=w160-h160",
+                          "width": 160,
+                          "height": 160
+                        },
+                        {
+                          "url": "//www.gstatic.com/youtube/img/pdg/gift/assets/gold_coin_v2_320x320.png=w240-h240",
+                          "width": 240,
+                          "height": 240
+                        },
+                        {
+                          "url": "//www.gstatic.com/youtube/img/pdg/gift/assets/gold_coin_v2_320x320.png=w320-h320",
+                          "width": 320,
+                          "height": 320
+                        }
+                      ]
+                    },
+                    "giftA11yLabel": "@gvardiol1026 sent a gift, Image of gold coin",
+                    "rendererContext": {
+                      "loggingContext": {
+                        "loggingDirectives": {
+                          "trackingParams": "CAMQ07MOIhMInNPr7tWTmAMVygy3AB28YzW1",
+                          "visibility": {
+                            "types": "12"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "elementRenderer": {
+                    "compatibilityOptions": {
+                      "liveChatId": "UgwB1We8qkI1tK3f5Dd4AaABDqgBpueKhgI",
+                      "liveChatAuthorExternalChannelId": "UC4KHM9MVHkbiAXBT_uqRQFA"
+                    },
+                    "trackingParams": "CAEQl98BIhMInNPr7tWTmAMVygy3AB28YzW1"
+                  }
+                },
+                "preloadImages": [
+                  {
+                    "image": {
+                      "thumbnails": [
+                        {
+                          "url": "//www.gstatic.com/youtube/img/pdg/gift/assets/gold_coin_v2_320x320.png=w80-h80"
+                        },
+                        {
+                          "url": "//www.gstatic.com/youtube/img/pdg/gift/assets/gold_coin_v2_320x320.png=w160-h160"
+                        },
+                        {
+                          "url": "//www.gstatic.com/youtube/img/pdg/gift/assets/gold_coin_v2_320x320.png=w240-h240"
+                        },
+                        {
+                          "url": "//www.gstatic.com/youtube/img/pdg/gift/assets/gold_coin_v2_320x320.png=w320-h320"
+                        }
+                      ]
+                    },
+                    "imageDisplayWidth": 76,
+                    "imageDisplayHeight": 76
+                  }
+                ],
+                "type": "INTERACTIVITY_WIDGET_TYPE_GIFT",
+                "priority": 0
+              }
+            },
+            "displayImmediately": false
+          }
+        },
+        {
+          "clickTrackingParams": "CAEQl98BIhMInNPr7tWTmAMVygy3AB28YzW1ygEEFgDTfA==",
+          "addChatItemAction": {
+            "item": {
+              "giftMessageViewModel": {
+                "text": {
+                  "content": "sent Gold coin",
+                  "styleRuns": [
+                    {
+                      "startIndex": 0,
+                      "length": 14
+                    }
+                  ]
+                },
+                "authorName": {
+                  "content": "@gvardiol1026 ",
+                  "styleRuns": [
+                    {
+                      "startIndex": 0,
+                      "length": 14
+                    }
+                  ]
+                },
+                "id": "ChwKGkNOV0RwZTNWazVnREZRV0h3Z0VkMGZjR0lB",
+                "authorAvatar": {
+                  "avatarViewModel": {
+                    "image": {
+                      "sources": [
+                        {
+                          "url": "https://yt4.ggpht.com/EF_-gRFaOuYkBgvqIUbUgwTOYeLaHZgqAf1zDC6ve5MWx9zSwYRGRNQQpnP03tc0WhQfpA0oBA=s32-c-k-c0x00ffffff-no-rj",
+                          "width": 32,
+                          "height": 32
+                        },
+                        {
+                          "url": "https://yt4.ggpht.com/EF_-gRFaOuYkBgvqIUbUgwTOYeLaHZgqAf1zDC6ve5MWx9zSwYRGRNQQpnP03tc0WhQfpA0oBA=s64-c-k-c0x00ffffff-no-rj",
+                          "width": 64,
+                          "height": 64
+                        }
+                      ],
+                      "processor": {
+                        "borderImageProcessor": {
+                          "circular": true
+                        }
+                      }
+                    },
+                    "avatarImageSize": "AVATAR_SIZE_XS"
+                  }
+                },
+                "giftImage": {
+                  "sources": [
+                    {
+                      "url": "//www.gstatic.com/youtube/img/pdg/gift/assets/gold_coin_v2_320x320.png=w480-h480",
+                      "width": 480,
+                      "height": 480
+                    },
+                    {
+                      "url": "//www.gstatic.com/youtube/img/pdg/gift/assets/gold_coin_v2_320x320.png=w640-h640",
+                      "width": 640,
+                      "height": 640
+                    }
+                  ]
+                },
+                "giftImageA11yLabel": "@gvardiol1026 sent a gift, Gold coin",
+                "rendererContext": {
+                  "loggingContext": {
+                    "loggingDirectives": {
+                      "trackingParams": "CAIQ9p4PIhMInNPr7tWTmAMVygy3AB28YzW1",
+                      "visibility": {
+                        "types": "12"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "clientId": "CNWDpe3Vk5gDFQWHwgEd0fcGIA"
+          }
+        },
+        {
+          "clickTrackingParams": "CAEQl98BIhMInNPr7tWTmAMVygy3AB28YzW1ygEEFgDTfA==",
+          "removeChatItemAction": {
+            "targetItemId": "ChwKGkNOMmhyLXpWazVnREZiTTUxZ0FkSTJFYlhB"
+          }
+        }
+      ],
+      "trackingParams": "CAEQl98BIhMInNPr7tWTmAMVygy3AB28YzW1",
+      "liveInteractivityQueueTimings": {
+        "insertionIntervalMs": 250,
+        "timeLimitMs": 750
+      }
+    }
+  },
+  "trackingParams": "CAAQ0b4BIhMInNPr7tWTmAMVygy3AB28YzW1ygEEFgDTfA==",
+  "frameworkUpdates": {
+    "entityBatchUpdate": {
+      "mutations": [
+        {
+          "entityKey": "EiNVZ3o2UjVRYkRpWXB2aGt1TjBkNEFhQUJEcWdCbE5TRmxBSSDxAygB",
+          "type": "ENTITY_MUTATION_TYPE_REPLACE",
+          "payload": {
+            "replyCountEntity": {
+              "key": "EiNVZ3o2UjVRYkRpWXB2aGt1TjBkNEFhQUJEcWdCbE5TRmxBSSDxAygB",
+              "replyCount": {
+                "content": "64"
+              },
+              "replyCountNumber": "64",
+              "replyButtonAccessibilityText": "Reply to this Super Chat along with 64 other people"
+            }
+          }
+        },
+        {
+          "entityKey": "EiNVZ3g5UXNicHhJWGtIa2pLWGk5NEFhQUJEcWdCc05uQWlBSSDxAygB",
+          "type": "ENTITY_MUTATION_TYPE_REPLACE",
+          "payload": {
+            "replyCountEntity": {
+              "key": "EiNVZ3g5UXNicHhJWGtIa2pLWGk5NEFhQUJEcWdCc05uQWlBSSDxAygB",
+              "replyCount": {
+                "content": "376"
+              },
+              "replyCountNumber": "376",
+              "replyButtonAccessibilityText": "Reply to this Super Chat along with 376 other people"
+            }
+          }
+        },
+        {
+          "entityKey": "EiNVZ3p5Y0o4UnRkVDdMM2NYWlVsNEFhQUJEcWdCeGVhTGhBSSDxAygB",
+          "type": "ENTITY_MUTATION_TYPE_REPLACE",
+          "payload": {
+            "replyCountEntity": {
+              "key": "EiNVZ3p5Y0o4UnRkVDdMM2NYWlVsNEFhQUJEcWdCeGVhTGhBSSDxAygB",
+              "replyCount": {
+                "content": "110"
+              },
+              "replyCountNumber": "110",
+              "replyButtonAccessibilityText": "Reply to this Super Chat along with 110 other people"
+            }
+          }
+        },
+        {
+          "entityKey": "EiV5b3V0dWJlL2FwcC9lbW9qaV9mb3VudGFpbl9lbnRpdHlfa2V5IIkDKAE%3D",
+          "type": "ENTITY_MUTATION_TYPE_REPLACE",
+          "payload": {
+            "emojiFountainDataEntity": {
+              "key": "EiV5b3V0dWJlL2FwcC9lbW9qaV9mb3VudGFpbl9lbnRpdHlfa2V5IIkDKAE%3D",
+              "reactionBuckets": [
+                {
+                  "totalReactions": 64,
+                  "duration": {
+                    "seconds": "1"
+                  },
+                  "intensityScore": 0.415241,
+                  "reactionsData": [
+                    {
+                      "unicodeEmojiId": "😄",
+                      "reactionCount": 10
+                    },
+                    {
+                      "unicodeEmojiId": "🎉",
+                      "reactionCount": 7
+                    },
+                    {
+                      "unicodeEmojiId": "😳",
+                      "reactionCount": 5
+                    },
+                    {
+                      "unicodeEmojiId": "💯",
+                      "reactionCount": 2
+                    },
+                    {
+                      "unicodeEmojiId": "❤",
+                      "reactionCount": 40
+                    }
+                  ]
+                },
+                {
+                  "totalReactions": 67,
+                  "duration": {
+                    "seconds": "1"
+                  },
+                  "intensityScore": 0.410717,
+                  "reactionsData": [
+                    {
+                      "unicodeEmojiId": "😄",
+                      "reactionCount": 10
+                    },
+                    {
+                      "unicodeEmojiId": "❤",
+                      "reactionCount": 51
+                    },
+                    {
+                      "unicodeEmojiId": "😳",
+                      "reactionCount": 3
+                    },
+                    {
+                      "unicodeEmojiId": "🎉",
+                      "reactionCount": 2
+                    },
+                    {
+                      "unicodeEmojiId": "💯",
+                      "reactionCount": 1
+                    }
+                  ]
+                },
+                {
+                  "totalReactions": 80,
+                  "duration": {
+                    "seconds": "1"
+                  },
+                  "intensityScore": 0.39409593,
+                  "reactionsData": [
+                    {
+                      "unicodeEmojiId": "💯",
+                      "reactionCount": 5
+                    },
+                    {
+                      "unicodeEmojiId": "🎉",
+                      "reactionCount": 4
+                    },
+                    {
+                      "unicodeEmojiId": "😳",
+                      "reactionCount": 12
+                    },
+                    {
+                      "unicodeEmojiId": "❤",
+                      "reactionCount": 51
+                    },
+                    {
+                      "unicodeEmojiId": "😄",
+                      "reactionCount": 8
+                    }
+                  ]
+                },
+                {
+                  "totalReactions": 66,
+                  "duration": {
+                    "seconds": "1"
+                  },
+                  "intensityScore": 0.41219118,
+                  "reactionsData": [
+                    {
+                      "unicodeEmojiId": "💯",
+                      "reactionCount": 3
+                    },
+                    {
+                      "unicodeEmojiId": "🎉",
+                      "reactionCount": 9
+                    },
+                    {
+                      "unicodeEmojiId": "😳",
+                      "reactionCount": 5
+                    },
+                    {
+                      "unicodeEmojiId": "❤",
+                      "reactionCount": 38
+                    },
+                    {
+                      "unicodeEmojiId": "😄",
+                      "reactionCount": 11
+                    }
+                  ]
+                },
+                {
+                  "totalReactions": 57,
+                  "duration": {
+                    "seconds": "1"
+                  },
+                  "intensityScore": 0.4271375,
+                  "reactionsData": [
+                    {
+                      "unicodeEmojiId": "❤",
+                      "reactionCount": 32
+                    },
+                    {
+                      "unicodeEmojiId": "💯",
+                      "reactionCount": 1
+                    },
+                    {
+                      "unicodeEmojiId": "🎉",
+                      "reactionCount": 17
+                    },
+                    {
+                      "unicodeEmojiId": "😄",
+                      "reactionCount": 7
+                    }
+                  ]
+                },
+                {
+                  "totalReactions": 41,
+                  "duration": {
+                    "seconds": "1"
+                  },
+                  "intensityScore": 0.4650344,
+                  "reactionsData": [
+                    {
+                      "unicodeEmojiId": "😳",
+                      "reactionCount": 1
+                    },
+                    {
+                      "unicodeEmojiId": "❤",
+                      "reactionCount": 15
+                    },
+                    {
+                      "unicodeEmojiId": "🎉",
+                      "reactionCount": 15
+                    },
+                    {
+                      "unicodeEmojiId": "💯",
+                      "reactionCount": 5
+                    },
+                    {
+                      "unicodeEmojiId": "😄",
+                      "reactionCount": 5
+                    }
+                  ]
+                }
+              ],
+              "updateTimeUsec": "1795078861030902"
+            }
+          }
+        },
+        {
+          "entityKey": "EgtxU3lvNWQtZFZ6QSCzBCgB",
+          "type": "ENTITY_MUTATION_TYPE_REPLACE",
+          "payload": {
+            "liveViewerLeaderboardChatEntryPointStateEntity": {
+              "key": "EgtxU3lvNWQtZFZ6QSCzBCgB",
+              "state": "LIVE_VIEWER_LEADERBOARD_CHAT_ENTRY_POINT_STATE_POINTS_AVAILABLE"
+            }
+          }
+        }
+      ],
+      "timestamp": {
+        "seconds": "1795078861",
+        "nanos": 31408784
+      }
+    }
+  },
+  "liveChatStreamingResponseExtension": {
+    "lastPublishAtUsec": "1795078860209952"
+  }
+}

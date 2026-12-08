@@ -3,15 +3,17 @@ import Link from "next/link";
 import { Drop, Flower, Leaf, Sparkle, Repeat } from "@phosphor-icons/react/dist/ssr";
 import { createSupabasePublicClient } from "@/lib/supabase/public";
 import { AddToCartButton } from "@/components/home/AddToCartButton";
+import { resolveProductImage } from "@/lib/productImages";
 import { ScriptNote } from "@/components/home/ScriptNote";
 
-const SLUG = "green-hibiscus-bag";
+const SLUG = "daily-green-nutrition";
+const IMAGE = resolveProductImage(SLUG, null);
 
 const PERKS = [
-  { Icon: Flower, label: "Floral flavour" },
-  { Icon: Drop, label: "Tart notes" },
-  { Icon: Leaf, label: "Refreshing blend" },
-  { Icon: Sparkle, label: "Vibrant infusion" },
+  { Icon: Leaf, label: "Microgreens-led" },
+  { Icon: Flower, label: "Fresh mint" },
+  { Icon: Drop, label: "Naturally caffeine-free" },
+  { Icon: Sparkle, label: "Everyday ritual" },
 ];
 
 export async function SignatureProduct() {
@@ -31,15 +33,17 @@ export async function SignatureProduct() {
         aria-hidden="true"
         className="absolute inset-0 bg-[radial-gradient(ellipse_55%_70%_at_72%_55%,#ffffff_0%,#fbfaf3_45%,transparent_75%)]"
       />
+      {IMAGE && (
       <div className="absolute bottom-0 right-[2%] top-10 hidden w-[52%] sm:block">
         <Image
-          src="/images/tea/blends/rose-hibiscus-ruby.webp"
-          alt="Rose Hibiscus Ruby microgreen tea tin"
+          src={IMAGE}
+          alt="Daily Green Nutrition microgreen tea tin"
           fill
           sizes="52vw"
           className="object-contain object-bottom drop-shadow-[0_24px_30px_rgba(31,58,36,0.18)]"
         />
       </div>
+      )}
 
       <div className="absolute left-[44%] top-[20%] z-10 hidden size-32 -rotate-6 items-center justify-center rounded-full border-[3px] border-(--color-forest)/20 bg-(--color-forest) p-3 text-center text-xs font-semibold uppercase leading-snug tracking-wide text-white shadow-lg lg:flex">
         <span className="flex size-full items-center justify-center rounded-full border border-white/30 px-2">
@@ -48,35 +52,37 @@ export async function SignatureProduct() {
       </div>
 
       <ScriptNote
-        lines={["Floral,", "not fake"]}
+        lines={["Real greens,", "every day"]}
         arrow="down"
         className="absolute right-[5%] top-10 hidden lg:block"
       />
 
       <div className="relative mx-auto flex min-h-0 max-w-7xl flex-col justify-center px-6 py-12 sm:min-h-[520px] sm:py-16 md:px-10">
+        {IMAGE && (
         <div className="relative mx-auto mb-6 aspect-square w-full max-w-[220px] sm:hidden">
           <Image
-            src="/images/tea/blends/rose-hibiscus-ruby.webp"
-            alt="Rose Hibiscus Ruby microgreen tea tin"
+            src={IMAGE}
+            alt="Daily Green Nutrition microgreen tea tin"
             fill
             sizes="220px"
             className="object-contain drop-shadow-[0_16px_20px_rgba(31,58,36,0.18)]"
           />
         </div>
+        )}
         <div className="max-w-sm">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-(--color-leaf)">
             Our signature product
           </p>
           <h2 className="font-serif-display mt-3 text-4xl leading-[1.08] text-(--color-forest) sm:text-[44px]">
-            Rose Hibiscus
+            Daily Green
             <br />
-            Ruby
+            Nutrition
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-(--color-forest)/75">
-            Sunflower microgreens with rose, hibiscus, and lemon peel. Floral and tart, with a
-            vibrant ruby infusion, for a daily ritual that actually tastes good.
+            Mint with broccoli and sunflower microgreens: our signature microgreens blend for an
+            everyday green ritual that actually tastes good.
           </p>
-          <p className="mt-2 text-xs font-medium text-(--color-forest)/60">15 sachets · Naturally caffeine-free</p>
+          <p className="mt-2 text-xs font-medium text-(--color-forest)/60">10 sachets · Naturally caffeine-free</p>
           {price != null && (
             <p className="font-display mt-5 text-2xl font-semibold text-(--color-forest)">₹{price}</p>
           )}

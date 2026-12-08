@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600;0,700;0,800;0,900&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;0,900;1,500;1,600&display=swap');
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width: 2480px; height: 2079px; }
+
+  .label {
+    width: 2480px;
+    height: 2079px;
+    position: relative;
+    overflow: hidden;
+    font-family: 'Montserrat', sans-serif;
+    background-image: url('images/background_plate.webp');
+    background-size: cover;
+    background-position: center center;
+  }
+
+  /* ---------- vertical side copy (left edge, as in reference) ---------- */
+  .side-text {
+    position: absolute;
+    left: 196px; top: 270px;
+    height: 1200px;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-weight: 700;
+    font-size: 30px;
+    color: #1f3d1c;
+    line-height: 1.55;
+    letter-spacing: 0.2px;
+  }
+
+  /* ---------- header lockup ---------- */
+  .header {
+    position: absolute;
+    top: 120px; left: 0; right: 0;
+    text-align: center;
+  }
+  .logo-line1 {
+    position: relative;
+    display: inline-block;
+    font-weight: 900;
+    font-size: 108px;
+    letter-spacing: 1px;
+    color: #14401a;
+    line-height: 1;
+  }
+  .logo-leaf {
+    position: absolute;
+    top: -34px; right: -56px;
+    width: 76px; height: 76px;
+  }
+  .logo-line2 {
+    font-weight: 900;
+    font-size: 122px;
+    letter-spacing: 0px;
+    color: #2fa845;
+    line-height: 1.02;
+  }
+  .logo-line3 {
+    font-weight: 900;
+    font-size: 92px;
+    letter-spacing: 1px;
+    color: #14401a;
+    line-height: 1.05;
+  }
+  .category {
+    margin-top: 52px;
+    font-weight: 600;
+    font-size: 50px;
+    letter-spacing: 13px;
+    color: #1f3d1c;
+  }
+
+  /* ---------- middle zone: blend name, swoosh, tagline ---------- */
+  .middle {
+    position: absolute;
+    top: 580px; left: 0; right: 0;
+    text-align: center;
+  }
+  .blend-name {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 186px;
+    color: #14401a;
+    line-height: 0.97;
+  }
+  .swoosh { display:block; margin: 6px auto 0; }
+  .tagline {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 62px;
+    color: #1f3d1c;
+    line-height: 1.26;
+    margin-top: 22px;
+  }
+
+  /* ---------- cup photo (fixed slot so all 30 line up) ---------- */
+  .cup {
+    position: absolute;
+    top: 1185px; left: 0; right: 0;
+    height: 425px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .cup img {
+    max-height: 425px;
+    max-width: 700px;
+    object-fit: contain;
+  }
+
+  /* ---------- badges ---------- */
+  .badges {
+    position: absolute;
+    top: 1636px; left: 0; right: 0;
+    display: flex;
+    justify-content: center;
+    gap: 92px;
+  }
+  .badge { width: 236px; text-align: center; }
+  .badge svg { width: 124px; height: 124px; display:block; margin: 0 auto 16px; }
+  .badge-label {
+    font-weight: 700; font-size: 36px; color:#14401a; line-height: 1.22;
+  }
+
+  /* ---------- bottom pill ---------- */
+  .bottom {
+    position: absolute;
+    bottom: 92px; left: 0; right: 0;
+    display: flex; align-items: center; justify-content: center; gap: 34px;
+  }
+  .rule { width: 230px; height: 3px; background:#14401a; opacity:0.45; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 16px;
+    background: #1e5c22; color: #fff;
+    font-weight: 700; font-size: 40px; letter-spacing: 1px;
+    padding: 20px 56px; border-radius: 70px;
+  }
+  .pill svg { width: 40px; height: 40px; }
+</style>
+</head>
+<body>
+  <div class="label">
+
+    <div class="side-text">Broccoli microgreens with butterfly pea, lemongrass and mint.<br>Floral, citrusy, and cooling everyday calm.</div>
+
+    <div class="header">
+      <div class="logo-line1">MINI<svg class="logo-leaf" viewBox="0 0 48 48" fill="none">
+        <path d="M24 40c0-12 6-20 20-24-2 13-8 21-20 24z" fill="#2fa845"/>
+        <path d="M24 40c-1-9-5-15-14-18 2 10 6 15 14 18z" fill="#14401a"/>
+      </svg></div>
+      <div class="logo-line2">GREENS</div>
+      <div class="logo-line3">COMPANY</div>
+      <div class="category">MICROGREENS TEA BLEND</div>
+    </div>
+
+    <div class="middle">
+      <div class="blend-name">Blue Bloom<br>Calm</div>
+
+      <svg class="swoosh" width="560" height="40" viewBox="0 0 560 40">
+        <path d="M8 30 C120 8, 300 2, 552 14 C420 22, 160 24, 8 30 Z" fill="#79c143"/>
+      </svg>
+
+      <div class="tagline">A calming floral infusion<br>for everyday wellness</div>
+    </div>
+
+    <div class="cup"><img src="images/blue_bloom_calm_cup.webp"></div>
+
+    <div class="badges">
+      <div class="badge">
+        <svg viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="56" fill="none" stroke="#14401a" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>
+          <circle cx="60" cy="60" r="44" fill="none" stroke="#14401a" stroke-width="2.5"/>
+          <text x="60" y="48" text-anchor="middle" font-family="Montserrat" font-size="15" font-weight="800" fill="#14401a" letter-spacing="1.5">FRESH</text>
+          <circle cx="60" cy="60" r="3.5" fill="#14401a"/>
+          <text x="60" y="84" text-anchor="middle" font-family="Montserrat" font-size="15" font-weight="800" fill="#14401a" letter-spacing="1.5">FRESH</text>
+        </svg>
+        <div class="badge-label">Freshly Cut<br>&amp; Delivered</div>
+      </div>
+
+      <div class="badge">
+        <svg viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="56" fill="none" stroke="#14401a" stroke-width="3"/>
+          <path d="M60 88V52" stroke="#14401a" stroke-width="4" stroke-linecap="round"/>
+          <path d="M60 58c0-14 7-22 24-25-2 15-9 23-24 25z" fill="none" stroke="#14401a" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M60 70c-2-11-8-17-21-19 2 11 8 17 21 19z" fill="none" stroke="#14401a" stroke-width="3.5" stroke-linejoin="round"/>
+        </svg>
+        <div class="badge-label">100%<br>Plant-based</div>
+      </div>
+
+      <div class="badge">
+        <svg viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="56" fill="none" stroke="#14401a" stroke-width="3"/>
+          <text x="60" y="40" text-anchor="middle" font-family="Montserrat" font-size="14" font-weight="800" fill="#14401a" letter-spacing="1.2">CAFFEINE</text>
+          <ellipse cx="60" cy="62" rx="15" ry="20" fill="none" stroke="#14401a" stroke-width="3.5"/>
+          <path d="M60 43c-7 9-7 29 0 38" fill="none" stroke="#14401a" stroke-width="3"/>
+          <text x="60" y="99" text-anchor="middle" font-family="Montserrat" font-size="14" font-weight="800" fill="#14401a" letter-spacing="1.2">FREE</text>
+        </svg>
+        <div class="badge-label">Caffeine-free<br>Teas</div>
+      </div>
+
+      <div class="badge">
+        <svg viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="56" fill="none" stroke="#14401a" stroke-width="3"/>
+          <path d="M74 36l12 12M80 42L54 68l-10 10M62 50l8 8" stroke="#14401a" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+          <circle cx="47" cy="78" r="5" fill="none" stroke="#14401a" stroke-width="3"/>
+          <path d="M28 92L92 28" stroke="#14401a" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+        <div class="badge-label">No Artificial<br>Additives</div>
+      </div>
+    </div>
+
+    <div class="bottom">
+      <div class="rule"></div>
+      <div class="pill">
+        <svg viewBox="0 0 48 48" fill="none">
+          <path d="M24 40c0-12 6-20 20-24-2 13-8 21-20 24z" fill="#8fd94f"/>
+          <path d="M24 40c-1-9-5-15-14-18 2 10 6 15 14 18z" fill="#c9f0a0"/>
+        </svg>
+        10 TEA BAGS
+      </div>
+      <div class="rule"></div>
+    </div>
+
+  </div>
+</body>
+</html>

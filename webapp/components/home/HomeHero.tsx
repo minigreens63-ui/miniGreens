@@ -11,8 +11,8 @@ const BADGES = [
   { Icon: Truck, label: ["Freshly Cut &", "Delivered"] },
 ];
 
-const HERO_SRC = "/images/tea/blends/rose-hibiscus-ruby.webp";
-const HERO_MOBILE_SRC = "/images/tea/blends/rose-hibiscus-ruby.webp";
+const HERO_SRC = "/images/tea/blends/homebanner.png";
+const HERO_MOBILE_SRC = "/images/tea/blends/mobilehome.png";
 const HERO_ALT = "Mini Greens Rose Hibiscus Ruby microgreen tea tin with fresh florals and a cup of brewed tea";
 
 export function HomeHero() {

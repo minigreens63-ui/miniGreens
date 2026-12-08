@@ -25,16 +25,8 @@ const LOCAL_IMAGE_BY_SLUG: Record<string, string> = {
   "red-amaranth": "/images/products/white/red-amaranth.webp",
   "red-cabbage": "/images/products/white/red-cabbage.webp",
 
-  // Microgreen tea blends: lifestyle photography (with background) of the tube
-  // artwork, shared with the mobile app.
-  "green-vitality-bag": "/images/tea/blends/green-vitality.webp",
-  "green-lemon-bag": "/images/tea/blends/green-lemon.webp",
-  "green-detox-bag": "/images/tea/blends/green-detox.webp",
-  "green-masala-bag": "/images/tea/blends/green-masala.webp",
-  "mint-green-bag": "/images/tea/blends/mint-green.webp",
-  "green-apple-bag": "/images/tea/blends/green-apple.webp",
-  "ginger-green-bag": "/images/tea/blends/ginger-green.webp",
-  "green-hibiscus-bag": "/images/tea/blends/rose-hibiscus-ruby.webp",
+  // Tea blend tin images: add "<slug>": "/images/tea/blends/<slug>.webp" here as each
+  // tin render lands (see TIN_IMAGE_PROMPTS.md). Cards show a leaf placeholder until then.
 };
 
 // Extra gallery angles for the product detail page, keyed by slug. The first
@@ -47,7 +39,7 @@ const GALLERY_EXTRAS_BY_SLUG: Record<string, string[]> = {
 const LOCAL_CATEGORY_IMAGE_BY_SLUG: Record<string, string> = {
   juices: "/images/products/category-juices.webp",
   microgreens: "/images/products/category-microgreens-sage.webp",
-  "tea-blends": "/images/tea/blends/green-vitality.webp",
+  "tea-blends": "/images/tea/blends/rose-hibiscus-ruby.webp",
 };
 
 /**

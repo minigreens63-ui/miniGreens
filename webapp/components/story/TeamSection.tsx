@@ -39,14 +39,14 @@ const TEAM: Member[] = [
   },
   {
     name: "Alfred",
-    image: "/images/team/hadeep.jpg",
+    image: "/images/team/alfred.jpg",
     role: "Chief Architect",
     seed: 97,
     tilt: 1.2,
   },
   {
     name: "Hadeep",
-    image: "/images/team/alfred.jpg",
+    image: "/images/team/hadeep.jpg",
     role: "Tech Lead",
     seed: 109,
     tilt: -1.3,
