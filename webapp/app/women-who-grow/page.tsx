@@ -4,9 +4,9 @@ import Link from "next/link";
 import { PageShell } from "@/components/PageShell";
 
 export const metadata: Metadata = {
-  title: "Women Who Grow, Families That Rise | Mini Greens Company",
+  title: "Women Who Grow, Families That Rise | B2Greens",
   description:
-    "Start growing microgreens at home with our starter kit and training, sell them with Mini Greens Company, and build an income of your own, with no platform fee.",
+    "Start growing microgreens at home with our starter kit and training, sell them with B2Greens, and build an income of your own, with no platform fee.",
   alternates: { canonical: "/women-who-grow" },
 };
 
@@ -28,7 +28,7 @@ const PILLARS = [
 const STEPS = [
   { n: "1", title: "Get your starter kit", body: "A microgreens starter kit with seeds and everything you need to begin at home." },
   { n: "2", title: "Learn with training", body: "Hands-on training on how to grow microgreens well, and how to sell them with confidence." },
-  { n: "3", title: "Grow and sell", body: "Grow in your own space, and sell with Mini Greens. We handle the orders and delivery." },
+  { n: "3", title: "Grow and sell", body: "Grow in your own space, and sell with B2Greens. We handle the orders and delivery." },
   { n: "4", title: "Earn for yourself", body: "Keep what you earn. You build an income and a business that belongs to you." },
 ];
 
@@ -48,7 +48,7 @@ export default function WomenWhoGrowPage() {
       badge={
         <span className="inline-flex items-center gap-2 rounded-full bg-(--color-leaf) px-5 py-2 text-sm font-semibold text-white shadow-[0_4px_14px_rgba(31,58,36,0.25)]">
           <span className="font-serif-display text-base">Sumam</span>
-          <span className="text-white/80">· MGC&apos;s women entrepreneurship program</span>
+          <span className="text-white/80">· B2Greens&apos;s women entrepreneurship program</span>
         </span>
       }
     >
@@ -78,7 +78,7 @@ export default function WomenWhoGrowPage() {
             she still carries dreams of her own.
           </p>
           <p className="mt-6 text-[15px] leading-relaxed text-(--color-forest)/70">
-            At Mini Greens Company, we are strongly promoting women entrepreneurship through agriculture. We want
+            At B2Greens, we are strongly promoting women entrepreneurship through agriculture. We want
             to give women an opportunity, a platform, and the space to build something of their own.
           </p>
         </section>

@@ -196,7 +196,7 @@ export default function ContactPage() {
                 <MapPin size={15} weight="fill" />
               </span>
               <span className="text-xs font-semibold text-(--color-forest) sm:text-sm">
-                Mini Greens Farm, Wayanad
+               B2Greens Farm, Wayanad
               </span>
             </div>
           </div>

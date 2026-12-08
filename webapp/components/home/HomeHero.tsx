@@ -13,7 +13,7 @@ const BADGES = [
 
 const HERO_SRC = "/images/tea/blends/homebanner.png";
 const HERO_MOBILE_SRC = "/images/tea/blends/mobilehome.png";
-const HERO_ALT = "Mini Greens Rose Hibiscus Ruby microgreen tea tin with fresh florals and a cup of brewed tea";
+const HERO_ALT = "B2greens Rose Hibiscus Ruby microgreen tea tin with fresh florals and a cup of brewed tea";
 
 export function HomeHero() {
   return (

@@ -9,10 +9,10 @@ import { FOREST, Note, PAPER, TornEdge, TornPhoto as StoryPhoto, condensed, scri
 import { BRAND_CLAIM } from "@/lib/brand";
 
 export const metadata: Metadata = {
-  title: "Our Story: India's First Microgreens Brand | Mini Greens Company",
+  title: "Our Story: India's First Microgreens Brand | B2Greens",
   alternates: { canonical: "/about" },
   description:
-    "A small seed, a big why: how Mini Greens Company grew from one personal search for real, fresh nutrition in Bangalore.",
+    "A small seed, a big why: how B2Greens grew from one personal search for real, fresh nutrition in Bangalore.",
 };
 
 type Step = {
@@ -50,9 +50,9 @@ const STEPS: Step[] = [
     icon: Handshake,
     title: "Add Co-Founder",
     kicker: "Cook: until vision forms",
-    body: "Anand Lal S S, Founder and CEO, partnered with co-founder Keerthi Krishnakumar Nair to found Mini Greens Company: fresh microgreens for modern life.",
+    body: "Anand Lal S S, Founder and CEO, partnered with co-founder Keerthi Krishnakumar Nair to found B2Greens: fresh microgreens for modern life.",
     image: "/images/story/step-02-cofounders.webp",
-    alt: "The two Mini Greens Company co-founders standing side by side in a bright room with plants, one in a white and gold saree, the other in a black Mini Greens hoodie",
+    alt: "The two B2Greens co-founders standing side by side in a bright room with plants, one in a white and gold saree, the other in a black B2Greens hoodie",
     note: ["Two minds.", "One greener", "tomorrow."],
     side: "right",
     textCol: "lg:col-start-4",
@@ -66,7 +66,7 @@ const STEPS: Step[] = [
     kicker: "Cook: low and steady, citywide",
     body: "Began supplying microgreens across Bangalore, partnering with platforms like Organic Mandya to reach customers.",
     image: "/images/story/step-03-box.webp",
-    alt: "A kraft Mini Greens box packed with trays of fresh pea shoots",
+    alt: "A kraft B2Greens box packed with trays of fresh pea shoots",
     note: ["From our farm", "to your table."],
     side: "left",
     textCol: "lg:col-start-6",
@@ -208,10 +208,10 @@ export default function AboutPage() {
           </h1>
           <p className="mt-4 text-xl text-[#1f2a1c] lg:text-2xl">A small seed. A big why.</p>
           <p className="mt-5 max-w-[27rem] text-[15px] leading-relaxed text-[#2f352c]">
-            Mini Greens was born from a simple personal struggle: the search for real,
+            B2Greens was born from a simple personal struggle: the search for real,
             fresh nutrition in a busy city life. What started as a curiosity about
             microgreens grew into a mission to make fresh, healthy food a part of everyday
-            living in Bangalore and beyond. Today, Mini Greens is proud to be {BRAND_CLAIM}.
+            living in Bangalore and beyond. Today, B2Greens is proud to be {BRAND_CLAIM}.
           </p>
           <a href="#journey" className="group mt-8 inline-flex items-center gap-4">
             <span

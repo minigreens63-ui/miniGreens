@@ -76,7 +76,7 @@ export function Footer() {
           ))}
 
           <div>
-            <h4 className="text-sm font-semibold text-white">Join MGC</h4>
+            <h4 className="text-sm font-semibold text-white">Join B2Greens</h4>
             <p className="mt-2 text-xs leading-relaxed text-white/60">
               Birthday rewards, order tracking and subscriptions in one account.
             </p>
@@ -115,7 +115,7 @@ export function Footer() {
         </div>
 
         <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-white/50 sm:flex-row">
-          <p>© 2026 Mini Greens Company. All rights reserved.</p>
+          <p>© 2026 B2Greens. All rights reserved.</p>
           <p className="flex items-center gap-2 text-sm text-white/85">
             <Plant size={20} weight="fill" className="text-[#9cc56b]" />
             Small Greens. Bigger Tomorrows

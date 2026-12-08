@@ -98,7 +98,7 @@ export default async function ShopPage({
       {/* Hero */}
       <section className="relative isolate min-h-[520px] overflow-hidden lg:min-h-[600px]">
         <Image
-          src="/images/story/shop-hero-root-leaf-balance-mobile.webp"
+          src="/images/story/bannermobile.png"
           alt="A Mini Greens Root & Leaf Balance tea tin and cup on a wooden table above misty tea hills at sunrise"
           fill
           priority
@@ -106,7 +106,7 @@ export default async function ShopPage({
           className="-z-10 object-cover object-[center_30%] md:hidden"
         />
         <Image
-          src="/images/story/shop-hero-root-leaf-balance.webp"
+          src="/images/story/shopbannerpc.png"
           alt="A Mini Greens Root & Leaf Balance tea tin and cup on a wooden table above misty tea hills at sunrise"
           fill
           priority
