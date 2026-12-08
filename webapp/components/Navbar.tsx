@@ -71,7 +71,7 @@ export function Navbar() {
             {menuOpen ? <X size={20} /> : <List size={20} />}
           </button>
           <Link href="/" className="flex items-center">
-            <Logo width={86} color="#000000" accentColor="#000000" />
+            <Logo width={86} color="#000000" accentColor="#000000" variant = "dark"  />
           </Link>
         </div>
 

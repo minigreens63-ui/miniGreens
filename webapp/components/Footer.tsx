@@ -54,7 +54,7 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-6 pb-[max(2rem,env(safe-area-inset-bottom))] pt-14 md:px-10">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_0.8fr_0.8fr_1.4fr]">
           <div>
-            <Logo width={116} color="#ffffff" accentColor="#ffffff" />
+            <Logo width={116} color="#ffffff" accentColor="#ffffff" variant="light" />
             <p className="mt-4 max-w-56 text-xs leading-relaxed text-white/60">
               {BRAND_CLAIM_SHORT}. Handpicked microgreen tea blends grown with care, delivered fresh to your doorstep.
             </p>
