@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { SITE_URL } from "@/lib/site";
+import { BRAND_OG_IMAGE } from "@/lib/brand";
 import {
   ArrowRight,
   Clock,
@@ -13,15 +15,33 @@ import {
 import { ContactForm } from "@/components/ContactForm";
 import { ScriptNote } from "@/components/home/ScriptNote";
 
+const TITLE = "Contact B2Greens | Orders, Subscriptions & Farm Visits";
+const DESCRIPTION =
+  "Get in touch with B2Greens for orders, subscriptions, wholesale and farm visits. Call, email or message the team that grows your microgreens.";
+
 export const metadata: Metadata = {
-  title: "Contact Mini Greens Company",
-  description:
-    "Get in touch with Mini Greens Company for orders, subscriptions, partnerships and farm visits.",
+  title: { absolute: TITLE },
+  description: DESCRIPTION,
   alternates: { canonical: "/contact" },
+  openGraph: {
+    type: "website",
+    url: "/contact",
+    siteName: "B2Greens",
+    locale: "en_IN",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [{ url: BRAND_OG_IMAGE, width: 1200, height: 630, alt: "Contact B2Greens" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [BRAND_OG_IMAGE],
+  },
 };
 
 const FARM_ADDRESS = "123 Green Farm Road, Wayanad, Kerala 673121";
-
+const EMAIL = "theminigreenscompany@gmail.com"; // swap to new-domain email when ready
 const DETAILS = [
   { icon: Phone, label: "Call us", value: "+91 99803 44273", href: "tel:+919980344273" },
   {
@@ -36,10 +56,54 @@ const DETAILS = [
 
 export default function ContactPage() {
   const mapQuery = encodeURIComponent(FARM_ADDRESS);
-
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ContactPage",
+      "@id": `${SITE_URL}/contact#webpage`,
+      url: `${SITE_URL}/contact`,
+      name: TITLE,
+      description: DESCRIPTION,
+      inLanguage: "en-IN",
+      isPartOf: { "@id": `${SITE_URL}/#website` },
+      about: { "@id": `${SITE_URL}/#organization` },
+    },
+    {
+      "@type": "LocalBusiness",
+      "@id": `${SITE_URL}/#localbusiness`,
+      name: "B2Greens",
+      url: SITE_URL,
+      telephone: "+919980344273",
+      email: EMAIL,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "123 Green Farm Road", // ← real street
+        addressLocality: "Wayanad",
+        addressRegion: "Kerala",
+        postalCode: "673121",
+        addressCountry: "IN",
+      },
+      openingHoursSpecification: [
+        {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+          opens: "07:00",
+          closes: "18:00",
+        },
+      ],
+    },
+  ],
+};
   return (
     <div className="bg-(--color-cream)">
       {/* Intro */}
+      <script
+  type="application/ld+json"
+  dangerouslySetInnerHTML={{
+    __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+  }}
+/>
       <section className="relative overflow-hidden">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-6 py-16 md:px-10 lg:grid-cols-[1fr_1.05fr]">
           <div className="relative">
@@ -47,9 +111,10 @@ export default function ContactPage() {
               Contact
             </p>
             <h1 className="font-serif-display mt-4 text-5xl leading-[1.04] text-(--color-forest) sm:text-6xl">
-              Talk To The People
-              <br />
-              Who Grow It.
+               <span className="sr-only">Contact B2Greens: </span>
+  Talk To The People
+  <br />
+  Who Grow It.
             </h1>
             <p className="mt-5 max-w-md text-[15px] leading-relaxed text-(--color-forest)/75">
               No call centre, no ticket queue. Messages reach the same small team that seeds,
@@ -77,7 +142,7 @@ export default function ContactPage() {
             <div className="relative aspect-[16/11] overflow-hidden rounded-3xl shadow-[0_8px_32px_rgba(31,58,36,0.12)]">
               <Image
                 src="/images/journal/grow-room.webp"
-                alt="Shelves of microgreen tea blends in the Mini Greens growing room"
+                alt="Shelves of microgreen tea blends in the B2Greens growing room"
                 fill
                 priority
                 sizes="(min-width: 1024px) 50vw, 100vw"
@@ -185,7 +250,7 @@ export default function ContactPage() {
         <div className="mt-8 overflow-hidden rounded-3xl bg-white shadow-[0_4px_24px_rgba(31,58,36,0.08)]">
           <div className="relative h-80 w-full sm:h-96">
             <iframe
-              title="Mini Greens Company farm location"
+              title="B2Greens farm location"
               src={`https://www.google.com/maps?q=${mapQuery}&output=embed`}
               className="absolute inset-0 h-full w-full border-0"
               loading="lazy"

@@ -3,8 +3,6 @@ import path from "path";
 
 const nextConfig: NextConfig = {
   images: {
-    // Lets next/image load product/category photos uploaded to Supabase Storage
-    // (public URLs look like https://<project>.supabase.co/storage/v1/object/public/...).
     remotePatterns: [
       {
         protocol: "https",
@@ -15,6 +13,28 @@ const nextConfig: NextConfig = {
   },
   turbopack: {
     root: path.join(__dirname),
+  },
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "minigreenscompany.com" }],
+        destination: "https://b2greens.com/:path*",
+        permanent: true,
+      },
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.minigreenscompany.com" }],
+        destination: "https://b2greens.com/:path*",
+        permanent: true,
+      },
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.b2greens.com" }],
+        destination: "https://b2greens.com/:path*",
+        permanent: true,
+      },
+    ];
   },
 };
 

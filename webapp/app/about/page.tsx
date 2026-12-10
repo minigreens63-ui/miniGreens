@@ -8,11 +8,36 @@ import { TeamSection } from "@/components/story/TeamSection";
 import { FOREST, Note, PAPER, TornEdge, TornPhoto as StoryPhoto, condensed, script, serif } from "@/components/story/primitives";
 import { BRAND_CLAIM } from "@/lib/brand";
 
+const title = "Our Story: India's First Microgreens Brand | B2Greens";
+const description =
+  "How B2Greens grew from one personal search for fresh nutrition in Bangalore into a microgreens brand serving the city. Meet the founders and our journey.";
+
 export const metadata: Metadata = {
-  title: "Our Story: India's First Microgreens Brand | B2Greens",
+  title,
+  description,
   alternates: { canonical: "/about" },
-  description:
-    "A small seed, a big why: how B2Greens grew from one personal search for real, fresh nutrition in Bangalore.",
+  openGraph: {
+    type: "website",
+    url: "/about",
+    siteName: "B2Greens",
+    locale: "en_IN",
+    title,
+    description,
+    images: [
+      {
+        url: "/images/story/story-hero.jpg",
+        width: 1200,
+        height: 630,
+        alt: "B2Greens: our story",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: ["/images/story/story-hero.jpg"],
+  },
 };
 
 type Step = {
@@ -163,9 +188,39 @@ function Stack({ children }: { children: ReactNode }) {
 }
 
 export default function AboutPage() {
+  const SITE = process.env.NEXT_PUBLIC_SITE_URL!; // https://new-domain.com
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  "@id": `${SITE}/about#webpage`,
+  url: `${SITE}/about`,
+  name: title,
+  description,
+  inLanguage: "en-IN",
+  isPartOf: { "@id": `${SITE}/#website` },
+  about: { "@id": `${SITE}/#organization` },
+  mainEntity: {
+    "@type": "Organization",
+    "@id": `${SITE}/#organization`,
+    name: "B2Greens",
+    url: SITE,
+    founder: [
+      { "@type": "Person", name: "Anand Lal S S", jobTitle: "Founder and CEO" },
+      { "@type": "Person", name: "Keerthi Krishnakumar Nair", jobTitle: "Co-Founder" },
+    ],
+    areaServed: { "@type": "City", name: "Bangalore" },
+  },
+};
   return (
     <div style={{ backgroundColor: PAPER }}>
       {/* Hero */}
+      <script                                  
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+      }}
+    />
       <section className="relative isolate min-h-[640px] overflow-hidden lg:min-h-[760px]">
         <Image
           src="/images/story/story-hero.webp"
@@ -204,7 +259,7 @@ export default function AboutPage() {
             className={`${serif.className} mt-2 text-6xl font-bold leading-[0.95] lg:text-[5.75rem]`}
             style={{ ...condensed, color: FOREST }}
           >
-            Our Story
+            <span className="sr-only">B2Greens: </span> Our Story
           </h1>
           <p className="mt-4 text-xl text-[#1f2a1c] lg:text-2xl">A small seed. A big why.</p>
           <p className="mt-5 max-w-[27rem] text-[15px] leading-relaxed text-[#2f352c]">

@@ -15,11 +15,31 @@ import {
 import { subscriptionPlans } from "@/lib/subscriptions";
 import { FOREST, Note, PAPER, TornEdge, TornPhoto, condensed, roughMaskStyle, script, serif } from "@/components/story/primitives";
 import { SubscribeButton } from "@/components/story/SubscribeButton";
+import { SITE_URL } from "@/lib/site";
+
+const TITLE = "Weekly Microgreen Tea Subscription Boxes | B2Greens";
+const DESCRIPTION =
+  "Subscribe to weekly microgreen tea boxes from B2Greens. Brewed fresh, delivered free across Bangalore. Skip, pause or cancel anytime. No lock-in.";
 
 export const metadata: Metadata = {
-  title: "Weekly Microgreen Tea Subscription Boxes | Mini Greens Company",
+  title: { absolute: TITLE },
+  description: DESCRIPTION,
   alternates: { canonical: "/subscriptions" },
-  description: "Weekly boxes of microgreen tea blends, brewed fresh and delivered to your door.",
+  openGraph: {
+    type: "website",
+    url: "/subscriptions",
+    siteName: "B2Greens",
+    locale: "en_IN",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [{ url: "/images/story/subs-og.jpg", width: 1200, height: 630, alt: "B2Greens microgreen tea subscription boxes" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: ["/images/story/subs-og.jpg"],
+  },
 };
 
 type HowStep = { n: string; icon: PhosphorIcon; title: string; kicker: string; body: string };
@@ -60,14 +80,47 @@ const CARD_TILTS = [-0.8, 0.6, -0.4, 0.7, -0.6, 0.5];
 
 export default function SubscriptionsPage() {
   const firstPopular = subscriptionPlans.find((p) => p.isPopular)?.id;
-
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": `${SITE_URL}/subscriptions#webpage`,
+      url: `${SITE_URL}/subscriptions`,
+      name: TITLE,
+      description: DESCRIPTION,
+      inLanguage: "en-IN",
+      isPartOf: { "@id": `${SITE_URL}/#website` },
+    },
+    ...subscriptionPlans.map((plan) => ({
+      "@type": "Product",
+      name: `${plan.name} (B2Greens microgreen tea subscription)`,
+      description: plan.description,
+      brand: { "@type": "Brand", name: "B2Greens" },
+      offers: {
+        "@type": "Offer",
+        url: `${SITE_URL}/subscriptions`,
+        priceCurrency: "INR",
+        price: plan.price,
+        availability: "https://schema.org/InStock",
+        seller: { "@id": `${SITE_URL}/#organization` },
+      },
+    })),
+  ],
+};
   return (
     <div style={{ backgroundColor: PAPER }}>
+      <script
+  type="application/ld+json"
+  dangerouslySetInnerHTML={{
+    __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+  }}
+/>
       {/* Hero */}
       <section className="relative isolate min-h-[600px] overflow-hidden lg:min-h-[700px]">
         <Image
           src="/images/story/subs-hero.webp"
-          alt="A kraft box of Mini Greens tea tubes on a stone wall above misty green hills at sunrise"
+          alt="A kraft box of B2Greens tea tubes on a stone wall above misty green hills at sunrise"
           fill
           priority
           sizes="100vw"
@@ -272,7 +325,7 @@ export default function SubscriptionsPage() {
           <div className="relative lg:col-span-5">
             <TornPhoto
               src="/images/journal/grow-room.webp"
-              alt="Shelves of microgreens growing under soft lights, dried and blended into Mini Greens teas"
+              alt="Shelves of microgreens growing under soft lights, dried and blended into B2Greens teas"
               seed={97}
               tilt={-1.5}
             />

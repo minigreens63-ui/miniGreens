@@ -1,5 +1,5 @@
 // Falls back to the production domain until NEXT_PUBLIC_SITE_URL is set for this environment.
 export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ?? "https://minigreens.com";
+  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ?? "https://b2greens.com";
 
-export const SITE_NAME = "Mini Greens Company";
+export const SITE_NAME = "B2Greens";

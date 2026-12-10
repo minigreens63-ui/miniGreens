@@ -8,7 +8,8 @@ import { createSupabasePublicClient } from "@/lib/supabase/public";
 import { resolveProductImage } from "@/lib/productImages";
 import { categoryCopy, VISIBLE_CATEGORY_SLUGS } from "@/lib/categories";
 import { FOREST, Note, PAPER, TornEdge, TornPhoto, condensed, serif } from "@/components/story/primitives";
-
+import { SITE_URL } from "@/lib/site";
+import { BRAND_OG_IMAGE } from "@/lib/brand";
 // Handwritten aside in the hero, per category.
 const HERO_NOTES: Record<string, string[]> = {
   "tea-blends": ["Steep it.", "Sip it.", "Feel it."],
@@ -17,12 +18,40 @@ const HERO_NOTES: Record<string, string[]> = {
 };
 const DEFAULT_NOTE = ["Grown with", "care, cut", "to order."];
 
-export const metadata: Metadata = {
-  title: "Shop Microgreen Tea Blends | Mini Greens Company",
-  description:
-    "Order caffeine-free microgreen tea blends, brewed fresh and delivered across Bengaluru.",
-  alternates: { canonical: "/shop" },
-};
+
+
+const TITLE = "Shop Microgreen Tea Blends | B2Greens";
+const DESCRIPTION =
+  "Order caffeine-free microgreen tea blends from B2Greens. Brewed fresh, pesticide-free and delivered across Bangalore.";
+
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<{ search?: string }>;
+}): Promise<Metadata> {
+  const { search } = await searchParams;
+  return {
+    title: { absolute: TITLE },
+    description: DESCRIPTION,
+    alternates: { canonical: "/shop" },
+    robots: search?.trim() ? { index: false, follow: true } : undefined,
+    openGraph: {
+      type: "website",
+      url: "/shop",
+      siteName: "B2Greens",
+      locale: "en_IN",
+      title: TITLE,
+      description: DESCRIPTION,
+      images: [{ url: BRAND_OG_IMAGE, width: 1200, height: 630, alt: "B2Greens microgreen tea blends" }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: TITLE,
+      description: DESCRIPTION,
+      images: [BRAND_OG_IMAGE],
+    },
+  };
+}
 
 export const revalidate = 60;
 
@@ -92,14 +121,30 @@ export default async function ShopPage({
   const copy = categoryCopy(activeSlug ? (catBySlug.get(activeSlug) ?? null) : null);
 
   const note = (activeSlug && HERO_NOTES[activeSlug]) || DEFAULT_NOTE;
-
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: TITLE,
+  itemListElement: rows.map((p, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    url: `${SITE_URL}/shop/${p.slug}`,
+    name: p.name,
+  })),
+};
   return (
     <div style={{ backgroundColor: PAPER }}>
       {/* Hero */}
+      <script
+  type="application/ld+json"
+  dangerouslySetInnerHTML={{
+    __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+  }}
+/>
       <section className="relative isolate min-h-[520px] overflow-hidden lg:min-h-[600px]">
         <Image
           src="/images/story/bannermobile.png"
-          alt="A Mini Greens Root & Leaf Balance tea tin and cup on a wooden table above misty tea hills at sunrise"
+          alt="A B2Greens Root & Leaf Balance tea tin and cup on a wooden table above misty tea hills at sunrise"
           fill
           priority
           sizes="100vw"
@@ -107,7 +152,7 @@ export default async function ShopPage({
         />
         <Image
           src="/images/story/shopbannerpc.png"
-          alt="A Mini Greens Root & Leaf Balance tea tin and cup on a wooden table above misty tea hills at sunrise"
+          alt="A B2Greens Root & Leaf Balance tea tin and cup on a wooden table above misty tea hills at sunrise"
           fill
           priority
           sizes="100vw"
@@ -200,8 +245,8 @@ export default async function ShopPage({
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-x-6">
           <div className="relative lg:col-span-5">
             <TornPhoto
-              src="/images/story/step-03-box.webp"
-              alt="A kraft Mini Greens box packed with trays of fresh pea shoots"
+              src="/images/story/step-03-box.png"
+             alt="A kraft B2Greens box packed with trays of fresh pea shoots"
               seed={83}
               tilt={-1.5}
             />

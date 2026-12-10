@@ -2,12 +2,32 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { PageShell } from "@/components/PageShell";
+import { SITE_URL } from "@/lib/site";
+import { BRAND_OG_IMAGE } from "@/lib/brand";
+
+const TITLE = "Sumam: Women Entrepreneurship Program, Grow Microgreens | B2Greens";
+const DESCRIPTION =
+  "Join Sumam by B2Greens. Get a microgreens starter kit and training, grow at home, and sell with us. Build your own income with no platform fee.";
 
 export const metadata: Metadata = {
-  title: "Women Who Grow, Families That Rise | B2Greens",
-  description:
-    "Start growing microgreens at home with our starter kit and training, sell them with B2Greens, and build an income of your own, with no platform fee.",
+  title: { absolute: TITLE },
+  description: DESCRIPTION,
   alternates: { canonical: "/women-who-grow" },
+  openGraph: {
+    type: "website",
+    url: "/women-who-grow",
+    siteName: "B2Greens",
+    locale: "en_IN",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [{ url: BRAND_OG_IMAGE, width: 1200, height: 630, alt: "Sumam, B2Greens women entrepreneurship program" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [BRAND_OG_IMAGE],
+  },
 };
 
 const PILLARS = [
@@ -40,6 +60,28 @@ const IMPACT = [
 ];
 
 export default function WomenWhoGrowPage() {
+  const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": `${SITE_URL}/women-who-grow#webpage`,
+      url: `${SITE_URL}/women-who-grow`,
+      name: TITLE,
+      description: DESCRIPTION,
+      inLanguage: "en-IN",
+      isPartOf: { "@id": `${SITE_URL}/#website` },
+      about: { "@id": `${SITE_URL}/#organization` },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+        { "@type": "ListItem", position: 2, name: "Sumam", item: `${SITE_URL}/women-who-grow` },
+      ],
+    },
+  ],
+};
   return (
     <PageShell
       eyebrow="Women entrepreneurship"
@@ -48,10 +90,16 @@ export default function WomenWhoGrowPage() {
       badge={
         <span className="inline-flex items-center gap-2 rounded-full bg-(--color-leaf) px-5 py-2 text-sm font-semibold text-white shadow-[0_4px_14px_rgba(31,58,36,0.25)]">
           <span className="font-serif-display text-base">Sumam</span>
-          <span className="text-white/80">· B2Greens&apos;s women entrepreneurship program</span>
+         <span className="text-white/80">· B2Greens&apos; women entrepreneurship program</span>
         </span>
       }
     >
+      <script
+  type="application/ld+json"
+  dangerouslySetInnerHTML={{
+    __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+  }}
+/>
       <div className="space-y-16 pb-16">
         {/* Hero image */}
         <figure>

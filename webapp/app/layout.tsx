@@ -33,7 +33,7 @@ const inter = Inter({
   subsets: ["latin"],
 });
 
-const DEFAULT_TITLE = `Mini Greens Company | ${BRAND_CLAIM_SHORT}`;
+const DEFAULT_TITLE = ` B2Greens | ${BRAND_CLAIM_SHORT}`;
 const DEFAULT_DESCRIPTION =
   `${BRAND_CLAIM_SHORT}. Handpicked microgreen tea blends grown with care, delivered fresh to your doorstep.`;
 const DEFAULT_OG_IMAGE = BRAND_OG_IMAGE;
