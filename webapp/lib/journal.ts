@@ -30,13 +30,13 @@ const BRAND_POSTS: JournalPost[] = [
     readTime: "4 min read",
     category: "Farm",
     excerpt:
-      "Mini Greens started with a personal search for real, fresh nutrition in a busy city. Here is how that turned into India's first microgreens brand.",
+      "B2Greens started with a personal search for real, fresh nutrition in a busy city. Here is how that turned into India's first microgreens brand.",
     image: "/images/journal/broccoli-microgreens.webp",
     imageAlt: "A bowl of fresh microgreens on a sunlit counter",
     body: [
       {
         type: "p",
-        text: "Mini Greens was born from a simple personal struggle: finding real, fresh nutrition in the middle of a busy city life. That search led to microgreens, and to a fascination with modern, efficient agriculture.",
+        text: "B2Greens was born from a simple personal struggle: finding real, fresh nutrition in the middle of a busy city life. That search led to microgreens, and to a fascination with modern, efficient agriculture.",
       },
       { type: "h2", text: "From a curiosity to a brand" },
       {
@@ -65,7 +65,7 @@ const BRAND_POSTS: JournalPost[] = [
     readTime: "5 min read",
     category: "Nutrition",
     excerpt:
-      "A handful of broccoli microgreens carries a concentration of sulforaphane you would struggle to match with a whole head of broccoli. Here's what the research actually says.",
+      "Broccoli microgreens can carry more sulforaphane than a mature head of broccoli. Here is what the research actually says, and what it does not.",
     image: "/images/journal/broccoli-microgreens.webp",
     imageAlt: "A bowl of broccoli microgreens beside a whole head of broccoli on a sunlit counter",
     body: [
@@ -208,7 +208,7 @@ const BRAND_POSTS: JournalPost[] = [
     readTime: "7 min read",
     category: "Farm",
     excerpt:
-      "Reusable trays, a closed-loop water system, and the parts of our operation we're still not happy with.",
+      "Reusable trays, a closed-loop water system and the parts of our small farm we are still working to improve. An honest look at sustainability.",
     image: "/images/home/farm-hands.webp",
     imageAlt: "Hands holding a freshly harvested clump of pea shoots in the greenhouse",
     body: [
@@ -254,7 +254,7 @@ const BRAND_POSTS: JournalPost[] = [
     readTime: "5 min read",
     category: "Farm",
     excerpt:
-      "Growing under lights doesn't mean ignoring the seasons. Our rotation still follows what grows best, and when.",
+      "Growing indoors under lights does not mean ignoring the seasons. See how our indoor farm in Bangalore plans what to grow and when.",
     image: "/images/journal/grow-room.webp",
     imageAlt: "Shelves of microgreen trays under soft grow lights in a bright indoor grow room",
     body: [
@@ -287,9 +287,9 @@ const BRAND_POSTS: JournalPost[] = [
     readTime: "3 min read",
     category: "Farm",
     excerpt:
-      "Six people, one growing room, and a 4am start. A short introduction to the hands that cut your greens.",
+      "Meet the six-person team behind your weekly microgreens box: a 4am harvest, one growing room and hands that cut every tray to order.",
     image: "/images/story/step-03-box.webp",
-    imageAlt: "A Mini Greens delivery box packed with fresh microgreen trays",
+    imageAlt: "A B2Greens delivery box packed with fresh microgreen trays",
     body: [
       {
         type: "p",

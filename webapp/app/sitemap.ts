@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { createClient } from "@supabase/supabase-js";
 import { SITE_URL } from "@/lib/site";
-import { JOURNAL_POSTS } from "@/lib/journal";
+import { JOURNAL_POSTS, toIsoDate } from "@/lib/journal";
 
 const STATIC_ROUTES: Array<{ path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"] }> = [
   { path: "", priority: 1, changeFrequency: "daily" },
@@ -50,6 +50,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const blogEntries: MetadataRoute.Sitemap = JOURNAL_POSTS.map((post) => ({
     url: `${SITE_URL}/blog/${post.slug}`,
+    lastModified: toIsoDate(post.date),
     changeFrequency: "monthly",
     priority: 0.6,
   }));

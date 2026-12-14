@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import { JOURNAL_POSTS, getJournalPost, toIsoDate } from "@/lib/journal";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
+import { createLinker } from "@/lib/journal-links";
 
 export function generateStaticParams() {
   return JOURNAL_POSTS.map((post) => ({ slug: post.slug }));
@@ -17,19 +18,24 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const post = getJournalPost(slug);
-  if (!post) return { title: "Story Not Found | Mini Greens Company" };
+  if (!post) return { title: `Story Not Found | ${SITE_NAME}` };
 
   const url = `${SITE_URL}/blog/${post.slug}`;
 
   return {
-    title: `${post.title} | Mini Greens Company`,
+    title: `${post.title} | ${SITE_NAME}`,
     description: post.excerpt,
     alternates: { canonical: url },
     openGraph: {
       type: "article",
+      siteName: SITE_NAME,
       title: post.title,
       description: post.excerpt,
       url,
+      publishedTime: toIsoDate(post.date),
+      modifiedTime: toIsoDate(post.date),
+      section: post.category,
+      authors: [SITE_NAME],
       images: [{ url: post.image, alt: post.imageAlt }],
     },
     twitter: {
@@ -46,8 +52,17 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   const post = getJournalPost(slug);
   if (!post) notFound();
 
-  const related = JOURNAL_POSTS.filter((p) => p.slug !== post.slug && p.category === post.category).slice(0, 2);
+  const sameCategory = JOURNAL_POSTS.filter((p) => p.slug !== post.slug && p.category === post.category);
+  const others = JOURNAL_POSTS.filter((p) => p.slug !== post.slug && p.category !== post.category);
+  const related = [...sameCategory, ...others].slice(0, 4);
   const url = `${SITE_URL}/blog/${post.slug}`;
+  const linkify = createLinker(post.slug);
+  const isoDate = toIsoDate(post.date);
+  const wordCount = post.body
+    .map((b) => (b.type === "list" ? b.items.join(" ") : b.text))
+    .join(" ")
+    .split(/\s+/).length;
+  const logo = { "@type": "ImageObject", url: `${SITE_URL}/images/B2Greens_logo_dark.png` };
 
   const articleJsonLd = {
     "@context": "https://schema.org",
@@ -55,9 +70,13 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     headline: post.title,
     description: post.excerpt,
     image: [`${SITE_URL}${post.image}`],
-    datePublished: toIsoDate(post.date),
+    datePublished: isoDate,
+    dateModified: isoDate,
+    articleSection: post.category,
+    wordCount,
+    inLanguage: "en-IN",
     author: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
-    publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+    publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL, logo },
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
   };
 
@@ -65,8 +84,9 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Journal", item: `${SITE_URL}/blog` },
-      { "@type": "ListItem", position: 2, name: post.title, item: url },
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+      { "@type": "ListItem", position: 2, name: "Journal", item: `${SITE_URL}/blog` },
+      { "@type": "ListItem", position: 3, name: post.title, item: url },
     ],
   };
 
@@ -129,14 +149,14 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               return (
                 <ul key={i} className="list-disc space-y-2 pl-5 text-[15px] leading-relaxed text-(--color-forest)/80">
                   {block.items.map((item, j) => (
-                    <li key={j}>{item}</li>
+                    <li key={j}>{linkify(item, `li${i}-${j}`)}</li>
                   ))}
                 </ul>
               );
             }
             return (
               <p key={i} className="text-[15px] leading-relaxed text-(--color-forest)/80">
-                {block.text}
+                {linkify(block.text, `p${i}`)}
               </p>
             );
           })}
@@ -162,7 +182,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       {related.length > 0 && (
         <section className="mx-auto max-w-3xl px-6 pb-16 md:px-10">
           <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-(--color-leaf)">
-            More in {post.category}
+            Keep reading
           </p>
           <div className="mt-4 grid gap-5 sm:grid-cols-2">
             {related.map((r) => (

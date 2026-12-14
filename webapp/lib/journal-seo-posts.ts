@@ -51,7 +51,7 @@ export const SEO_JOURNAL_POSTS: JournalPost[] = [
         "Eating the roots. Always cut above the soil line and wash the greens.",
       ),
       h("Prefer to skip the growing?"),
-      p("If you would rather have them ready to eat, Mini Greens harvests microgreens to order and delivers them fresh across Bangalore. Growing at home is still a great way to see how much goes into every tray."),
+      p("If you would rather have them ready to eat, B2Greens harvests microgreens to order and delivers them fresh across Bangalore. Growing at home is still a great way to see how much goes into every tray."),
     ],
   },
   {
@@ -61,7 +61,7 @@ export const SEO_JOURNAL_POSTS: JournalPost[] = [
     readTime: "5 min read",
     category: "Nutrition",
     excerpt:
-      "Broccoli, radish, sunflower, pea, beetroot and mustard: what each popular microgreen tastes like and what it offers nutritionally.",
+      "Broccoli, radish, sunflower, pea, beetroot and mustard: what each popular microgreen tastes like, what it offers nutritionally and how to eat it.",
     image: img("best-microgreens-and-their-benefits"),
     imageAlt: "Small bowls of assorted microgreens including broccoli, radish, sunflower and pea shoots",
     body: [
@@ -94,7 +94,7 @@ export const SEO_JOURNAL_POSTS: JournalPost[] = [
     readTime: "4 min read",
     category: "Farm",
     excerpt:
-      "Where to buy fresh microgreens in Bangalore, what they should cost, and how to tell a fresh tray from a tired one.",
+      "Where to buy fresh microgreens in Bangalore, what they should cost and how to tell a fresh, just-cut tray from a tired one before you buy.",
     image: img("buy-microgreens-in-bangalore"),
     imageAlt: "A hand holding a box of freshly harvested mixed microgreens in a bright Bangalore kitchen",
     body: [
@@ -115,7 +115,7 @@ export const SEO_JOURNAL_POSTS: JournalPost[] = [
         "Sold on the tray or cut to order rather than pre-washed and sitting in cold storage.",
       ),
       h("Why harvest-to-order matters"),
-      p("Microgreens continue to age once they are cut. A tray harvested the morning it ships tastes sweeter, lasts longer and loses fewer nutrients than one that has spent days in transit. That is why Mini Greens cuts to order and delivers across Bangalore."),
+      p("Microgreens continue to age once they are cut. A tray harvested the morning it ships tastes sweeter, lasts longer and loses fewer nutrients than one that has spent days in transit. That is why B2Greens cuts to order and delivers across Bangalore."),
       h("Ready to order?"),
       p("Browse fresh trays, tea blends and juices in the shop, or set up a weekly subscription so your greens arrive without you having to think about it."),
     ],
@@ -127,7 +127,7 @@ export const SEO_JOURNAL_POSTS: JournalPost[] = [
     readTime: "5 min read",
     category: "Nutrition",
     excerpt:
-      "What broccoli microgreens are, how they compare to mature broccoli, and simple ways to eat them every day.",
+      "What broccoli microgreens are, how their nutrition compares to mature broccoli, and simple, tasty ways to eat them every day.",
     image: img("broccoli-microgreens-benefits-nutrition-recipes"),
     imageAlt: "A dense tray of dark green broccoli microgreens with a bowl of harvested shoots",
     body: [
@@ -149,7 +149,7 @@ export const SEO_JOURNAL_POSTS: JournalPost[] = [
       ),
       h("Storage and safety tips"),
       p("Keep them dry in a container lined with paper towel and use within a week. Rinse gently before eating. Broccoli microgreens are generally safe for healthy adults; people on blood thinners should ask their doctor about vitamin K intake."),
-      p("Mini Greens grows broccoli microgreens pesticide-free and cuts them to order, so what arrives at your door is as fresh as a tray can be."),
+      p("B2Greens grows broccoli microgreens pesticide-free and cuts them to order, so what arrives at your door is as fresh as a tray can be."),
     ],
   },
   {
@@ -186,7 +186,7 @@ export const SEO_JOURNAL_POSTS: JournalPost[] = [
     readTime: "4 min read",
     category: "Nutrition",
     excerpt:
-      "Microgreens contain some protein, and sunflower and pea shoots contain more than most. Here is what to realistically expect.",
+      "Do microgreens have protein? Some do, and sunflower and pea shoots have more than most. Here is what to realistically expect from a serving.",
     image: img("do-microgreens-have-protein"),
     imageAlt: "A bowl of sunflower and pea shoot microgreens beside chickpeas, lentils and pumpkin seeds",
     body: [
@@ -217,7 +217,7 @@ export const SEO_JOURNAL_POSTS: JournalPost[] = [
     readTime: "4 min read",
     category: "Nutrition",
     excerpt:
-      "Microgreens are low in calories and high in flavour, which can help you eat better. Here is how to use them sensibly.",
+      "Microgreens are low in calories and high in flavour, which can help you eat better. Here is how to use them sensibly as part of a balanced diet.",
     image: img("microgreens-for-weight-loss"),
     imageAlt: "A healthy grain bowl topped with fresh microgreens beside a glass of water",
     body: [
@@ -248,7 +248,7 @@ export const SEO_JOURNAL_POSTS: JournalPost[] = [
     readTime: "5 min read",
     category: "Kitchen",
     excerpt:
-      "Six easy ways to cook and serve microgreens at home, from a five-minute green smoothie to a proper salad bowl.",
+      "Six easy microgreens recipes to try at home, from a five-minute green smoothie to a proper salad bowl, with simple tips for every meal.",
     image: img("best-microgreens-recipes-salads-smoothies"),
     imageAlt: "A green smoothie, avocado toast and salad bowl all topped with fresh microgreens",
     body: [
@@ -280,7 +280,7 @@ export const SEO_JOURNAL_POSTS: JournalPost[] = [
     readTime: "4 min read",
     category: "Nutrition",
     excerpt:
-      "Can microgreens fit into a diabetes-friendly diet? A cautious, plain-language look at what they can and cannot do.",
+      "Can microgreens fit into a diabetes-friendly diet? A cautious, plain-language look at what they can and cannot do, and when to ask your doctor.",
     image: img("microgreens-for-diabetes"),
     imageAlt: "A balanced Indian plate of millet roti, dal and vegetables garnished with microgreens",
     body: [
@@ -310,7 +310,7 @@ export const SEO_JOURNAL_POSTS: JournalPost[] = [
     readTime: "4 min read",
     category: "Nutrition",
     excerpt:
-      "What green and herbal tea blends offer, when to drink them, and how to brew a better cup.",
+      "What microgreen and herbal tea blends offer, the best time of day to drink them, and simple tips to brew a better, fresher-tasting cup at home.",
     image: img("microgreen-tea-benefits-when-to-drink"),
     imageAlt: "A glass cup of pale green herbal tea with mint and lemon beside a bowl of dried tea blend",
     body: [
@@ -338,7 +338,7 @@ export const SEO_JOURNAL_POSTS: JournalPost[] = [
       ),
       h("A word on detox claims"),
       p("Your liver and kidneys do the detoxing. Tea can be part of a healthy routine, but it will not flush toxins or melt fat. If you are pregnant, breastfeeding or on medication, check with your doctor about herbs and caffeine."),
-      p("Explore Mini Greens' tea blends in the shop to try fresh, small-batch flavours."),
+      p("Explore B2Greens' tea blends in the shop to try fresh, small-batch flavours."),
     ],
   },
   {
@@ -348,7 +348,7 @@ export const SEO_JOURNAL_POSTS: JournalPost[] = [
     readTime: "4 min read",
     category: "Nutrition",
     excerpt:
-      "Microgreens are safe for most people. Here is how to wash, store and eat them safely, and who should take extra care.",
+      "Microgreens are safe for most people. Learn how to wash, store and eat them safely, plus who should take extra care and when to check with a doctor.",
     image: img("microgreens-side-effects-and-safety"),
     imageAlt: "Hands rinsing fresh microgreens in a colander under running water",
     body: [
@@ -370,7 +370,7 @@ export const SEO_JOURNAL_POSTS: JournalPost[] = [
       h("Who should take extra care"),
       p("Pregnant women, young children, older adults and anyone with a weakened immune system should be careful with raw produce in general. Wash microgreens well, or lightly cook them, and ask your doctor if you are unsure."),
       h("Are microgreens grown safely?"),
-      p("At Mini Greens, trays are grown indoors without pesticides, harvested to order and packed the same morning. If you are ever unsure about a batch, contact us."),
+      p("At B2Greens, trays are grown indoors without pesticides, harvested to order and packed the same morning. If you are ever unsure about a batch, contact us."),
     ],
   },
   {
@@ -380,7 +380,7 @@ export const SEO_JOURNAL_POSTS: JournalPost[] = [
     readTime: "3 min read",
     category: "Kitchen",
     excerpt:
-      "Microgreens are delicate. These storage tips keep them crisp for up to a week.",
+      "How to store microgreens so they stay fresh and crisp for up to a week: simple fridge, container and paper towel tips that actually work.",
     image: img("how-to-store-microgreens"),
     imageAlt: "Fresh microgreens stored in a glass container lined with paper towel in a refrigerator",
     body: [
@@ -441,7 +441,7 @@ export const SEO_JOURNAL_POSTS: JournalPost[] = [
         "Overpromising health claims.",
         "Underpricing and forgetting delivery cost.",
       ),
-      h("Partner with Mini Greens"),
+      h("Partner with B2Greens"),
       p("If you would rather focus on growing, or you own a café or store and want a dependable supply, our partner programme is built for you. Apply on our partner page and we will get in touch."),
     ],
   },
@@ -452,7 +452,7 @@ export const SEO_JOURNAL_POSTS: JournalPost[] = [
     readTime: "4 min read",
     category: "Nutrition",
     excerpt:
-      "Two of the most popular, hearty microgreens. What sunflower and pea shoots offer and how to cook with them.",
+      "Sunflower and pea shoots are two of the most popular, hearty microgreens. See what they offer nutritionally and how to cook and eat them.",
     image: img("sunflower-and-pea-shoots-benefits"),
     imageAlt: "Piles of fresh sunflower shoots and pea shoots on a light wooden board with seeds",
     body: [
@@ -469,7 +469,7 @@ export const SEO_JOURNAL_POSTS: JournalPost[] = [
         "Stack either in a sandwich or wrap for crunch.",
       ),
       h("Buying and storing tips"),
-      p("Look for firm stems and bright colour. Store dry and cool, and eat within 5 to 7 days. Both varieties are available fresh from Mini Greens, cut to order in Bangalore."),
+      p("Look for firm stems and bright colour. Store dry and cool, and eat within 5 to 7 days. Both varieties are available fresh from B2Greens, cut to order in Bangalore."),
     ],
   },
   {
@@ -479,7 +479,7 @@ export const SEO_JOURNAL_POSTS: JournalPost[] = [
     readTime: "4 min read",
     category: "Kitchen",
     excerpt:
-      "Growing and eating microgreens can turn fussy eaters into curious ones. Here are simple, child-friendly ideas.",
+      "Growing and eating microgreens can turn fussy eaters into curious ones. Here are simple, child-friendly ideas to get kids eating more greens.",
     image: img("microgreens-for-kids"),
     imageAlt: "A smiling child sprinkling microgreens on a bowl of pasta at a kitchen table",
     body: [
@@ -510,7 +510,7 @@ export const SEO_JOURNAL_POSTS: JournalPost[] = [
     readTime: "5 min read",
     category: "Farm",
     excerpt:
-      "How a woman can start a home microgreens business in India: what to learn, what to grow, how to sell, and where Mini Greens fits in.",
+      "How a woman can start a home microgreens business in India: what to learn, what to grow, how to sell, and where B2Greens fits in.",
     image: "/images/women-who-grow/hero.webp",
     imageAlt: "A woman tending trays of fresh microgreens on a wooden shelf at home",
     body: [
@@ -531,8 +531,8 @@ export const SEO_JOURNAL_POSTS: JournalPost[] = [
       ),
       h("Start small and test"),
       p("Begin with two or three varieties that grow quickly and are popular with buyers, such as radish, mustard and sunflower. Grow one small batch, sell it to family and neighbours, and note what they ask for again. Adjust the mix before you scale up."),
-      h("Where Mini Greens fits in"),
-      p("Mini Greens Company supports women who want to grow and sell microgreens. We provide a starter kit with seeds, training on growing and selling, and a platform to sell your harvest. Partner women keep their earnings, because there is no platform fee. You bring the care and the commitment."),
+      h("Where B2Greens fits in"),
+      p("B2Greens supports women who want to grow and sell microgreens. We provide a starter kit with seeds, training on growing and selling, and a platform to sell your harvest. Partner women keep their earnings, because there is no platform fee. You bring the care and the commitment."),
       p("If you want to explore the program, read about it on our Women Who Grow page and start with a partner application."),
       h("Keep it safe and simple"),
       p("Wash microgreens well before selling or serving, keep trays clean and dry between batches, and label what you pack with the harvest date. If you are unsure about food safety rules for selling in your area, check with your local authority before you scale up."),

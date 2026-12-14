@@ -3,14 +3,25 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, BookOpenText, Flask, Plant } from "@phosphor-icons/react/dist/ssr";
 import { JOURNAL_POSTS } from "@/lib/journal";
+import { SITE_NAME } from "@/lib/site";
 import { JournalGrid } from "@/components/journal/JournalGrid";
 import { ScriptNote } from "@/components/home/ScriptNote";
 
 export const metadata: Metadata = {
-  title: "The Journal: Microgreens Guides & Farm Stories | Mini Greens Company",
+  title: `The Journal: Microgreens Guides & Farm Stories | ${SITE_NAME}`,
   description:
     "Practical guides on microgreens nutrition, storage and recipes, plus stories from our indoor farm in Bangalore.",
   alternates: { canonical: "/blog" },
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    title: `The Journal: Microgreens Guides & Farm Stories | ${SITE_NAME}`,
+    description:
+      "Practical guides on microgreens nutrition, storage and recipes, plus stories from our indoor farm in Bangalore.",
+    url: "/blog",
+    images: [{ url: JOURNAL_POSTS[0].image, alt: JOURNAL_POSTS[0].imageAlt }],
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 const THEMES = [

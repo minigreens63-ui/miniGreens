@@ -41,14 +41,14 @@ export const metadata: Metadata = {
 };
 
 const FARM_ADDRESS = "123 Green Farm Road, Wayanad, Kerala 673121";
-const EMAIL = "theminigreenscompany@gmail.com"; // swap to new-domain email when ready
+const EMAIL = "b2greens.ind@gmail.com"; // swap to new-domain email when ready
 const DETAILS = [
   { icon: Phone, label: "Call us", value: "+91 99803 44273", href: "tel:+919980344273" },
   {
     icon: EnvelopeSimple,
     label: "Email",
-    value: "theminigreenscompany@gmail.com",
-    href: "mailto:theminigreenscompany@gmail.com",
+    value: "b2greens.ind@gmail.com",
+    href: "mailto:b2greens.ind@gmail.com",
   },
   { icon: MapPin, label: "The farm", value: "Green Farm Road, Wayanad" },
   { icon: Clock, label: "Hours", value: "Mon – Sat, 7:00 – 18:00" },
@@ -226,7 +226,7 @@ const jsonLd = {
                   volumes and delivery days. We usually reply within one working day.
                 </p>
                 <a
-                  href="mailto:theminigreenscompany@gmail.com"
+                  href="mailto:b2greens.ind@gmail.com"
                   className="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-(--color-forest) transition-colors hover:bg-(--color-sun)"
                 >
                   Email the Team

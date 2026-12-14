@@ -41,11 +41,11 @@ const COLUMNS = [
 ];
 
 const SOCIALS = [
-  { label: "Instagram", href: "https://www.instagram.com/minigreenscompany?stkn=Z2xicDlsMTV3aDR2", Icon: InstagramLogo },
+  { label: "Instagram", href: "https://www.instagram.com/b2greens", Icon: InstagramLogo },
   { label: "YouTube", href: "https://youtube.com/@minigreenscompany?si=qGXg6oBTXMWQc8Ps", Icon: YoutubeLogo },
   { label: "LinkedIn", href: "https://www.linkedin.com/company/mini-greens-company/", Icon: LinkedinLogo },
   { label: "X", href: "https://x.com/MiniGreencompay", Icon: XLogo },
-  { label: "Email", href: "mailto:theminigreenscompany@gmail.com", Icon: EnvelopeSimple },
+  { label: "Email", href: "mailto:b2greens.ind@gmail.com", Icon: EnvelopeSimple },
 ];
 
 export function Footer() {
