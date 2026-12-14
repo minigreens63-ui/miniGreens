@@ -75,7 +75,7 @@ export async function addKycDocuments(partnerId: string, docs: KycDocument[]) {
 
 // The public "Become a Partner" apply form was removed from the webapp/mobile
 // app, so this is now the only way a partner row gets created — the applicant
-// still needs an existing MGC account (profile_id is a required FK), so admins
+// still needs an existing B2Greens account (profile_id is a required FK), so admins
 // look that account up by email/phone/name first, then create the partner
 // row for it. Created as "pending" so the existing approve/reject drawer
 // keeps working unchanged for admin-added partners too.
@@ -114,7 +114,7 @@ export async function createPartner(input: {
   return { error: error?.message ?? null };
 }
 
-// For a partner who doesn't have an MGC account yet. Creates the auth user
+// For a partner who doesn't have a B2Greens account yet. Creates the auth user
 // and emails them an invite link; the webapp/mobile app is passwordless
 // (email OTP), so that link just signs them in and lands them on /welcome
 // to finish their profile — no password-set step needed. Created as
@@ -199,7 +199,7 @@ export async function updateKycStatus(
 }
 
 // Only removes the partner row (and, via cascade, their payout records) —
-// the underlying MGC account (profiles/auth.users) is left untouched, same
+// the underlying B2Greens account (profiles/auth.users) is left untouched, same
 // as rejecting an application just without keeping the record around.
 export async function deletePartner(partnerId: string) {
   const supabase = await createSupabaseServerClient();

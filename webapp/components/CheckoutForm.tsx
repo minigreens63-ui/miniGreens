@@ -367,7 +367,7 @@ export function CheckoutForm({ submitLabel, dateLabel, confirmationTitle, confir
             className="mt-0.5 size-4 shrink-0 accent-(--color-forest)"
           />
           <span>
-            I agree to MGC&apos;s{" "}
+            I agree to B2Greens&apos;{" "}
             <Link href="/terms" className="underline">Terms &amp; Conditions</Link> and{" "}
             <Link href="/privacy" className="underline">Privacy Policy</Link>.
           </span>

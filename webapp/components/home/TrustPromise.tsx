@@ -7,7 +7,7 @@ import { ArrowRight, ArrowsClockwise, CheckCircle, Leaf, MapPin, Plant, Scissors
 
 const PROMISES: { Icon: PhosphorIcon; title: string; body: string }[] = [
   { Icon: Scissors, title: "Cut to order", body: "Microgreens are harvested for your order, never stored in a warehouse." },
-  { Icon: Plant, title: "One growing standard", body: "Grown by MGC and our partner growers, following MGC's growing practices." },
+  { Icon: Plant, title: "One growing standard", body: "Grown by B2Greens and our partner growers, following B2Greens' growing practices." },
   { Icon: Leaf, title: "Clean ingredients", body: "Plant-based with no artificial additives. Our teas are naturally caffeine-free." },
   { Icon: CheckCircle, title: "Confirmed before harvest", body: "We confirm every order before we cut, so your greens are fresh when they arrive." },
   { Icon: ArrowsClockwise, title: "No lock-in", body: "Skip a week, pause or cancel your subscription anytime." },
@@ -21,7 +21,7 @@ export function TrustPromise() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-(--color-leaf)">Why people choose us</p>
-            <h2 className="font-serif-display mt-2 text-3xl text-(--color-forest) sm:text-4xl">The MGC Promise</h2>
+            <h2 className="font-serif-display mt-2 text-3xl text-(--color-forest) sm:text-4xl">The B2Greens Promise</h2>
           </div>
           <Link
             href="/contact"

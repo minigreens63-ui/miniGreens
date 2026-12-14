@@ -35,7 +35,7 @@ const PILLARS: { icon: keyof typeof Ionicons.glyphMap; title: string; body: stri
 const STEPS = [
   { n: '1', title: 'Get your starter kit', body: 'A microgreens starter kit with seeds and everything you need to begin at home.' },
   { n: '2', title: 'Learn with training', body: 'Hands-on training on how to grow microgreens well, and how to sell them with confidence.' },
-  { n: '3', title: 'Grow and sell', body: 'Grow in your own space, and sell with MGC. We handle the orders and delivery.' },
+  { n: '3', title: 'Grow and sell', body: 'Grow in your own space, and sell with B2Greens. We handle the orders and delivery.' },
   { n: '4', title: 'Earn for yourself', body: 'Keep what you earn. You build an income and a business that belongs to you.' },
 ];
 

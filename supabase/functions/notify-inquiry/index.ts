@@ -1,4 +1,4 @@
-// Emails new contact-form submissions to the MiniGreens inbox via Resend.
+// Emails new contact-form submissions to the B2Greens inbox via Resend.
 //
 // Triggered by a Supabase Database Webhook (INSERT on public.contact_messages).
 // The webhook must send the header `x-webhook-secret: <WEBHOOK_SECRET>`.
@@ -7,9 +7,9 @@
 //   RESEND_API_KEY   Resend API key
 //   WEBHOOK_SECRET   shared secret, same value as the webhook header
 //   INQUIRY_TO       recipient inbox (default theminigreenscompany@gmail.com)
-//   INQUIRY_FROM     verified sender (default "MiniGreens Website <onboarding@resend.dev>"
+//   INQUIRY_FROM     verified sender (default "B2Greens Website <onboarding@resend.dev>"
 //                    until the domain is verified in Resend; then use e.g.
-//                    "MiniGreens Website <no-reply@mail.minigreenscompany.com>")
+//                    "B2Greens Website <no-reply@mail.minigreenscompany.com>")
 
 const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -38,7 +38,7 @@ Deno.serve(async (req) => {
       "Idempotency-Key": `inquiry-${r.id}`,
     },
     body: JSON.stringify({
-      from: Deno.env.get("INQUIRY_FROM") ?? "MiniGreens Website <onboarding@resend.dev>",
+      from: Deno.env.get("INQUIRY_FROM") ?? "B2Greens Website <onboarding@resend.dev>",
       to: [Deno.env.get("INQUIRY_TO") ?? "theminigreenscompany@gmail.com"],
       reply_to: r.email,
       subject: `[Inquiry] ${r.reason} — ${r.full_name}`,

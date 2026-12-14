@@ -306,7 +306,7 @@ function FarmStorySection() {
             From Our Farm{'\n'}to Your Cup
           </Typography>
           <Typography variant="caption" color="rgba(255,255,255,0.8)" style={{ marginTop: spacing.sm, lineHeight: 16 }}>
-            Grown by MGC and our partner growers to one quality standard, cut fresh and delivered at
+            Grown by B2Greens and our partner growers to one quality standard, cut fresh and delivered at
             their peak. No middlemen, no long storage.
           </Typography>
         </View>

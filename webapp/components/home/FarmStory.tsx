@@ -7,7 +7,7 @@ import { BRAND_CLAIM } from "@/lib/brand";
 
 const STEPS = [
   { Icon: Drop, title: "Seed", note: "Non-GMO seeds" },
-  { Icon: Plant, title: "Grow", note: "Clean spaces, MGC standards" },
+  { Icon: Plant, title: "Grow", note: "Clean spaces, B2Greens standards" },
   { Icon: Scissors, title: "Harvest", note: "Cut fresh to order" },
   { Icon: Package, title: "Deliver", note: "Straight to your door" },
 ];
@@ -43,7 +43,7 @@ export function FarmStory() {
               to Your Cup
             </h2>
             <p className="mt-4 text-[15px] leading-relaxed text-white/85">
-              Grown by MGC, {BRAND_CLAIM}, and our partner growers to one quality standard, then cut fresh and
+              Grown by B2Greens, {BRAND_CLAIM}, and our partner growers to one quality standard, then cut fresh and
               delivered at their peak. No middlemen. No long storage.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">

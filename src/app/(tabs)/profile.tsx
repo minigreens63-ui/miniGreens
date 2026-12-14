@@ -198,7 +198,7 @@ export default function ProfileScreen() {
               <View style={styles.partnerBadge}>
                 <Ionicons name="leaf" size={13} color={colors.primaryDark} />
                 <Typography variant="caption" color={colors.primaryDark} weight="bold">
-                  MGC Partner
+                  B2Greens Partner
                 </Typography>
               </View>
             )}

@@ -724,7 +724,7 @@ Went through the entire Home screen against real data — nothing left as a code
   (DOB is set on this profile); Offers banner correctly absent (no active non-birthday coupon
   exists) — all three behave exactly as their code says they should, confirming the Q8 banner fixes
   didn't regress anything.
-- **Partner banner**: shows "MGC Partner / Place a business order" for this real approved partner;
+- **Partner banner**: shows "B2Greens Partner / Place a business order" for this real approved partner;
   tapping it correctly reaches the disabled "Business Ordering Unavailable" screen (confirms the Q7
   loading-state fix also works for the signed-in path, not just signed-out).
 - **Business CTA chip deep link**: tapped "Restaurants" → `/partner/apply?type=restaurant` →

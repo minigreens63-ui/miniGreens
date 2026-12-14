@@ -244,12 +244,12 @@ otp_expiry = 3600
 # sender_name = "Admin"
 
 [auth.email.template.magic_link]
-subject = "Your MiniGreens sign-in code"
+subject = "Your B2Greens sign-in code"
 content_path = "./supabase/templates/magic_link.html"
 
 # First-time sign-ups via OTP use the confirmation template
 [auth.email.template.confirmation]
-subject = "Your MiniGreens sign-in code"
+subject = "Your B2Greens sign-in code"
 content_path = "./supabase/templates/confirmation.html"
 
 # Uncomment to customize email template

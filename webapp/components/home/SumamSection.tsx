@@ -8,7 +8,7 @@ import { ArrowRight, CheckCircle, HandHeart, Storefront } from "@phosphor-icons/
 const CHIPS = [
   { Icon: HandHeart, label: "No platform fee" },
   { Icon: CheckCircle, label: "Starter kit + training" },
-  { Icon: Storefront, label: "Sell with MGC" },
+  { Icon: Storefront, label: "Sell with B2Greens" },
 ];
 
 export function SumamSection() {
@@ -34,7 +34,7 @@ export function SumamSection() {
             When a woman earns, a family rises.
           </h2>
           <p className="mt-4 max-w-md text-[15px] leading-relaxed text-white/75">
-            Sumam is MGC&apos;s women entrepreneurship program: a starter kit and training to grow microgreens at
+            Sumam is B2Greens&apos; women entrepreneurship program: a starter kit and training to grow microgreens at
             home, and a platform to sell them with us, keeping what you earn, with no platform fee.
           </p>
 

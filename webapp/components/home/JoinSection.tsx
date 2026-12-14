@@ -128,7 +128,7 @@ export function JoinSection() {
     <section id="join" className="scroll-mt-24 bg-(--color-sun)">
       <div className="mx-auto grid max-w-7xl gap-8 px-6 py-14 md:px-10 lg:grid-cols-2 lg:items-center">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-(--color-forest)/70">Join MGC</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-(--color-forest)/70">Join B2Greens</p>
           <h2 className="font-serif-display mt-2 text-4xl leading-[1.08] text-(--color-forest) sm:text-5xl">
             Good Greens,
             <br />

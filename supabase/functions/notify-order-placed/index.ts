@@ -1,4 +1,4 @@
-// Emails the MiniGreens team whenever a new order is placed, via Resend.
+// Emails the B2Greens team whenever a new order is placed, via Resend.
 //
 // Triggered by a direct pg_net call from the `notify_order_status_change()`
 // trigger on public.orders (see supabase/migrations/*_order_email_notification.sql),
@@ -12,7 +12,7 @@
 //                        as 'order_notify_webhook_secret'
 //   ORDER_NOTIFY_TO     recipient inbox (default mgc.bangalore@gmail.com)
 //   ORDER_NOTIFY_FROM   verified sender, e.g.
-//                        "MiniGreens Orders <orders@mail.minigreenscompany.com>"
+//                        "B2Greens Orders <orders@mail.minigreenscompany.com>"
 
 const esc = (s: string) =>
   String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -51,7 +51,7 @@ Deno.serve(async (req) => {
        <b>Delivery date:</b> ${esc(order.delivery_date ?? "—")}<br>
        <b>Delivery address:</b> ${esc(address || "—")}</p>
     ${order.notes ? `<p><b>Notes:</b> ${esc(order.notes)}</p>` : ""}
-    <p><a href="https://admin.minigreenscompany.com/dashboard/orders">View in admin dashboard</a></p>`;
+    <p><a href="https://admin.b2greens.com/dashboard/orders">View in admin dashboard</a></p>`;
 
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
@@ -61,7 +61,7 @@ Deno.serve(async (req) => {
       "Idempotency-Key": `order-placed-${order.id}`,
     },
     body: JSON.stringify({
-      from: Deno.env.get("ORDER_NOTIFY_FROM") ?? "MiniGreens Orders <onboarding@resend.dev>",
+      from: Deno.env.get("ORDER_NOTIFY_FROM") ?? "B2Greens Orders <onboarding@resend.dev>",
       to: [Deno.env.get("ORDER_NOTIFY_TO") ?? "mgc.bangalore@gmail.com"],
       subject: `${order.is_gift ? "🎁 Gift order " : "New order "}${order.order_number} — ${money(order.total)}`,
       html,

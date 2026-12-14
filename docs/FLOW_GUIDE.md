@@ -255,7 +255,7 @@ row has `is_birthday_offer = true` and `is_active = true`.
 
 **Where:** device (KYC upload).
 **Do:**
-1. Profile → **Become an MGC Partner**.
+1. Profile → **Become a B2Greens Partner**.
 2. Pick a **Business Type** (chip), fill Business Name / Contact / Phone /
    Address. Optionally **Add Document** (KYC) — pick an image or PDF; it uploads
    to `partner-kyc/<your-uid>/…`.

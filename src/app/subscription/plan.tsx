@@ -367,7 +367,7 @@ export default function PlanSubscriptionScreen() {
               color={termsAccepted ? colors.primary : colors.textSecondary}
             />
             <Typography variant="caption" color={colors.textSecondary} style={styles.consentText}>
-              I agree to MGC&apos;s Terms &amp; Conditions and Privacy Policy.
+              I agree to B2Greens&apos; Terms &amp; Conditions and Privacy Policy.
             </Typography>
           </Pressable>
           <Pressable

@@ -254,7 +254,7 @@ function AddPartnerModal({ onClose, onCreated }: { onClose: () => void; onCreate
           {mode === "existing" ? (
             <div>
               <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">
-                MGC account (search by name, email or phone)
+                B2Greens account (search by name, email or phone)
               </label>
               <input
                 value={query}
