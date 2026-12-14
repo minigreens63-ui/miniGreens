@@ -14,8 +14,8 @@ export function Logo({ width = 140, className, variant = "dark" }: LogoProps) {
     <Image
       src={
         variant === "light"
-          ? "/images/b2greens_logo_light.png"
-          : "/images/b2greens_logo_dark.png"
+          ? "/images/B2Greens_logo_light.png"
+          : "/images/B2Greens_logo_dark.png"
       }
       alt="B2Greens"
       width={width}
