@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PageShell, Panel } from "@/components/PageShell";
 
 export const metadata: Metadata = {
-  title: "Returns & Refunds | Mini Greens Company",
+  title: "Returns & Refunds | B2Greens",
   description:
     "Our returns and refund policy for our fresh tea blends.",
   alternates: { canonical: "/returns" },

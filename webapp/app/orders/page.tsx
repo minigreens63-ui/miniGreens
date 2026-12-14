@@ -6,7 +6,7 @@ import { PageShell } from "@/components/PageShell";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = {
-  title: "My Orders | Mini Greens Company",
+  title: "My Orders | B2Greens",
   robots: { index: false, follow: false },
 };
 

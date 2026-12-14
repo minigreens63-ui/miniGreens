@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { AccountGate } from "./AccountGate";
 
 export const metadata: Metadata = {
-  title: "My Account | Mini Greens Company",
+  title: "My Account | B2Greens",
   robots: { index: false, follow: false },
 };
 

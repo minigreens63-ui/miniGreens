@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { PageShell } from "@/components/PageShell";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | Mini Greens Company",
+  title: "Privacy Policy | B2Greens",
   description:
-    "How Mini Greens Company collects, uses and protects your personal information.",
+    "How B2Greens collects, uses and protects your personal information.",
   alternates: { canonical: "/privacy" },
 };
 
@@ -108,7 +108,7 @@ export default function PrivacyPolicyPage() {
             </li>
             <li>
               <strong className="text-(--color-forest)">Website</strong>{" "}refers
-              to Mini Greens Company, accessible from{" "}
+              to B2Greens, accessible from{" "}
               <a
                 href="https://www.minigreenscompany.com"
                 target="_blank"

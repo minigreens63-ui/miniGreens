@@ -4,7 +4,7 @@ import { CheckCircle } from "@phosphor-icons/react/dist/ssr";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = {
-  title: "Order Confirmed | Mini Greens Company",
+  title: "Order Confirmed | B2Greens",
   robots: { index: false, follow: false },
 };
 

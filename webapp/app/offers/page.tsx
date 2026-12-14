@@ -4,7 +4,7 @@ import { PageShell } from "@/components/PageShell";
 import { OfferCard } from "@/components/OfferCard";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
-export const metadata: Metadata = { title: "My Offers | Mini Greens Company", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "My Offers | B2Greens", robots: { index: false, follow: false } };
 
 export default async function OffersPage() {
   const supabase = await createSupabaseServerClient();

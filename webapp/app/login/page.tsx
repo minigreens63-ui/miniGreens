@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { LoginForm } from "./LoginForm";
 
 export const metadata: Metadata = {
-  title: "Sign In | Mini Greens Company",
+  title: "Sign In | B2Greens",
   robots: { index: false, follow: false },
 };
 

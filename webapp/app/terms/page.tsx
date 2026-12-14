@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { PageShell } from "@/components/PageShell";
 
 export const metadata: Metadata = {
-  title: "Terms & Conditions | Mini Greens Company",
+  title: "Terms & Conditions | B2Greens",
   description:
-    "The terms and conditions for ordering fresh tea blends from Mini Greens Company.",
+    "The terms and conditions for ordering fresh tea blends from B2Greens.",
   alternates: { canonical: "/terms" },
 };
 
@@ -74,7 +74,7 @@ export default function TermsPage() {
             </li>
             <li>
               <strong className="text-(--color-forest)">Website</strong>{" "}refers to
-              Mini Greens Company, accessible from{" "}
+              B2Greens, accessible from{" "}
               <a
                 href="https://minigreenscompany.com/"
                 target="_blank"

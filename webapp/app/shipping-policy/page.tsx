@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { PageShell, Panel } from "@/components/PageShell";
 
 export const metadata: Metadata = {
-  title: "Shipping & Delivery Policy | Mini Greens Company",
+  title: "Shipping & Delivery Policy | B2Greens",
   description:
-    "Delivery areas, time slots and shipping details for fresh Mini Greens Company orders.",
+    "Delivery areas, time slots and shipping details for fresh B2Greens orders.",
   alternates: { canonical: "/shipping-policy" },
 };
 

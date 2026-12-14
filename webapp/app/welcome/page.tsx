@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ProfileForm } from "@/components/ProfileForm";
 
 export const metadata: Metadata = {
-  title: "Complete Your Profile | Mini Greens Company",
+  title: "Complete Your Profile | B2Greens",
   robots: { index: false, follow: false },
 };
 

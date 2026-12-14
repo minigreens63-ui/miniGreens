@@ -3,8 +3,8 @@ import { PageShell } from "@/components/PageShell";
 import { SumamApplyForm } from "@/components/SumamApplyForm";
 
 export const metadata: Metadata = {
-  title: "Apply to Sumam | Mini Greens Company",
-  description: "Apply to Sumam, Mini Greens Company's women entrepreneurship program.",
+  title: "Apply to Sumam | B2Greens",
+  description: "Apply to Sumam, B2Greens's women entrepreneurship program.",
   alternates: { canonical: "/women-who-grow/register" },
 };
 

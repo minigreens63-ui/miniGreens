@@ -2,6 +2,8 @@ import type { MetadataRoute } from "next";
 import { createClient } from "@supabase/supabase-js";
 import { SITE_URL } from "@/lib/site";
 import { JOURNAL_POSTS, toIsoDate } from "@/lib/journal";
+import { absoluteUrl } from "@/lib/seo";
+import { resolveProductImage } from "@/lib/productImages";
 
 const STATIC_ROUTES: Array<{ path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"] }> = [
   { path: "", priority: 1, changeFrequency: "daily" },
@@ -26,7 +28,7 @@ async function getProductSlugs() {
   const supabase = createClient(url, key);
   const { data } = await supabase
     .from("products")
-    .select("slug, updated_at")
+    .select("slug, updated_at, images")
     .eq("is_available", true);
 
   return data ?? [];
@@ -44,6 +46,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const productEntries: MetadataRoute.Sitemap = products.map((product) => ({
     url: `${SITE_URL}/shop/${product.slug}`,
     lastModified: product.updated_at ?? undefined,
+    images: (() => {
+      const img = resolveProductImage(product.slug, product.images);
+      return img ? [absoluteUrl(img)] : undefined;
+    })(),
     changeFrequency: "weekly",
     priority: 0.8,
   }));

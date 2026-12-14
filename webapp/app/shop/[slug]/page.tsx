@@ -22,7 +22,8 @@ import { createSupabasePublicClient } from "@/lib/supabase/public";
 import { resolveProductGallery, resolveProductImage } from "@/lib/productImages";
 import { displayName } from "@/lib/productCopy";
 import { SHOW_RATINGS } from "@/lib/reviews";
-import { SITE_URL } from "@/lib/site";
+import { SITE_URL, SITE_NAME } from "@/lib/site";
+import { absoluteUrl, clampDescription, shippingDetailsJsonLd, stockState } from "@/lib/seo";
 import { BRAND_CLAIM_SHORT } from "@/lib/brand";
 
 type NutritionShape = {
@@ -35,7 +36,7 @@ type NutritionShape = {
 };
 
 const SELECT =
-  "slug, name, description, price, original_price, images, unit, weight, nutrition, benefits, ingredients, storage, consumption_tips, rating, review_count, tags, category_id";
+  "slug, name, description, price, original_price, images, unit, weight, nutrition, benefits, ingredients, storage, consumption_tips, rating, review_count, tags, category_id, stock, is_available";
 
 export const revalidate = 60;
 
@@ -51,7 +52,6 @@ async function getProduct(slug: string) {
     .from("products")
     .select(SELECT)
     .eq("slug", slug)
-    .eq("is_available", true)
     .maybeSingle();
   if (!product) return null;
 
@@ -71,11 +71,27 @@ async function getProduct(slug: string) {
   return { product, category, related: related ?? [] };
 }
 
-function metaDescription(name: string, description: string | null, unit: string | null): string {
-  const base = description?.trim();
-  const fallback = `Shop ${name}${unit ? ` (${unit})` : ""} — harvested to order and delivered fresh. Pesticide-free, grown in Bangalore.`;
-  const text = base && base.length > 20 ? base : fallback;
-  return text.length > 155 ? `${text.slice(0, 152).trimEnd()}…` : text;
+const CATEGORY_NOUN: Record<string, string> = {
+  microgreens: "fresh microgreens",
+  juices: "cold-pressed microgreens juice",
+  "tea-blends": "microgreen tea blend",
+};
+
+function metaDescription(
+  name: string,
+  description: string | null,
+  unit: string | null,
+  price: number,
+  categorySlug?: string,
+): string {
+  const noun = CATEGORY_NOUN[categorySlug ?? ""] ?? "fresh greens";
+  const lead = `Buy ${name} ${noun}${unit ? ` (${unit})` : ""} for ₹${price}.`;
+  const tail = " Pesticide-free, harvested to order, delivered fresh in Bangalore.";
+  const body = description?.trim();
+  // Prefer a short hook from the product copy (first sentence) when there is room.
+  const hook = body ? body.split(/(?<=[.!?])\s/)[0] : "";
+  const withHook = hook && hook.length > 20 ? `${lead} ${hook}${tail}` : null;
+  return clampDescription(withHook && withHook.length <= 155 ? withHook : `${lead}${tail}`);
 }
 
 export async function generateMetadata({
@@ -85,19 +101,23 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const data = await getProduct(slug);
-  if (!data) return { title: "Product not found | Mini Greens Company" };
-  const { product } = data;
+  if (!data) return { title: `Product not found | ${SITE_NAME}`, robots: { index: false, follow: false } };
+  const { product, category } = data;
   const name = displayName(product.name);
-  const description = metaDescription(name, product.description, product.unit);
+  const price = Number(product.price);
+  const description = metaDescription(name, product.description, product.unit, price, category?.slug);
   const url = `${SITE_URL}/shop/${product.slug}`;
-  const image = resolveProductImage(product.slug, product.images);
+  const rawImage = resolveProductImage(product.slug, product.images);
+  const image = rawImage ? absoluteUrl(rawImage) : null;
+  const stock = stockState({ available: product.is_available, stock: product.stock });
 
   return {
-    title: `${name} | Mini Greens Company`,
+    title: category ? `${name} — ${category.name} | ${SITE_NAME}` : `${name} | ${SITE_NAME}`,
     description,
     alternates: { canonical: url },
     openGraph: {
       type: "website",
+      siteName: SITE_NAME,
       title: name,
       description,
       url,
@@ -108,6 +128,14 @@ export async function generateMetadata({
       title: name,
       description,
       images: image ? [image] : undefined,
+    },
+    // Product Open Graph extras (Next's typed openGraph has no "product" type, so og:type stays website).
+    other: {
+      "product:price:amount": String(price),
+      "product:price:currency": "INR",
+      "product:availability":
+        stock === "InStock" ? "in stock" : stock === "PreOrder" ? "preorder" : "out of stock",
+      ...(category ? { "product:category": category.name } : {}),
     },
   };
 }
@@ -190,19 +218,30 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     hasNutrition || (nutrition.vitamins && nutrition.vitamins.length > 0) || !!product.storage || hasIngredients;
 
   const productUrl = `${SITE_URL}/shop/${product.slug}`;
+  const stock = stockState({ available: product.is_available, stock: product.stock });
+  const price = Number(product.price);
+  const nextMonth = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
   const productJsonLd = {
     "@context": "https://schema.org",
     "@type": "Product",
+    "@id": `${productUrl}#product`,
     name,
     description: product.description ?? undefined,
-    image: primaryImage ? [`${SITE_URL}${primaryImage}`] : undefined,
+    image: gallery.length > 0 ? gallery.map(absoluteUrl) : undefined,
     sku: product.slug,
+    brand: { "@type": "Brand", name: SITE_NAME },
+    category: category?.name,
+    weight: product.weight ?? undefined,
     offers: {
       "@type": "Offer",
       url: productUrl,
       priceCurrency: "INR",
-      price: Number(product.price),
-      availability: "https://schema.org/InStock",
+      price,
+      priceValidUntil: nextMonth,
+      itemCondition: "https://schema.org/NewCondition",
+      availability: `https://schema.org/${stock}`,
+      seller: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+      shippingDetails: shippingDetailsJsonLd(price),
     },
     ...(product.review_count > 0
       ? {
@@ -339,7 +378,17 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                 </ul>
               )}
 
-              <AddToCartPanel slug={product.slug} price={Number(product.price)} />
+              {stock === "OutOfStock" ? (
+                <p className="mt-8 rounded-2xl border border-dashed border-[#2c4a26]/30 p-5 text-[15px] text-[#3a4135]">
+                  This one is resting for now and isn&apos;t available to order. Browse the{" "}
+                  <Link href="/shop" className="font-semibold text-[#1d3a1b] underline">
+                    rest of the shop
+                  </Link>
+                  .
+                </p>
+              ) : (
+                <AddToCartPanel slug={product.slug} price={Number(product.price)} />
+              )}
 
               <ul className="mt-8 grid grid-cols-3 gap-3">
                 {trust.map(({ icon: Icon, label }) => (
@@ -516,7 +565,9 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         </section>
       </main>
 
-      <StickyAddToCart slug={product.slug} name={name} price={Number(product.price)} image={primaryImage} />
+      {stock !== "OutOfStock" && (
+        <StickyAddToCart slug={product.slug} name={name} price={Number(product.price)} image={primaryImage} />
+      )}
     </div>
   );
 }

@@ -5,7 +5,7 @@ import { ManageSubscriptionsClient } from "@/components/ManageSubscriptionsClien
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = {
-  title: "Manage Subscriptions | Mini Greens Company",
+  title: "Manage Subscriptions | B2Greens",
   robots: { index: false, follow: false },
 };
 

@@ -59,13 +59,13 @@ export const metadata: Metadata = {
   },
 };
 
-// No dedicated logo image file exists yet (the header/footer logo is an inline SVG
-// component) — add `logo` here once a static brand-mark asset is exported to /public.
 const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: SITE_NAME,
   url: SITE_URL,
+  logo: `${SITE_URL}/images/B2Greens_logo_dark.png`,
+  sameAs: ["https://www.instagram.com/b2greens"],
 };
 
 export default function RootLayout({
