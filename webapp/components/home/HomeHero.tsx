@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { ResponsivePicture } from "@/components/ResponsivePicture";
 import Link from "next/link";
 import { ArrowRight, Coffee, Heart, Leaf, Truck } from "@phosphor-icons/react/dist/ssr";
 import { ScriptNote } from "@/components/home/ScriptNote";
@@ -22,15 +22,16 @@ export function HomeHero() {
       className="relative overflow-hidden bg-(--color-cream) pt-(--nav-h)"
       style={{ marginTop: "calc(-1 * (var(--nav-h) + 1px))" }}
     >
-      {/* Desktop: full-bleed photo with the copy over its cream left side. */}
-      <Image
-        src={HERO_SRC}
-        alt={HERO_ALT}
-        fill
-        priority
-        sizes="100vw"
-        className="hidden object-cover object-[85%_center] md:block"
-      />
+      {/* One <picture>: mobile = product photo first (4:5), desktop = full-bleed behind the copy. */}
+      <div className="relative aspect-4/5 md:absolute md:inset-0 md:aspect-auto">
+        <ResponsivePicture
+          mobileSrc={HERO_MOBILE_SRC}
+          desktopSrc={HERO_SRC}
+          alt={HERO_ALT}
+          imgClassName="object-cover object-center md:object-[85%_center]"
+        />
+        <div className="absolute inset-x-0 bottom-0 h-16 bg-linear-to-t from-(--color-cream) to-transparent md:hidden" />
+      </div>
       <div className="absolute inset-0 hidden bg-linear-to-r from-(--color-cream) via-(--color-cream)/40 via-35% to-transparent to-60% md:block" />
       {/* Light fade under the transparent navbar so its links stay legible over the photo. */}
       <div className="absolute inset-x-0 top-0 hidden h-36 bg-linear-to-b from-white/60 to-transparent md:block" />
@@ -39,12 +40,6 @@ export function HomeHero() {
         lines={["Wellness", "in every cup"]}
         className="absolute left-[40%] top-[24%] hidden xl:block"
       />
-
-      {/* Mobile: product photo first, at full strength, then the copy. */}
-      <div className="relative aspect-4/5 md:hidden">
-        <Image src={HERO_MOBILE_SRC} alt={HERO_ALT} fill priority sizes="100vw" className="object-cover object-center" />
-        <div className="absolute inset-x-0 bottom-0 h-16 bg-linear-to-t from-(--color-cream) to-transparent" />
-      </div>
 
       <div className="relative mx-auto flex max-w-7xl flex-col justify-center px-6 pb-12 pt-2 md:min-h-[560px] md:px-10 md:py-16 lg:min-h-[600px]">
         <div className="max-w-md">

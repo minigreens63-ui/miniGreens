@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { ResponsivePicture } from "@/components/ResponsivePicture";
 import Link from "next/link";
 import { ArrowDown, ArrowRight, Repeat } from "@phosphor-icons/react/dist/ssr";
 import { HomeProductCard } from "@/components/home/HomeProductCard";
@@ -67,15 +67,17 @@ type ProductRow = {
   review_count: number | null;
 };
 
-export default async function ShopPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ category?: string; search?: string }>;
-}) {
-  const { category, search } = await searchParams;
-  const supabase = createSupabasePublicClient();
+const CATALOG_TTL_MS = 60_000;
+let catalogCache: { at: number; value: Promise<{ categories: any[] | null; products: any[] | null }> } | null = null;
 
-  const [{ data: categories }, { data: products }] = await Promise.all([
+/**
+ * /shop reads searchParams so it renders per request; without this every visit made two Supabase
+ * round-trips. Reuse the result for 60s within a server instance (same freshness as the old ISR).
+ */
+function getShopCatalog() {
+  if (catalogCache && Date.now() - catalogCache.at < CATALOG_TTL_MS) return catalogCache.value;
+  const supabase = createSupabasePublicClient();
+  const value = Promise.all([
     supabase
       .from("categories")
       .select("id, slug, name, description")
@@ -90,7 +92,21 @@ export default async function ShopPage({
       .eq("is_available", true)
       .order("is_featured", { ascending: false })
       .order("name"),
-  ]);
+  ]).then(([c, p]) => {
+    if (c.error || p.error) catalogCache = null;
+    return { categories: c.data, products: p.data };
+  });
+  catalogCache = { at: Date.now(), value };
+  return value;
+}
+
+export default async function ShopPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ category?: string; search?: string }>;
+}) {
+  const { category, search } = await searchParams;
+  const { categories, products } = await getShopCatalog();
 
   // For now the webapp only showcases tea blends; see VISIBLE_CATEGORY_SLUGS.
   const cats = (categories ?? []).filter((c) => VISIBLE_CATEGORY_SLUGS.includes(c.slug));
@@ -142,21 +158,12 @@ const jsonLd = {
   }}
 />
       <section className="relative isolate min-h-[520px] overflow-hidden lg:min-h-[600px]">
-        <Image
-          src="/images/story/bannermobile.png"
+        <ResponsivePicture
+          mobileSrc="/images/story/bannermobile.webp"
+          desktopSrc="/images/story/shopbannerpc.webp"
           alt="A B2Greens Root & Leaf Balance tea tin and cup on a wooden table above misty tea hills at sunrise"
-          fill
-          priority
-          sizes="100vw"
-          className="-z-10 object-cover object-[center_30%] md:hidden"
-        />
-        <Image
-          src="/images/story/shopbannerpc.png"
-          alt="A B2Greens Root & Leaf Balance tea tin and cup on a wooden table above misty tea hills at sunrise"
-          fill
-          priority
-          sizes="100vw"
-          className="-z-10 hidden object-cover object-[70%_center] md:block lg:object-center"
+          className="absolute inset-0 -z-10 block"
+          imgClassName="object-cover object-[center_30%] md:object-[70%_center] lg:object-center"
         />
         <div className="absolute inset-0 -z-10 bg-gradient-to-b from-[#f6f1e3]/90 via-[#f6f1e3]/60 to-transparent lg:hidden" />
         <div
@@ -245,7 +252,7 @@ const jsonLd = {
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-x-6">
           <div className="relative lg:col-span-5">
             <TornPhoto
-              src="/images/story/step-03-box.png"
+              src="/images/story/step-03-box.webp"
              alt="A kraft B2Greens box packed with trays of fresh pea shoots"
               seed={83}
               tilt={-1.5}

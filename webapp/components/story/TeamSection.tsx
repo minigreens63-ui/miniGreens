@@ -4,7 +4,7 @@ type Member = {
   name: string;
   role: string;
   bio?: string;
-  /** Portrait in /public/images/team, e.g. "/images/team/anand.png". Without one, a paper-cut initials tile is shown. */
+  /** Portrait in /public/images/team, e.g. "/images/team/anand.webp". Without one, a paper-cut initials tile is shown. */
   image?: string;
   note?: string[];
   seed: number;
@@ -15,7 +15,7 @@ type Member = {
 const TEAM: Member[] = [
   {
     name: "Anand Lal S S",
-    image: "/images/team/anand.png",
+    image: "/images/team/anand.webp",
     role: "Founder and CEO",
     bio: "Started the search for real, fresh nutrition and turned a curiosity about microgreens into a brand.",
     note: ["Where it", "all began."],
@@ -24,7 +24,7 @@ const TEAM: Member[] = [
   },
   {
     name: "Keerthi Krishnakumar Nair",
-    image: "/images/team/keerthi.png",
+    image: "/images/team/keerthi.webp",
     role: "Managing Director",
     bio: "Joined the vision early to bring fresh microgreens to modern city life.",
     seed: 73,
@@ -32,21 +32,21 @@ const TEAM: Member[] = [
   },
   {
     name: "Rahul",
-    image: "/images/team/rahul.png",
+    image: "/images/team/rahul.webp",
     role: "CTO",
     seed: 85,
     tilt: -1,
   },
   {
     name: "Alfred",
-    image: "/images/team/alfred.png",
+    image: "/images/team/alfred.webp",
     role: "Chief Architect",
     seed: 97,
     tilt: 1.2,
   },
   {
     name: "Hadeep",
-    image: "/images/team/hadeep.png",
+    image: "/images/team/hadeep.webp",
     role: "Tech Lead",
     seed: 109,
     tilt: -1.3,
