@@ -49,8 +49,8 @@ const LEAF_BG = require('../../../assets/leaf.png');
 // below for the light look.
 const BG_RGB = '243,247,234';
 
-// Hero card photo — glass cup of microgreen tea (assets/tea-hero.png).
-const TEA_HERO = require('../../../assets/tea-hero.png');
+// Home hero banner — compressed 1200x800 webp (~110 KB) so it loads fast.
+const HOME_BANNER = require('../../../assets/home-banner.webp');
 // Promo card background — bright microgreen tray with pale space on the left.
 const PROMO_BG = require('../../../assets/bannerpic.png');
 
@@ -576,74 +576,19 @@ function BirthdayBanner() {
 
 // ─── Tea hero card ("Nature in a cup / Microgreen Tea") ──────────────────────
 
-const HERO_BENEFITS: { icon: keyof typeof Ionicons.glyphMap; label: string }[] = [
-  { icon: 'leaf', label: 'Rich in\nAntioxidants' },
-  { icon: 'heart', label: 'Supports\nImmunity' },
-  { icon: 'flash', label: 'Natural\nEnergy' },
-];
-
 function TeaHeroCard({ onPress }: { onPress: () => void }) {
+  // The banner artwork carries its own copy, so it renders as a plain tappable image.
   return (
-    <View style={styles.hero}>
+    <TouchableOpacity activeOpacity={0.92} onPress={onPress} style={styles.hero}>
       <Image
-        source={TEA_HERO}
-        style={[StyleSheet.absoluteFill, { width: '100%', height: '100%' }]}
-        contentFit="cover" cachePolicy="memory-disk"
+        source={HOME_BANNER}
+        style={styles.heroImage}
+        contentFit="cover"
+        cachePolicy="memory-disk"
+        priority="high"
+        transition={150}
       />
-      <LinearGradient
-        colors={['rgba(228,238,202,0.8)', 'rgba(228,238,202,0.32)', 'rgba(228,238,202,0.04)', 'rgba(228,238,202,0)']}
-        locations={[0, 0.34, 0.58, 0.8]}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 0 }}
-        style={StyleSheet.absoluteFill}
-        pointerEvents="none"
-      />
-
-      <View style={styles.heroText}>
-        <Typography variant="caption" weight="bold" color={colors.accentSoft} style={styles.heroKicker}>
-          NATURE IN A CUP
-        </Typography>
-        <Typography variant="h3" color={colors.primary} style={styles.heroTitle}>
-          Microgreen Tea
-        </Typography>
-        <Typography variant="caption" color={colors.textSecondary} style={styles.heroSub}>
-          More nutrients.{'\n'}A calmer, healthier you.
-        </Typography>
-        <TouchableOpacity style={styles.heroBtn} onPress={onPress} activeOpacity={0.9}>
-          <Typography
-            variant="caption"
-            color={colors.textInverse}
-            weight="bold"
-            numberOfLines={1}
-            style={styles.heroBtnText}
-          >
-            Shop Microgreen Tea
-          </Typography>
-          <Ionicons name="arrow-forward" size={12} color={colors.textInverse} style={{ marginLeft: 5 }} />
-        </TouchableOpacity>
-      </View>
-
-      <View style={styles.heroBadges}>
-        {HERO_BENEFITS.map((b) => (
-          <View key={b.label} style={styles.heroBadge}>
-            <View style={styles.heroBadgeIcon}>
-              <Ionicons name={b.icon} size={15} color={colors.primary} />
-            </View>
-            <View style={styles.heroBadgeLabelWrap}>
-              <Typography
-                variant="caption"
-                color={colors.text}
-                weight="bold"
-                align="center"
-                style={styles.heroBadgeLabel}
-              >
-                {b.label}
-              </Typography>
-            </View>
-          </View>
-        ))}
-      </View>
-    </View>
+    </TouchableOpacity>
   );
 }
 
@@ -1306,9 +1251,12 @@ const styles = StyleSheet.create({
   hero: {
     borderRadius: borderRadius.cardLarge,
     overflow: 'hidden',
-    minHeight: 186,
+    aspectRatio: 3 / 2,
     backgroundColor: '#E4EECE',
-    justifyContent: 'center',
+  },
+  heroImage: {
+    width: '100%',
+    height: '100%',
   },
   heroText: {
     width: '60%',

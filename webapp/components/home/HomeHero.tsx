@@ -11,9 +11,9 @@ const BADGES = [
   { Icon: Truck, label: ["Freshly Cut &", "Delivered"] },
 ];
 
-const HERO_SRC = "/images/tea/blends/homebanner.png";
-const HERO_MOBILE_SRC = "/images/tea/blends/mobilehome.png";
-const HERO_ALT = "B2greens Rose Hibiscus Ruby microgreen tea tin with fresh florals and a cup of brewed tea";
+const HERO_SRC = "/images/hero-home-desktop.webp";
+const HERO_MOBILE_SRC = "/images/hero-home-mobile.webp";
+const HERO_ALT = "B2Greens founder pointing to the Digestive Freshness microgreens tea tin beside a cup of brewed tea";
 
 export function HomeHero() {
   return (
@@ -29,7 +29,7 @@ export function HomeHero() {
         fill
         priority
         sizes="100vw"
-        className="hidden object-cover object-[70%_center] md:block"
+        className="hidden object-cover object-[85%_center] md:block"
       />
       <div className="absolute inset-0 hidden bg-linear-to-r from-(--color-cream) via-(--color-cream)/40 via-35% to-transparent to-60% md:block" />
       {/* Light fade under the transparent navbar so its links stay legible over the photo. */}
@@ -41,8 +41,8 @@ export function HomeHero() {
       />
 
       {/* Mobile: product photo first, at full strength, then the copy. */}
-      <div className="relative aspect-square md:hidden">
-        <Image src={HERO_MOBILE_SRC} alt={HERO_ALT} fill priority sizes="100vw" className="object-cover object-[75%_45%]" />
+      <div className="relative aspect-4/5 md:hidden">
+        <Image src={HERO_MOBILE_SRC} alt={HERO_ALT} fill priority sizes="100vw" className="object-cover object-center" />
         <div className="absolute inset-x-0 bottom-0 h-16 bg-linear-to-t from-(--color-cream) to-transparent" />
       </div>
 
