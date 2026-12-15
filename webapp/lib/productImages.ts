@@ -25,6 +25,8 @@ const LOCAL_IMAGE_BY_SLUG: Record<string, string> = {
   "red-amaranth": "/images/products/white/red-amaranth.webp",
   "red-cabbage": "/images/products/white/red-cabbage.webp",
 
+  "post-workout-green-reset": "/images/tea/blends/post-workout-green-reset.webp",
+
   // Tea blend tin images: add "<slug>": "/images/tea/blends/<slug>.webp" here as each
   // tin render lands (see TIN_IMAGE_PROMPTS.md). Cards show a leaf placeholder until then.
 };
