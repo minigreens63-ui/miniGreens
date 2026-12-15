@@ -64,8 +64,7 @@ export default function PrivacyPolicyPage() {
             <li>
               <strong className="text-(--color-forest)">Company</strong>{" "}(referred
               to as either &quot;the Company&quot;, &quot;We&quot;, &quot;Us&quot;
-              or &quot;Our&quot; in this Agreement) refers to Mini Greens
-              Company, Bangalore, India.
+              or &quot;Our&quot; in this Agreement) refers to B2Greens, Bangalore, India.
             </li>
             <li>
               <strong className="text-(--color-forest)">Cookies</strong>{" "}are
@@ -110,12 +109,12 @@ export default function PrivacyPolicyPage() {
               <strong className="text-(--color-forest)">Website</strong>{" "}refers
               to B2Greens, accessible from{" "}
               <a
-                href="https://www.minigreenscompany.com"
+                href="https://b2greens.com"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-(--color-forest) underline"
               >
-                www.minigreenscompany.com
+                b2greens.com
               </a>
             </li>
             <li>
@@ -528,14 +527,15 @@ export default function PrivacyPolicyPage() {
           </h2>
           <p>
             If you have any questions about this Privacy Policy, You can
-            contact us by visiting this page on our website:{" "}
+            contact us by email at{" "}
+            <a href="mailto:b2greens.ind@gmail.com" className="text-(--color-forest) underline">b2greens.ind@gmail.com</a>{" "}or by visiting our website:{" "}
             <a
-              href="https://www.minigreenscompany.com"
+              href="https://b2greens.com"
               target="_blank"
               rel="noopener noreferrer"
               className="text-(--color-forest) underline"
             >
-              www.minigreenscompany.com
+              b2greens.com
             </a>
           </p>
         </section>

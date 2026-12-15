@@ -66,7 +66,7 @@ export function SumamApplyForm() {
           full_name: String(data.get("name") ?? ""),
           email: String(data.get("email") ?? ""),
           phone: String(data.get("phone") ?? ""),
-          address: String(data.get("address") ?? ""),
+          address: [data.get("address1"), data.get("address2"), data.get("landmark")].map((v) => String(v ?? "").trim()).filter(Boolean).join(", "),
           message: String(data.get("message") ?? "") || null,
           aadhaar_document: { name: aadhaar.name, path, uploaded_at: new Date().toISOString() },
         });
@@ -96,9 +96,17 @@ export function SumamApplyForm() {
           <label className={labelClass} htmlFor="phone">Phone</label>
           <input id="phone" name="phone" required type="tel" className={inputClass} placeholder="+91 98765 43210" />
         </div>
-        <div>
-          <label className={labelClass} htmlFor="address">Address</label>
-          <input id="address" name="address" required className={inputClass} placeholder="City, State" />
+        <div className="sm:col-span-2">
+          <label className={labelClass} htmlFor="address1">Flat, house no. and building</label>
+          <input id="address1" name="address1" required className={inputClass} placeholder="Flat 4B, Green Park Apartments" />
+        </div>
+        <div className="sm:col-span-2">
+          <label className={labelClass} htmlFor="address2">Street, area and locality</label>
+          <input id="address2" name="address2" required className={inputClass} placeholder="12th Main, Indiranagar" />
+        </div>
+        <div className="sm:col-span-2">
+          <label className={labelClass} htmlFor="landmark">City, state and landmark</label>
+          <input id="landmark" name="landmark" required className={inputClass} placeholder="Bengaluru, Karnataka. Near the metro station" />
         </div>
         <div className="sm:col-span-2">
           <label className={labelClass} htmlFor="message">Tell us a little about yourself (optional)</label>

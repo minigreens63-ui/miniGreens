@@ -7,6 +7,8 @@ import { FarmStory } from "@/components/home/FarmStory";
 // import { SignatureProduct } from "@/components/home/SignatureProduct"; // hidden for now
 import { SumamSection } from "@/components/home/SumamSection";
 import { TrustPromise } from "@/components/home/TrustPromise";
+import { TestimonialsSection } from "@/components/ui/testimonials-6";
+import { TESTIMONIALS } from "@/lib/testimonials";
 import { GiftOrdersBanner } from "@/components/home/GiftOrdersBanner";
 // import { JoinSection } from "@/components/home/JoinSection"; // hidden for now
 import { StickyShopBar } from "@/components/home/StickyShopBar";
@@ -87,6 +89,7 @@ export default function Home() {
       <FarmStory />
       <SumamSection />
       <TrustPromise />
+      <TestimonialsSection testimonials={TESTIMONIALS} />
       <GiftOrdersBanner />
       {/* <JoinSection /> */}
       <StickyShopBar />

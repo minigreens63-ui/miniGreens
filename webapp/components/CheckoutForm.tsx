@@ -1,5 +1,6 @@
 "use client";
 
+import { AddressLines } from "@/components/AddressLines";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { CheckCircle, MapPin, Plus, Trash } from "@phosphor-icons/react";
@@ -314,10 +315,7 @@ export function CheckoutForm({ submitLabel, dateLabel, confirmationTitle, confir
         )}
         {!usingSavedAddress && (
           <>
-            <div className="sm:col-span-2">
-              <label className={labelClass} htmlFor="street">Street address</label>
-              <input id="street" required className={inputClass} value={details.street} onChange={update("street")} placeholder="42 Green Park" />
-            </div>
+            <AddressLines inputClass={inputClass} labelClass={labelClass} onChange={(street) => setDetails((prev) => ({ ...prev, street }))} />
             <div>
               <label className={labelClass} htmlFor="city">City</label>
               <input id="city" required className={inputClass} value={details.city} onChange={update("city")} placeholder="Mumbai" />

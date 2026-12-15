@@ -48,8 +48,7 @@ export default function TermsPage() {
             <li>
               <strong className="text-(--color-forest)">Company</strong>{" "}(referred
               to as either &quot;the Company&quot;, &quot;We&quot;, &quot;Us&quot;
-              or &quot;Our&quot; in this Agreement) refers to Mini Greens
-              Company.
+              or &quot;Our&quot; in this Agreement) refers to B2Greens, Bangalore, India.
             </li>
             <li>
               <strong className="text-(--color-forest)">Device</strong>{" "}means any
@@ -76,12 +75,12 @@ export default function TermsPage() {
               <strong className="text-(--color-forest)">Website</strong>{" "}refers to
               B2Greens, accessible from{" "}
               <a
-                href="https://minigreenscompany.com/"
+                href="https://b2greens.com/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-(--color-forest) underline"
               >
-                https://minigreenscompany.com/
+                https://b2greens.com/
               </a>
             </li>
             <li>
@@ -354,14 +353,15 @@ export default function TermsPage() {
           </h2>
           <p>
             If you have any questions about these Terms and Conditions, You
-            can contact us by visiting this page on our website:{" "}
+            can contact us by email at{" "}
+            <a href="mailto:b2greens.ind@gmail.com" className="text-(--color-forest) underline">b2greens.ind@gmail.com</a>{" "}or by visiting our website:{" "}
             <a
-              href="https://minigreenscompany.com/"
+              href="https://b2greens.com/"
               target="_blank"
               rel="noopener noreferrer"
               className="text-(--color-forest) underline"
             >
-              https://minigreenscompany.com/
+              https://b2greens.com/
             </a>
           </p>
         </section>

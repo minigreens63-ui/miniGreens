@@ -42,6 +42,12 @@ export const BLEND_PROFILE: Record<string, BlendProfile> = {
   "daily-fitness-balance": { taste: "Herbal and green blend for an active lifestyle", notes: "Panikoorka, Arugula microgreens & Mint" },
 };
 
+// DB slugs that differ from the workbook-style keys above.
+BLEND_PROFILE["calm-fresh"] = BLEND_PROFILE["calm-and-fresh"];
+BLEND_PROFILE["active-green"] = BLEND_PROFILE["active-greens"];
+BLEND_PROFILE["herbal-breath"] = BLEND_PROFILE["herbal-breathe"];
+BLEND_PROFILE["green-vitality-bag"] = BLEND_PROFILE["green-vitality"];
+
 export type BlendMoment = {
   id: "morning" | "detox" | "warm" | "cool";
   title: string;

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BLEND_PROFILE } from "@/lib/blends";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -20,7 +21,7 @@ import { StickyAddToCart } from "@/components/pdp/StickyAddToCart";
 import { RatingSummary } from "@/components/pdp/RatingSummary";
 import { createSupabasePublicClient } from "@/lib/supabase/public";
 import { resolveProductGallery, resolveProductImage } from "@/lib/productImages";
-import { displayName } from "@/lib/productCopy";
+import { displayBenefit, displayName } from "@/lib/productCopy";
 import { SHOW_RATINGS } from "@/lib/reviews";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import { absoluteUrl, clampDescription, shippingDetailsJsonLd, stockState } from "@/lib/seo";
@@ -213,7 +214,13 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
   const photoNote = (category?.slug && PHOTO_NOTES[category.slug]) || ["Fresh from", "our farm."];
   const ritualTitle = category?.slug === "tea-blends" ? "The Daily Ritual" : "How to Enjoy";
-  const hasIngredients = !!product.ingredients && product.ingredients.length > 0;
+  const ingredientList: string[] =
+    product.ingredients && product.ingredients.length > 0
+      ? product.ingredients
+      : BLEND_PROFILE[product.slug]
+        ? BLEND_PROFILE[product.slug].notes.split(/,|&/).map((x: string) => x.trim()).filter(Boolean)
+        : [];
+  const hasIngredients = ingredientList.length > 0;
   const hasNutritionCard =
     hasNutrition || (nutrition.vitamins && nutrition.vitamins.length > 0) || !!product.storage || hasIngredients;
 
@@ -367,12 +374,30 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                 <p className="mt-6 max-w-lg text-[15px] leading-relaxed text-[#3a4135]">{product.description}</p>
               )}
 
+              {BLEND_PROFILE[product.slug] && (
+                <dl className="mt-6 max-w-lg space-y-3 rounded-2xl border border-[#2c4a26]/15 bg-white/60 p-5 text-[14px] leading-relaxed text-[#3a4135]">
+                  <div>
+                    <dt className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2b3327]/60">What&apos;s inside</dt>
+                    <dd>{BLEND_PROFILE[product.slug].notes}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2b3327]/60">Format</dt>
+                    <dd>10 tea sachets per box. Naturally caffeine-free, no artificial additives.</dd>
+                  </div>
+                  <div>
+                    <dt className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2b3327]/60">How to prepare</dt>
+                    <dd>Steep one sachet in freshly boiled water for 3 to 5 minutes, then sip hot or over ice.</dd>
+                  </div>
+                  <div className="text-[12px] text-[#2b3327]/60">A wellness beverage, not a medicine. It is not intended to diagnose, treat or cure any condition.</div>
+                </dl>
+              )}
+
               {product.benefits && product.benefits.length > 0 && (
                 <ul className="mt-6 space-y-2.5">
                   {product.benefits.map((b: string) => (
                     <li key={b} className="flex items-center gap-3 text-[15px] text-[#2b3327]">
                       <CheckCircle size={20} weight="fill" className="shrink-0 text-[#3f6b36]" />
-                      {b}
+                      {displayBenefit(b)}
                     </li>
                   ))}
                 </ul>
@@ -489,7 +514,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                     {hasIngredients && (
                       <p className="mt-5 text-sm leading-relaxed text-[#3a4135]">
                         <span className="font-semibold text-[#1d3a1b]">Ingredients: </span>
-                        {product.ingredients!.join(", ")}
+                        {ingredientList.join(", ")}
                       </p>
                     )}
                     {product.storage && (

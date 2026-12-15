@@ -16,7 +16,7 @@ type Slide = {
 const SLIDES: Slide[] = [
   {
     image: "/images/hero/hero-kitchen-pour.webp",
-    alt: "Pouring fresh microgreen tea beside a Mini Greens kraft tube on a sunlit kitchen counter",
+    alt: "Pouring fresh microgreen tea beside a B2Greens kraft tube on a sunlit kitchen counter",
     eyebrow: "Brewed Fresh Daily",
     title: "Poured Fresh, Every Morning",
     description:
@@ -24,7 +24,7 @@ const SLIDES: Slide[] = [
   },
   {
     image: "/images/hero/hero-green-shadow.webp",
-    alt: "Mini Greens microgreen tea tube on a marble pedestal against a deep green shadowed wall",
+    alt: "B2Greens microgreen tea tube on a marble pedestal against a deep green shadowed wall",
     eyebrow: "Microgreens in Every Cup",
     title: "Our Most Loved Greens",
     description:
@@ -32,7 +32,7 @@ const SLIDES: Slide[] = [
   },
   {
     image: "/images/hero/hero-flatlay-cream.webp",
-    alt: "Mini Greens tube surrounded by fresh pea, radish, broccoli and sunflower microgreens on a cream flat lay",
+    alt: "B2Greens tube surrounded by fresh pea, radish, broccoli and sunflower microgreens on a cream flat lay",
     eyebrow: "Nourish. Sip. Thrive.",
     title: "Small Greens, Big Benefits",
     description:
@@ -40,7 +40,7 @@ const SLIDES: Slide[] = [
   },
   {
     image: "/images/hero/hero-stone-steps.webp",
-    alt: "Mini Greens tube displayed on stone steps surrounded by potted microgreens",
+    alt: "B2Greens tube displayed on stone steps surrounded by potted microgreens",
     eyebrow: "Farm To Cup",
     title: "Rooted In Nature",
     description:

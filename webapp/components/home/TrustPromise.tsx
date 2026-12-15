@@ -11,7 +11,7 @@ const PROMISES: { Icon: PhosphorIcon; title: string; body: string }[] = [
   { Icon: Leaf, title: "Clean ingredients", body: "Plant-based with no artificial additives. Our teas are naturally caffeine-free." },
   { Icon: CheckCircle, title: "Confirmed before harvest", body: "We confirm every order before we cut, so your greens are fresh when they arrive." },
   { Icon: ArrowsClockwise, title: "No lock-in", body: "Skip a week, pause or cancel your subscription anytime." },
-  { Icon: MapPin, title: "Local to Bengaluru", body: "Fresh greens delivered across Bengaluru, from growers close to you." },
+  { Icon: MapPin, title: "Delivered across Bengaluru", body: "Grown on our Wayanad farm and by partner growers, then harvested to order and sent to your door." },
 ];
 
 export function TrustPromise() {

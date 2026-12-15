@@ -52,8 +52,8 @@ export function HomeHero() {
             You, Naturally.
           </h1>
           <p className="mt-4 text-[15px] leading-relaxed text-(--color-forest)/75 md:mt-5">
-            Microgreen tea bags, grown clean and delivered across Bengaluru. Real greens, one
-            cup at a time.
+            Everyday functional nutrition, one cup at a time. Microgreen tea bags grown clean and
+            delivered fresh across Bengaluru. Start with a blend, order in minutes.
           </p>
 
           <div className="mt-7 flex flex-wrap gap-3 md:mt-8">

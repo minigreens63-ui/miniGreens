@@ -1,5 +1,6 @@
 "use client";
 
+import { AddressLines } from "@/components/AddressLines";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { CheckCircle, Gift, MapPin, Plus, Trash } from "@phosphor-icons/react";
@@ -8,11 +9,11 @@ import { useAuth } from "@/context/AuthContext";
 import { useCartStore, cartSubtotal } from "@/store/useCartStore";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import { Skeleton } from "@/components/skeletons/Skeleton";
+import { deliveryFeeFor } from "@/lib/delivery";
 
 type Address = Database["public"]["Tables"]["addresses"]["Row"];
 const NEW_ADDRESS = "new";
 
-const DELIVERY_FEE = 35.49;
 
 interface DeliveryDetails {
   fullName: string;
@@ -74,7 +75,8 @@ export default function CheckoutPage() {
 
   const subtotal = cartSubtotal(items);
   const discountAmount = appliedCoupon ? Math.min(appliedCoupon.amount, subtotal) : 0;
-  const total = Math.max(subtotal - discountAmount + DELIVERY_FEE, 0);
+  const deliveryFee = deliveryFeeFor(subtotal);
+  const total = Math.max(subtotal - discountAmount + deliveryFee, 0);
   const usingSavedAddress = addressChoice !== NEW_ADDRESS;
 
   // Offer previously-saved addresses so returning users don't have to retype delivery
@@ -266,7 +268,7 @@ export default function CheckoutPage() {
         profile_id: user.id,
         status: "pending",
         subtotal,
-        delivery_fee: DELIVERY_FEE,
+        delivery_fee: deliveryFee,
         total,
         delivery_address_id: addressId,
         delivery_date: estimatedDeliveryDate(),
@@ -556,10 +558,7 @@ export default function CheckoutPage() {
                     <label className={labelClass} htmlFor="phone">Phone</label>
                     <input id="phone" required type="tel" className={inputClass} value={details.phone} onChange={update("phone")} placeholder="+91 98765 43210" />
                   </div>
-                  <div className="sm:col-span-2">
-                    <label className={labelClass} htmlFor="street">Street address</label>
-                    <input id="street" required className={inputClass} value={details.street} onChange={update("street")} placeholder="42 Green Park" />
-                  </div>
+                  <AddressLines inputClass={inputClass} labelClass={labelClass} onChange={(street) => setDetails((prev) => ({ ...prev, street }))} />
                   <div>
                     <label className={labelClass} htmlFor="city">City</label>
                     <input id="city" required className={inputClass} value={details.city} onChange={update("city")} placeholder="Mumbai" />
@@ -624,7 +623,7 @@ export default function CheckoutPage() {
               )}
               <div className="flex justify-between text-(--color-forest)/70">
                 <dt>Delivery</dt>
-                <dd>₹{DELIVERY_FEE.toFixed(2)}</dd>
+                <dd>{deliveryFee === 0 ? "Free" : `₹${deliveryFee.toFixed(2)}`}</dd>
               </div>
               <div className="flex justify-between text-base font-semibold text-(--color-forest)">
                 <dt>Total</dt>

@@ -2,7 +2,7 @@
 
 import { useState, useMemo, useRef, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { X, Plus, Trash } from "@phosphor-icons/react";
+import { X, Plus, Trash, DownloadSimple, MagnifyingGlass } from "@phosphor-icons/react";
 import type { Database } from "@mobile/database";
 import { createProduct, updateProduct, deleteProduct } from "@/app/dashboard/(protected)/products/actions";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
@@ -56,6 +56,7 @@ export default function ProductsClient({
 }) {
   const router = useRouter();
   const [tab, setTab] = useState<Tab>("all");
+  const [query, setQuery] = useState("");
   const [selected, setSelected] = useState<Product | null>(null);
   const [deleteError, setDeleteError] = useState<string | null>(null);
   const [editFields, setEditFields] = useState({ name: "", price: "", stock: "" });
@@ -78,9 +79,33 @@ export default function ProductsClient({
   );
 
   const filtered = useMemo(
-    () => products.filter((p) => matchesTab(p, tab)),
-    [products, tab],
+    () => {
+      const q = query.trim().toLowerCase();
+      return products.filter(
+        (p) =>
+          matchesTab(p, tab) &&
+          (!q || [p.name, p.sku, p.gtin].some((v) => (v ?? "").toLowerCase().includes(q))),
+      );
+    },
+    [products, tab, query],
   );
+
+  // Item-master export for retail buyers: one row per product, codes included.
+  function exportItemMaster() {
+    const esc = (v: unknown) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    const header = ["GTIN", "SKU", "Name", "Category", "Ingredients", "Pack", "Net weight", "MRP (INR)", "Available"];
+    const rows = filtered.map((p) => [
+      p.gtin ?? "", p.sku ?? "", p.name, p.category_id ? categoryById.get(p.category_id) ?? "" : "",
+      (p.ingredients ?? []).join("; "), p.unit ?? "", p.weight ?? "", p.price, p.is_available ? "Yes" : "No",
+    ]);
+    const csv = [header, ...rows].map((r) => r.map(esc).join(",")).join("\n");
+    const url = URL.createObjectURL(new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8" }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "item-master.csv";
+    a.click();
+    URL.revokeObjectURL(url);
+  }
 
   function openDrawer(p: Product) {
     setSelected(p);
@@ -274,6 +299,24 @@ export default function ProductsClient({
             </button>
           ))}
         </div>
+        <div className="ml-auto mr-3 hidden items-center gap-2 md:flex">
+          <div className="relative">
+            <MagnifyingGlass size={14} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400" />
+            <input
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search name, SKU or GTIN"
+              className="w-56 rounded-xl border border-slate-200 bg-slate-50 py-1.5 pl-8 pr-3 text-sm focus:border-[#3D7A52] focus:outline-none focus:ring-2 focus:ring-emerald-200"
+            />
+          </div>
+          <button
+            onClick={exportItemMaster}
+            className="flex items-center gap-1.5 rounded-xl border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-600 transition-all hover:bg-slate-50 active:scale-[0.97]"
+          >
+            <DownloadSimple size={15} />
+            Export item master
+          </button>
+        </div>
         <button
           onClick={() => setShowAdd(true)}
           className="mr-4 flex items-center gap-1.5 px-3 py-1.5 text-sm font-semibold rounded-xl transition-all active:scale-[0.97]"
@@ -289,7 +332,7 @@ export default function ProductsClient({
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b border-slate-100">
-              {["Product", "Category", "Price", "Stock", "Available", "Featured", "Pre-order"].map((h) => (
+              {["Product", "SKU", "GTIN", "Category", "Price", "Stock", "Available", "Featured", "Pre-order"].map((h) => (
                 <th key={h} className="px-6 py-3 text-left text-xs font-semibold tracking-wide text-slate-400 uppercase">
                   {h}
                 </th>
@@ -299,7 +342,7 @@ export default function ProductsClient({
           <tbody className="divide-y divide-slate-50">
             {filtered.length === 0 && (
               <tr>
-                <td colSpan={7} className="px-6 py-16 text-center text-slate-400 text-sm">
+                <td colSpan={9} className="px-6 py-16 text-center text-slate-400 text-sm">
                   No products match your filters.
                 </td>
               </tr>
@@ -311,6 +354,8 @@ export default function ProductsClient({
                 className="hover:bg-emerald-50/50 transition-colors duration-150 cursor-pointer group"
               >
                 <td className="px-6 py-4 font-medium text-slate-800">{p.name}</td>
+                <td className="px-6 py-4 font-mono text-xs text-slate-500">{p.sku ?? "—"}</td>
+                <td className="px-6 py-4 font-mono text-xs text-slate-500">{p.gtin ?? "Pending"}</td>
                 <td className="px-6 py-4 text-slate-500 text-xs">{p.category_id ? categoryById.get(p.category_id) ?? "—" : "—"}</td>
                 <td className="px-6 py-4 font-semibold text-slate-800">₹{Number(p.price)}</td>
                 <td className={`px-6 py-4 ${p.stock <= 0 ? "text-red-500 font-semibold" : "text-slate-600"}`}>{p.stock}</td>
@@ -349,6 +394,23 @@ export default function ProductsClient({
             </div>
 
             <div className="px-6 py-5 space-y-6">
+              <div className="grid grid-cols-2 gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3">
+                {([["SKU", selected.sku], ["GTIN (barcode)", selected.gtin]] as const).map(([label, value]) => (
+                  <div key={label}>
+                    <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">{label}</p>
+                    <button
+                      type="button"
+                      disabled={!value}
+                      onClick={() => value && navigator.clipboard.writeText(value)}
+                      title={value ? "Click to copy" : "Assigned once the GS1 prefix is set"}
+                      className="mt-1 font-mono text-sm text-slate-700 disabled:text-slate-400"
+                    >
+                      {value ?? "Pending"}
+                    </button>
+                  </div>
+                ))}
+                <p className="col-span-2 text-[11px] text-slate-400">Permanent codes. They are generated automatically and cannot be edited.</p>
+              </div>
               <div>
                 <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Name</label>
                 <input

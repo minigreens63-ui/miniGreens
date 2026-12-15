@@ -43,7 +43,7 @@ export function WhyChooseUs() {
 
         <div>
           <p className="text-sm font-semibold uppercase tracking-wide text-(--color-navy)/60">
-            Why Mini Greens
+            Why B2Greens
           </p>
           <h2 className="font-display mt-1 text-3xl font-bold text-(--color-navy) sm:text-4xl">
             Fresher Than A Supermarket Shelf

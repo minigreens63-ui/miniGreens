@@ -144,10 +144,12 @@ export interface Database {
           is_available: boolean;
           is_preorder: boolean;
           tags: string[];
+          sku?: string | null;
+          gtin?: string | null;
           created_at: string;
           updated_at: string;
         };
-        Insert: Omit<Database['public']['Tables']['products']['Row'], 'id' | 'created_at' | 'updated_at'> & {
+        Insert: Omit<Database['public']['Tables']['products']['Row'], 'id' | 'created_at' | 'updated_at' | 'sku' | 'gtin'> & {
           id?: string;
         };
         Update: Partial<Database['public']['Tables']['products']['Insert']>;
