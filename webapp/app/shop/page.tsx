@@ -3,7 +3,10 @@ import { ResponsivePicture } from "@/components/ResponsivePicture";
 import Link from "next/link";
 import { ArrowDown, ArrowRight, Repeat } from "@phosphor-icons/react/dist/ssr";
 import { HomeProductCard } from "@/components/home/HomeProductCard";
+import { Suspense } from "react";
 import { ShopFilterChips } from "@/components/ShopFilterChips";
+import { ShopCatalog, SHOP_PAGE_SIZE } from "@/components/ShopCatalog";
+import type { HomeProduct } from "@/lib/homeProducts";
 import { createSupabasePublicClient } from "@/lib/supabase/public";
 import { resolveProductImage } from "@/lib/productImages";
 import { categoryCopy, VISIBLE_CATEGORY_SLUGS } from "@/lib/categories";
@@ -24,17 +27,10 @@ const TITLE = "Shop Microgreen Tea Blends | B2Greens";
 const DESCRIPTION =
   "Order caffeine-free microgreen tea blends from B2Greens. Brewed fresh, pesticide-free and delivered across Bangalore.";
 
-export async function generateMetadata({
-  searchParams,
-}: {
-  searchParams: Promise<{ search?: string }>;
-}): Promise<Metadata> {
-  const { search } = await searchParams;
-  return {
+export const metadata: Metadata = {
     title: { absolute: TITLE },
     description: DESCRIPTION,
     alternates: { canonical: "/shop" },
-    robots: search?.trim() ? { index: false, follow: true } : undefined,
     openGraph: {
       type: "website",
       url: "/shop",
@@ -50,8 +46,7 @@ export async function generateMetadata({
       description: DESCRIPTION,
       images: [BRAND_OG_IMAGE],
     },
-  };
-}
+};
 
 export const revalidate = 60;
 
@@ -100,12 +95,7 @@ function getShopCatalog() {
   return value;
 }
 
-export default async function ShopPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ category?: string; search?: string }>;
-}) {
-  const { category, search } = await searchParams;
+export default async function ShopPage() {
   const { categories, products } = await getShopCatalog();
 
   // For now the webapp only showcases tea blends; see VISIBLE_CATEGORY_SLUGS.
@@ -120,23 +110,22 @@ export default async function ShopPage({
   const chipCats = cats
     .filter((c) => rows.some((p) => p.category_id === c.id));
 
-  const activeSlug = category && catBySlug.has(category) ? category : null;
-  const byCategory = activeSlug
-    ? rows.filter((p) => catById.get(p.category_id ?? "")?.slug === activeSlug)
-    : rows;
-
-  const query = search?.trim().toLowerCase();
-  const visible = query
-    ? byCategory.filter(
-        (p) =>
-          p.name.toLowerCase().includes(query) ||
-          (p.description ?? "").toLowerCase().includes(query),
-      )
-    : byCategory;
-
-  const copy = categoryCopy(activeSlug ? (catBySlug.get(activeSlug) ?? null) : null);
-
-  const note = (activeSlug && HERO_NOTES[activeSlug]) || DEFAULT_NOTE;
+  // Hero copy: this shop currently carries a single category, so use that category's copy.
+  const heroCat = chipCats.length === 1 ? chipCats[0] : null;
+  const copy = categoryCopy(heroCat);
+  const note = (heroCat && HERO_NOTES[heroCat.slug]) || DEFAULT_NOTE;
+  const cards: HomeProduct[] = rows.map((product) => ({
+    slug: product.slug,
+    name: product.name,
+    description: product.description,
+    price: Number(product.price),
+    originalPrice: product.original_price != null ? Number(product.original_price) : null,
+    image: resolveProductImage(product.slug, product.images),
+    rating: product.rating,
+    reviewCount: product.review_count,
+    category: catById.get(product.category_id ?? "")?.slug ?? null,
+    categoryName: catById.get(product.category_id ?? "")?.name ?? null,
+  }));
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "ItemList",
@@ -211,40 +200,20 @@ const jsonLd = {
 
       {/* Products */}
       <section id="products" className="mx-auto max-w-7xl scroll-mt-24 px-6 pb-20 pt-8 md:px-10">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <ShopFilterChips categories={chipCats} active={activeSlug} />
-          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#2b3327]/70">
-            {visible.length} {visible.length === 1 ? "product" : "products"}
-            {query ? ` for “${search}”` : ""}
-          </p>
-        </div>
-
-        {visible.length === 0 ? (
-          <p className="mt-14 text-[15px] text-[#3a4135]">
-            {query ? `No products match "${search}".` : "No products in this category yet."}
-          </p>
-        ) : (
-          <div className="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-4">
-            {visible.map((product) => (
-              <HomeProductCard
-                key={product.slug}
-                product={{
-                  slug: product.slug,
-                  name: product.name,
-                  description: product.description,
-                  price: Number(product.price),
-                  originalPrice:
-                    product.original_price != null ? Number(product.original_price) : null,
-                  image: resolveProductImage(product.slug, product.images),
-                  rating: product.rating,
-                  reviewCount: product.review_count,
-                  category: catById.get(product.category_id ?? "")?.slug ?? null,
-                  categoryName: catById.get(product.category_id ?? "")?.name ?? null,
-                }}
-              />
-            ))}
-          </div>
-        )}
+        <Suspense
+          fallback={
+            <div>
+              <ShopFilterChips categories={chipCats} active={null} />
+              <div className="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-4">
+                {cards.slice(0, SHOP_PAGE_SIZE).map((product) => (
+                  <HomeProductCard key={product.slug} product={product} />
+                ))}
+              </div>
+            </div>
+          }
+        >
+          <ShopCatalog products={cards} categories={chipCats} />
+        </Suspense>
       </section>
 
       {/* Subscription nudge */}

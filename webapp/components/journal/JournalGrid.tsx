@@ -1,21 +1,34 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { Pagination } from "@/components/Pagination";
 import { JOURNAL_CATEGORIES, type JournalCategory, type JournalPost } from "@/lib/journal";
 
 type Filter = "All" | JournalCategory;
 
+const PAGE_SIZE = 9;
+
 export function JournalGrid({ posts, featuredSlug }: { posts: JournalPost[]; featuredSlug: string }) {
   const [filter, setFilter] = useState<Filter>("All");
+  const [page, setPage] = useState(1);
+  const topRef = useRef<HTMLDivElement>(null);
   // "All" skips the featured story (it's shown above); a category filter includes it.
   const visible =
     filter === "All" ? posts.filter((p) => p.slug !== featuredSlug) : posts.filter((p) => p.category === filter);
   const filters: Filter[] = ["All", ...JOURNAL_CATEGORIES];
+  const totalPages = Math.max(1, Math.ceil(visible.length / PAGE_SIZE));
+  const current = Math.min(page, totalPages);
+  const pageItems = visible.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE);
+
+  function goTo(next: number) {
+    setPage(next);
+    topRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
 
   return (
-    <div>
+    <div ref={topRef} className="scroll-mt-24">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-(--color-leaf)">
@@ -34,7 +47,10 @@ export function JournalGrid({ posts, featuredSlug }: { posts: JournalPost[]; fea
                 type="button"
                 role="tab"
                 aria-selected={active}
-                onClick={() => setFilter(f)}
+                onClick={() => {
+                  setFilter(f);
+                  setPage(1);
+                }}
                 className={`rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
                   active
                     ? "bg-(--color-forest) text-white"
@@ -49,7 +65,7 @@ export function JournalGrid({ posts, featuredSlug }: { posts: JournalPost[]; fea
       </div>
 
       <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {visible.map((post) => (
+        {pageItems.map((post) => (
           <Link
             key={post.slug}
             href={`/blog/${post.slug}`}
@@ -79,6 +95,8 @@ export function JournalGrid({ posts, featuredSlug }: { posts: JournalPost[]; fea
           </Link>
         ))}
       </div>
+
+      <Pagination page={current} totalPages={totalPages} onChange={goTo} className="mt-12" />
 
       {visible.length === 0 && (
         <p className="mt-10 text-center text-sm text-(--color-forest)/60">No stories in this category yet.</p>
