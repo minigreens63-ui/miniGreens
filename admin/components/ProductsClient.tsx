@@ -394,22 +394,18 @@ export default function ProductsClient({
             </div>
 
             <div className="px-6 py-5 space-y-6">
-              <div className="grid grid-cols-2 gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3">
-                {([["SKU", selected.sku], ["GTIN (barcode)", selected.gtin]] as const).map(([label, value]) => (
-                  <div key={label}>
-                    <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">{label}</p>
-                    <button
-                      type="button"
-                      disabled={!value}
-                      onClick={() => value && navigator.clipboard.writeText(value)}
-                      title={value ? "Click to copy" : "Assigned once the GS1 prefix is set"}
-                      className="mt-1 font-mono text-sm text-slate-700 disabled:text-slate-400"
-                    >
-                      {value ?? "Pending"}
-                    </button>
-                  </div>
-                ))}
-                <p className="col-span-2 text-[11px] text-slate-400">Permanent codes. They are generated automatically and cannot be edited.</p>
+              <div className="rounded-xl border border-slate-200 bg-slate-50 p-3">
+                <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">SKU</p>
+                <button
+                  type="button"
+                  disabled={!selected.sku}
+                  onClick={() => selected.sku && navigator.clipboard.writeText(selected.sku)}
+                  title="Click to copy"
+                  className="mt-1 font-mono text-sm text-slate-700 disabled:text-slate-400"
+                >
+                  {selected.sku ?? "—"}
+                </button>
+                <p className="mt-2 text-[11px] text-slate-400">Permanent code. It is generated automatically and cannot be edited.</p>
               </div>
               <div>
                 <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Name</label>
@@ -685,6 +681,9 @@ export default function ProductsClient({
                     </div>
                   )}
                 </div>
+                <p className="text-[11px] text-slate-400">
+                  The SKU is generated automatically when you create the product, and appears in the product list and its details.
+                </p>
                 <button
                   disabled={isPending || isUploading || !form.name.trim() || !form.slug.trim() || !form.price}
                   onClick={handleCreate}
