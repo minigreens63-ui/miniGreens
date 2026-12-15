@@ -1,6 +1,9 @@
 import { SEO_JOURNAL_POSTS } from "./journal-seo-posts";
+import { TEA_INGREDIENT_POSTS } from "./journal-tea-ingredients";
+import { TEA_GUIDE_POSTS } from "./journal-tea-guides";
+import { TEA_BAG_POSTS } from "./journal-tea-bags";
 
-export type JournalCategory = "Nutrition" | "Kitchen" | "Farm";
+export type JournalCategory = "Ingredients" | "Wellness" | "Brewing" | "Tea Guide" | "Farm";
 
 export type JournalBlock =
   | { type: "p"; text: string }
@@ -17,9 +20,13 @@ export type JournalPost = {
   image: string;
   imageAlt: string;
   body: JournalBlock[];
+  /** Target search phrases; used for meta keywords and Article JSON-LD. */
+  keywords?: string[];
+  /** Shop product slugs (see journal-products.ts) shown as "Blends mentioned" links. */
+  products?: string[];
 };
 
-export const JOURNAL_CATEGORIES: JournalCategory[] = ["Nutrition", "Kitchen", "Farm"];
+export const JOURNAL_CATEGORIES: JournalCategory[] = ["Ingredients", "Wellness", "Brewing", "Tea Guide", "Farm"];
 
 // Newest first; the first post is featured at the top of the journal page.
 const BRAND_POSTS: JournalPost[] = [
@@ -30,9 +37,11 @@ const BRAND_POSTS: JournalPost[] = [
     readTime: "4 min read",
     category: "Farm",
     excerpt:
-      "B2Greens started with a personal search for real, fresh nutrition in a busy city. Here is how that turned into India's first microgreens brand.",
+      "B2Greens started with a personal search for real, fresh nutrition in a busy city. Here is how it grew into India's first microgreens brand, now brewing microgreen teas.",
     image: "/images/journal/broccoli-microgreens.webp",
     imageAlt: "A bowl of fresh microgreens on a sunlit counter",
+    keywords: ["microgreens brand india", "microgreen tea brand", "B2Greens story"],
+    products: ["green-detox-bag", "immunity-shield"],
     body: [
       {
         type: "p",
@@ -41,163 +50,25 @@ const BRAND_POSTS: JournalPost[] = [
       { type: "h2", text: "From a curiosity to a brand" },
       {
         type: "p",
-        text: "Two founders, Anand Lal S S and Keerthi Krishnakumar Nair, set out to make fresh microgreens part of everyday living. We began supplying across Bangalore, partnering with platforms like Organic Mandya to reach customers.",
+        text: "Two founders, Anand Lal S S and Keerthi Krishnakumar Nair, set out to make microgreens part of everyday living. We began supplying fresh trays across Bangalore, partnering with platforms like Organic Mandya to reach customers.",
+      },
+      { type: "h2", text: "Why we moved into microgreen tea" },
+      {
+        type: "p",
+        text: "Fresh microgreens are wonderful but short-lived. Turning them into tea let us bring the same plants into more kitchens: sun-dried microgreens blended with Kerala herbs and leaves like panikoorka, guava leaf and mint, in caffeine-free sachets that keep for months.",
       },
       { type: "h2", text: "What being first means to us" },
       {
         type: "p",
-        text: "We take it as a responsibility: to grow clean, cut to order, and make microgreens something every Indian kitchen can trust. Today that includes fresh trays, microgreen teas and a partner network that helps small growers reach the market.",
+        text: "We take it as a responsibility: to grow clean, work with care and make microgreens something every Indian kitchen can trust. Today that includes microgreen teas and a partner network that helps small growers reach the market.",
       },
       {
         type: "list",
         items: [
           "Grown indoors, without pesticides.",
-          "Cut fresh and delivered, never sitting in a warehouse.",
+          "Dried and blended in small batches, naturally caffeine-free.",
           "Backed by a network of partner growers working to one quality standard.",
         ],
-      },
-    ],
-  },
-  {
-    slug: "why-microgreens-beat-full-grown-vegetables",
-    title: "Why Microgreens Beat Full-Grown Vegetables",
-    date: "12 July 2026",
-    readTime: "5 min read",
-    category: "Nutrition",
-    excerpt:
-      "Broccoli microgreens can carry more sulforaphane than a mature head of broccoli. Here is what the research actually says, and what it does not.",
-    image: "/images/journal/broccoli-microgreens.webp",
-    imageAlt: "A bowl of broccoli microgreens beside a whole head of broccoli on a sunlit counter",
-    body: [
-      {
-        type: "p",
-        text: "It sounds like a marketing line until you look at the numbers: several studies out of the University of Maryland and Penn State have measured microgreens at four to forty times the concentration of key vitamins and antioxidants found in their mature-vegetable counterparts, gram for gram. Broccoli microgreens are the most studied example, and the one we get asked about most.",
-      },
-      {
-        type: "h2",
-        text: "The sulforaphane question",
-      },
-      {
-        type: "p",
-        text: "Sulforaphane is the compound behind broccoli's reputation as a cancer-fighting food, and it's produced when the enzyme myrosinase reacts with a precursor called glucoraphanin. Young broccoli plants — harvested at 7 to 10 days, before they've spent energy building stems and leaves — carry a much higher concentration of glucoraphanin per gram than a full head of broccoli ever will. That's not a growing trick; it's just where the plant puts its resources early on.",
-      },
-      {
-        type: "p",
-        text: "The same pattern shows up elsewhere. Red cabbage microgreens test higher in vitamin C and anthocyanins than mature red cabbage. Cilantro microgreens carry more beta-carotene. It isn't universal — some nutrients still concentrate as a plant matures — but for the crops we grow, the young stage consistently wins on density.",
-      },
-      {
-        type: "h2",
-        text: "Why this matters for how you eat",
-      },
-      {
-        type: "p",
-        text: "Nobody eats a kilogram of broccoli in one sitting, but a tablespoon of microgreens folded into eggs, a sandwich, or a bowl of dal is an easy daily habit. Because the density is so much higher, a small, consistent amount does real work — which is the whole idea behind growing them the way we do: cut to order, delivered within a day, so the nutrients you're reading about are still mostly intact by the time they reach your kitchen.",
-      },
-      {
-        type: "p",
-        text: "We're not claiming microgreens replace vegetables — fibre, volume, and variety still matter, and a diet of garnish-sized portions isn't a diet. But as a concentrated, low-effort addition to what you're already eating, the research backs up the hype.",
-      },
-    ],
-  },
-  {
-    slug: "keeping-your-greens-alive-for-a-week",
-    title: "Keeping Your Greens Alive For A Week",
-    date: "28 June 2026",
-    readTime: "4 min read",
-    category: "Kitchen",
-    excerpt:
-      "Most people lose their greens to condensation, not time. A paper towel and the right shelf in your fridge will get you three extra days.",
-    image: "/images/journal/keep-fresh.webp",
-    imageAlt: "A glass container of fresh microgreens on a folded paper towel on a fridge shelf",
-    body: [
-      {
-        type: "p",
-        text: "The most common message we get from customers is some version of \"my greens went slimy in two days.\" It's almost never the greens' fault — it's condensation. Microgreens are mostly water and very thin-walled, so any trapped moisture against the leaf turns into rot within hours.",
-      },
-      {
-        type: "h2",
-        text: "The paper towel fix",
-      },
-      {
-        type: "p",
-        text: "Line the container your greens arrive in — or a fresh airtight box — with a dry paper towel before you put the greens back in, and lay a second sheet loosely over the top. The towel pulls ambient moisture away from the leaves instead of letting it sit against them. Swap the towel once if it feels damp after day two or three; that's normal and means it's doing its job.",
-      },
-      {
-        type: "h2",
-        text: "Where they go in the fridge",
-      },
-      {
-        type: "list",
-        items: [
-          "Middle shelf, not the door — door shelves swing through temperature every time it opens.",
-          "Away from fruit — apples, bananas, and tomatoes release ethylene gas, which speeds up wilting in leafy greens.",
-          "Not touching the back wall — that's usually the coldest point and can lightly freeze the leaf edges.",
-        ],
-      },
-      {
-        type: "p",
-        text: "Don't wash before storing. Water on the leaf surface before it's needed is exactly the condensation problem you're trying to avoid — rinse only the portion you're about to eat, right before you eat it.",
-      },
-      {
-        type: "p",
-        text: "Done this way, most of our varieties hold well past a week. Pea shoots and sunflower shoots are the most forgiving; radish and mustard microgreens are more delicate and are best used within four to five days regardless of storage.",
-      },
-    ],
-  },
-  {
-    slug: "five-ways-we-use-pea-shoots-at-home",
-    title: "Five Ways We Use Pea Shoots At Home",
-    date: "14 June 2026",
-    readTime: "6 min read",
-    category: "Kitchen",
-    excerpt:
-      "Beyond the salad bowl: folded into an omelette, wilted through hot dal, blitzed into a pesto that keeps for a fortnight.",
-    image: "/images/journal/pea-shoots.webp",
-    imageAlt: "A golden omelette topped with fresh pea shoots on a cream plate",
-    body: [
-      {
-        type: "p",
-        text: "Pea shoots are the one microgreen in the house that never makes it to a salad bowl intact — they get used up before that. They have a mild, sweet, distinctly pea-like flavour and enough structure to survive a bit of heat, which makes them more versatile than most microgreens. Here's what's actually in rotation in our kitchen.",
-      },
-      {
-        type: "h2",
-        text: "1. Folded into an omelette, off the heat",
-      },
-      {
-        type: "p",
-        text: "Fold a handful into eggs in the last ten seconds, once the pan is off the flame. Residual heat wilts them just enough without cooking the crunch out entirely.",
-      },
-      {
-        type: "h2",
-        text: "2. Wilted through hot dal or curry",
-      },
-      {
-        type: "p",
-        text: "Stir a fistful into any dal, sabzi, or curry right before serving. The heat of the dish is enough to soften them in under a minute — treat them the way you'd treat spinach, minus the actual cooking time.",
-      },
-      {
-        type: "h2",
-        text: "3. Blitzed into a pesto",
-      },
-      {
-        type: "p",
-        text: "Pea shoots, a garlic clove, lemon juice, olive oil, and whatever nuts are in the pantry (we use cashews) blend into a pesto that's noticeably sweeter than basil pesto. It keeps in the fridge under a layer of oil for about two weeks — longer than the fresh shoots would on their own.",
-      },
-      {
-        type: "h2",
-        text: "4. On toast, under a fried egg",
-      },
-      {
-        type: "p",
-        text: "A thick layer of pea shoots on buttered toast, topped with a fried egg and flaky salt. Fifteen minutes, feels like more effort than it is.",
-      },
-      {
-        type: "h2",
-        text: "5. Blended straight into a smoothie",
-      },
-      {
-        type: "p",
-        text: "A small handful disappears into a banana-and-yogurt smoothie with no detectable flavour change but a noticeable colour one. Good option on the mornings you're not cooking anything at all.",
       },
     ],
   },
@@ -211,6 +82,8 @@ const BRAND_POSTS: JournalPost[] = [
       "Reusable trays, a closed-loop water system and the parts of our small farm we are still working to improve. An honest look at sustainability.",
     image: "/images/home/farm-hands.webp",
     imageAlt: "Hands holding a freshly harvested clump of pea shoots in the greenhouse",
+    keywords: ["sustainable farm bangalore", "plastic free tea packaging"],
+    products: [],
     body: [
       {
         type: "p",
@@ -223,9 +96,9 @@ const BRAND_POSTS: JournalPost[] = [
       {
         type: "list",
         items: [
-          "Reusable trays — every tray we harvest from goes back into the wash-and-reseed cycle rather than the bin; we're not buying new plastic trays for each grow cycle.",
+          "Reusable trays: every tray we harvest from goes back into the wash-and-reseed cycle rather than the bin; we're not buying new plastic trays for each grow cycle.",
           "A closed-loop water system that recirculates irrigation runoff instead of sending it to drain, cutting our fresh-water draw substantially versus open-tray growing.",
-          "Plastic-free delivery packaging — kraft boxes and compostable liners instead of clamshells.",
+          "Plastic-free packaging for our teas and deliveries, with kraft boxes and compostable liners instead of clamshells.",
           "Growing indoors under LEDs means no pesticides; there's no outdoor pest pressure to manage in the first place.",
         ],
       },
@@ -235,7 +108,7 @@ const BRAND_POSTS: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Our growing medium is still a coco-coir blend that we don't yet have a take-back or composting loop for at customer scale — it goes to municipal green waste, not back into our own system. We're testing reusable growing mats that would close that loop, but haven't found one that holds moisture consistently enough to switch over yet.",
+        text: "Our growing medium is still a coco-coir blend that we don't yet have a take-back or composting loop for at customer scale; it goes to municipal green waste, not back into our own system. We're testing reusable growing mats that would close that loop, but haven't found one that holds moisture consistently enough to switch over yet.",
       },
       {
         type: "p",
@@ -249,30 +122,32 @@ const BRAND_POSTS: JournalPost[] = [
   },
   {
     slug: "the-case-for-eating-seasonally-indoors",
-    title: "The Case For Eating Seasonally, Indoors",
+    title: "The Case For Growing Seasonally, Indoors",
     date: "16 May 2026",
     readTime: "5 min read",
     category: "Farm",
     excerpt:
-      "Growing indoors under lights does not mean ignoring the seasons. See how our indoor farm in Bangalore plans what to grow and when.",
+      "Growing indoors under lights does not mean ignoring the seasons. See how our indoor farm in Bangalore plans what to grow, and which blends that shapes.",
     image: "/images/journal/grow-room.webp",
     imageAlt: "Shelves of microgreen trays under soft grow lights in a bright indoor grow room",
+    keywords: ["indoor farm bangalore", "seasonal herbal tea"],
+    products: ["winter-wellness", "ginger-mint-chill"],
     body: [
       {
         type: "p",
-        text: "Growing indoors under LEDs means we can technically run any crop, any day of the year — the room doesn't know it's monsoon outside. It would be easy to treat that as license to ignore seasonality altogether. We don't, and here's why.",
+        text: "Growing indoors under LEDs means we can technically run any crop, any day of the year; the room doesn't know it's monsoon outside. It would be easy to treat that as license to ignore seasonality altogether. We don't, and here's why.",
       },
       {
         type: "p",
-        text: "Even with controlled light and temperature, seed quality, humidity swings, and ambient temperature in the growing room still shift with the seasons outside — Bangalore's summer heat and winter dip both affect germination speed and how trays need to be managed, even indoors. Crops that are more sensitive to humidity, like sunflower shoots, are more reliable for us from October through February. Radish and mustard, which want a bit more warmth to germinate evenly, run better April through June.",
+        text: "Even with controlled light and temperature, seed quality, humidity swings, and ambient temperature in the growing room still shift with the seasons outside. Bangalore's summer heat and winter dip both affect germination speed and how trays need to be managed, even indoors. Crops that are more sensitive to humidity, like sunflower shoots, are more reliable for us from October through February. Radish and mustard, which want a bit more warmth to germinate evenly, run better April through June.",
       },
       {
         type: "h2",
-        text: "What this means for what's in your box",
+        text: "What this means for your cup",
       },
       {
         type: "p",
-        text: "Our catalogue rotates a little across the year — not because the room can't grow something in the \"wrong\" season, but because we'd rather send you a crop grown in its better conditions than force a weaker batch onto the schedule to keep the catalogue static. If a variety looks different or is temporarily unavailable, that's usually why.",
+        text: "The microgreens that go into our teas follow the same rhythm, and so does how people drink tea: warming, spiced blends in the cooler months, cooling mint and hibiscus blends when it is hot. If a blend is temporarily unavailable, it is usually because we would rather wait for a good batch than force a weaker one onto the schedule.",
       },
       {
         type: "p",
@@ -287,9 +162,11 @@ const BRAND_POSTS: JournalPost[] = [
     readTime: "3 min read",
     category: "Farm",
     excerpt:
-      "Meet the six-person team behind your weekly microgreens box: a 4am harvest, one growing room and hands that cut every tray to order.",
+      "Meet the six-person team behind B2Greens: a 4am harvest, one growing room and hands that cut, dry and pack every batch with care.",
     image: "/images/story/step-03-box.webp",
     imageAlt: "A B2Greens delivery box packed with fresh microgreen trays",
+    keywords: ["B2Greens team", "microgreens farm bangalore"],
+    products: [],
     body: [
       {
         type: "p",
@@ -297,21 +174,28 @@ const BRAND_POSTS: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The day starts around 4am with harvest — trays are cut to order, not pulled from cold storage, which is the reason \"harvested this morning\" on our packaging isn't a slogan. By the time most of Bangalore is waking up, that morning's harvest is already washed, weighed, and boxed.",
+        text: "The day starts around 4am with harvest. Trays are cut to order, not pulled from cold storage, and the greens that go into our teas are cut, dried and blended in small batches. By the time most of Bangalore is waking up, that morning's harvest is already washed, weighed, and on its way to the dryer or the delivery crate.",
       },
       {
         type: "p",
-        text: "Six people currently run the growing room day to day: seeding, tray rotation, harvest, wash, pack, and quality checks each have an owner, though on a small team everyone covers more than one station most days. It's hands-on work — there's no automated harvesting line here, just people who've done this long enough to cut a tray cleanly in a few seconds.",
+        text: "Six people currently run the growing room day to day: seeding, tray rotation, harvest, drying, blending, packing and quality checks each have an owner, though on a small team everyone covers more than one station most days. It's hands-on work: there's no automated harvesting line here, just people who've done this long enough to cut a tray cleanly in a few seconds.",
       },
       {
         type: "p",
-        text: "We'll keep introducing people properly in future posts — for now, the short version is: it's not a big operation, it's a careful one, and the 4am start is real.",
+        text: "We'll keep introducing people properly in future posts. For now, the short version is: it's not a big operation, it's a careful one, and the 4am start is real.",
       },
     ],
   },
 ];
 
-export const JOURNAL_POSTS: JournalPost[] = [BRAND_POSTS[0], ...SEO_JOURNAL_POSTS, ...BRAND_POSTS.slice(1)];
+export const JOURNAL_POSTS: JournalPost[] = [
+  BRAND_POSTS[0],
+  ...TEA_INGREDIENT_POSTS,
+  ...TEA_BAG_POSTS,
+  ...TEA_GUIDE_POSTS,
+  ...SEO_JOURNAL_POSTS,
+  ...BRAND_POSTS.slice(1),
+];
 
 export function getJournalPost(slug: string) {
   return JOURNAL_POSTS.find((post) => post.slug === slug) ?? null;

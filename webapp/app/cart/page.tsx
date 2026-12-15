@@ -7,8 +7,7 @@ import { useRouter } from "next/navigation";
 import { Leaf, Minus, Plus, Trash } from "@phosphor-icons/react";
 import { useCartStore, cartSubtotal } from "@/store/useCartStore";
 import { displayName } from "@/lib/productCopy";
-
-const DELIVERY_FEE = 35.49;
+import { deliveryFeeFor } from "@/lib/delivery";
 
 export default function CartPage() {
   const router = useRouter();
@@ -17,7 +16,8 @@ export default function CartPage() {
   const removeItem = useCartStore((s) => s.removeItem);
 
   const subtotal = cartSubtotal(items);
-  const total = items.length > 0 ? subtotal + DELIVERY_FEE : 0;
+  const deliveryFee = deliveryFeeFor(subtotal);
+  const total = items.length > 0 ? subtotal + deliveryFee : 0;
 
   return (
     <div>
@@ -110,7 +110,7 @@ export default function CartPage() {
                 </div>
                 <div className="flex justify-between text-(--color-forest)/70">
                   <dt>Delivery</dt>
-                  <dd>₹{DELIVERY_FEE.toFixed(2)}</dd>
+                  <dd>{deliveryFee === 0 ? "Free" : `₹${deliveryFee.toFixed(2)}`}</dd>
                 </div>
                 <div className="flex justify-between border-t border-black/[0.07] pt-3 text-base font-semibold text-(--color-forest)">
                   <dt>Total</dt>

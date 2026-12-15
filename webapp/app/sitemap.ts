@@ -58,7 +58,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     url: `${SITE_URL}/blog/${post.slug}`,
     lastModified: toIsoDate(post.date),
     changeFrequency: "monthly",
-    priority: 0.6,
+    priority: 0.7,
+    images: [absoluteUrl(post.image)],
   }));
 
   return [...staticEntries, ...productEntries, ...blogEntries];

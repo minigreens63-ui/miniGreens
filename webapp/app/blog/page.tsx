@@ -8,16 +8,16 @@ import { JournalGrid } from "@/components/journal/JournalGrid";
 import { ScriptNote } from "@/components/home/ScriptNote";
 
 export const metadata: Metadata = {
-  title: `The Journal: Microgreens Guides & Farm Stories | ${SITE_NAME}`,
+  title: `The Journal: Microgreen Tea & Herbal Tea Guides | ${SITE_NAME}`,
   description:
-    "Practical guides on microgreens nutrition, storage and recipes, plus stories from our indoor farm in Bangalore.",
+    "Guides to microgreen tea and herbal tea: ingredients like panikoorka and guava leaf, brewing, safety and buying tips, plus stories from our Bangalore farm.",
   alternates: { canonical: "/blog" },
   openGraph: {
     type: "website",
     siteName: SITE_NAME,
-    title: `The Journal: Microgreens Guides & Farm Stories | ${SITE_NAME}`,
+    title: `The Journal: Microgreen Tea & Herbal Tea Guides | ${SITE_NAME}`,
     description:
-      "Practical guides on microgreens nutrition, storage and recipes, plus stories from our indoor farm in Bangalore.",
+      "Guides to microgreen tea and herbal tea: ingredients like panikoorka and guava leaf, brewing, safety and buying tips, plus stories from our Bangalore farm.",
     url: "/blog",
     images: [{ url: JOURNAL_POSTS[0].image, alt: JOURNAL_POSTS[0].imageAlt }],
   },
@@ -25,8 +25,8 @@ export const metadata: Metadata = {
 };
 
 const THEMES = [
-  { Icon: Flask, title: "Nutrition", note: "What the research says" },
-  { Icon: BookOpenText, title: "Kitchen", note: "Recipes & storage tips" },
+  { Icon: Flask, title: "Ingredients & Wellness", note: "Leaves, herbs and what the research says" },
+  { Icon: BookOpenText, title: "Brewing & Tea Guides", note: "Recipes, storage and buying tips" },
   { Icon: Plant, title: "Farm", note: "Life in the growing room" },
 ];
 
@@ -51,8 +51,8 @@ export default function BlogPage() {
             Growing Room
           </h1>
           <p className="mt-5 max-w-lg text-[15px] leading-relaxed text-(--color-forest)/75">
-            Recipes, research, and the occasional honest account of what went wrong in the
-            greenhouse this month.
+            Guides to microgreen tea and the leaves and herbs we blend it with, plus the
+            occasional honest account of what went wrong in the greenhouse this month.
           </p>
         </div>
       </section>
@@ -128,7 +128,7 @@ export default function BlogPage() {
               Taste What We Write About.
             </h2>
             <p className="mt-3 max-w-md text-sm text-white/75">
-              Fresh microgreens and microgreen teas, harvested the morning they reach you.
+              Caffeine-free microgreen teas, blended from greens we grow ourselves in Bangalore.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
@@ -136,7 +136,7 @@ export default function BlogPage() {
               href="/shop"
               className="inline-flex items-center gap-2 rounded-full bg-(--color-sun) px-6 py-3 text-sm font-semibold text-(--color-forest) transition-colors hover:bg-(--color-sun-dark)"
             >
-              Shop Greens
+              Shop Microgreen Teas
               <ArrowRight size={15} weight="bold" />
             </Link>
             <Link

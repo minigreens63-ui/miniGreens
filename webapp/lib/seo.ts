@@ -1,4 +1,5 @@
 import { SITE_URL } from "@/lib/site";
+import { FREE_DELIVERY_THRESHOLD, DELIVERY_FEE } from "@/lib/delivery";
 
 /** Make a site-relative path absolute; leave already-absolute URLs (e.g. Supabase storage) alone. */
 export function absoluteUrl(pathOrUrl: string): string {
@@ -27,8 +28,7 @@ export function stockState(opts: { available: boolean; stock: number | null | un
   return (opts.stock ?? 0) > 0 ? "InStock" : "PreOrder";
 }
 
-export const FREE_DELIVERY_THRESHOLD = 499;
-export const DELIVERY_FEE = 35;
+export { FREE_DELIVERY_THRESHOLD, DELIVERY_FEE };
 
 /** Shipping details for the Offer, mirroring /shipping-policy. */
 export function shippingDetailsJsonLd(price: number) {

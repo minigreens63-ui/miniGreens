@@ -8,8 +8,9 @@ import { usePathname } from "next/navigation";
 import { Leaf, Minus, Plus, Trash, X, Truck } from "@phosphor-icons/react";
 import { useCartStore, cartSubtotal } from "@/store/useCartStore";
 import { displayName } from "@/lib/productCopy";
+import { FREE_DELIVERY_THRESHOLD } from "@/lib/delivery";
 
-export const FREE_DELIVERY_THRESHOLD = 499;
+export { FREE_DELIVERY_THRESHOLD };
 
 export function CartDrawer() {
   const pathname = usePathname();

@@ -1,38 +1,36 @@
-# Blog SEO plan — 2026-09-29
+# Blog SEO plan v2: microgreen tea (2026-12-14)
 
-Method: ~720 Google autocomplete queries (India locale) scraped with Scrapling from 24 microgreens/tea seeds (`/tmp/kw/sug.json`, not committed). No volume data (Semrush unpaid), so ranking is by suggestion frequency, buyer intent and fit with what Mini Greens sells (microgreens, tea blends, juices/smoothies, Bangalore delivery, partner programme).
+Positioning: B2Greens sells **caffeine-free microgreen tea blends** (microgreens + Kerala herbs/leaves), delivered within ~25 km of the Bangalore farm. The journal used to target raw-microgreens queries the shop no longer sells; it now targets tea.
 
-Existing 7 posts are brand/story pieces. None targets a search query except partly "keeping greens alive" (storage). The posts below are the missing search-driven ones.
+## Method
+- 374 Google autocomplete queries (India locale) scraped with Scrapling from ~60 tea seeds plus a-z expansion on 12 core seeds: 2,443 unique suggestions (raw data in the session scratchpad, not committed). No volume data (Semrush unpaid), so ranking is by suggestion frequency, intent and product fit.
+- Facts checked against NIH/PubMed, WebMD, Drugs.com, NHS-type guidance and the 2019 McGill microplastics study. Health copy is "traditionally / may", never cure claims, and every health post carries a "check with your doctor" line.
 
-## Priority 1 — high demand, direct product fit
-| # | Slug | Target keyword | Category |
-|---|------|----------------|----------|
-| 1 | how-to-grow-microgreens-at-home-in-india | how to grow microgreens at home (in india / without soil) | Kitchen |
-| 2 | best-microgreens-and-their-benefits | best microgreens benefits | Nutrition |
-| 3 | buy-microgreens-in-bangalore | buy microgreens bangalore / microgreens price | Farm |
-| 4 | broccoli-microgreens-benefits-nutrition-recipes | broccoli microgreens benefits / nutrition / price | Nutrition |
-| 5 | microgreens-vs-sprouts | broccoli microgreens vs sprouts | Nutrition |
-| 6 | do-microgreens-have-protein | do microgreens have protein (sunflower, pea) | Nutrition |
-| 7 | microgreens-for-weight-loss | are microgreens good for weight loss / how to eat | Nutrition |
+## Keyword clusters -> posts
+| Cluster | Evidence in suggestions | Post(s) |
+|---|---|---|
+| Microgreen tea (the brand term) | "microgreen tea", "green tea microgreens", broccoli/sunflower/arugula tea | microgreen-tea-benefits-when-to-drink (pillar), can-you-make-tea-from-microgreens, best-microgreens-for-tea, broccoli-/sunflower-/arugula-microgreen-tea |
+| Kerala herbs (low competition, brand-owned) | panikoorka (benefits, in english, uses), sarvasugandhi (uses, leaf), indian borage tea | panikoorka-benefits-and-uses, sarvasugandhi-leaf-tea-benefits, kerala-herbal-tea-traditions |
+| Leaf teas | guava leaf tea (benefits, side effects, price), lemon leaf tea, bay leaf tea, mint tea, tulsi tea, moringa tea | one post each |
+| Comparison | herbal tea vs green tea (many variants) | herbal-tea-vs-green-tea |
+| Safety / side effects | herbal tea side effects, pregnancy safe/avoid, "tea for kids" | herbal-tea-side-effects-and-safety, herbal-tea-during-pregnancy, herbal-tea-for-kids |
+| Use-case intent | tea for immunity/cold & cough, stress/sleep, weight loss, digestion, after meal, empty stomach, caffeine free | herbal-tea-for-cold-and-cough, -for-stress-and-sleep, -for-weight-loss, best-time-to-drink-herbal-tea, caffeine-free-tea-india |
+| How-to | how to brew/make herbal tea, recipes, kadha | how-to-brew-herbal-tea, herbal-tea-recipes-hot-iced-and-masala, how-to-store-herbal-tea |
+| Tea bags / sachets | tea bags online india, tea sachets vs loose leaf, tea sachets microplastics, herbal tea bags india | microgreen-tea-bags, tea-bags-vs-loose-leaf-tea, are-tea-bags-plastic, herbal-tea-bags-online-india |
+| Commercial / local | best herbal tea in india, herbal tea bangalore, tea gift set india, corporate gift, tea subscription | how-to-choose-best-herbal-tea-in-india, buy-herbal-tea-in-bangalore, herbal-tea-gift-box-india |
 
-## Priority 2 — long-tail and tea line
-| # | Slug | Target keyword | Category |
-|---|------|----------------|----------|
-| 8 | best-microgreens-recipes-salads-smoothies | best recipes with microgreens / microgreens smoothie | Kitchen |
-| 9 | microgreens-for-diabetes | best microgreens for diabetes | Nutrition |
-| 10 | microgreen-tea-benefits-when-to-drink | detox tea / green tea benefits, when to drink | Nutrition |
-| 11 | microgreens-side-effects-and-safety | microgreens side effects (pregnancy, kids) | Nutrition |
-| 12 | how-to-store-microgreens | how to store microgreens (rewrite/merge with "keeping-your-greens-alive-for-a-week") | Kitchen |
+## SEO levers implemented
+1. 35 tea posts (every old raw-microgreens post re-angled; 16 retired URLs 301 to their tea replacement in `next.config.ts`).
+2. Question-style H2s that mirror autocomplete phrasing, direct answer in the first paragraph (featured-snippet shape).
+3. Entity coverage: botanical names + English/Malayalam/Hindi/Tamil names for panikoorka and sarvasugandhi.
+4. "Blends mentioned" block on each post: internal links to real `/shop/<slug>` products (post -> product link equity + conversion).
+5. Contextual internal links (`lib/journal-links.tsx`): ingredient posts, brewing posts, shipping policy, shop, subscriptions; max 8 per post.
+6. Per-post `keywords` in meta + Article JSON-LD (`keywords`, `about`); sitemap now includes the hero image per post, priority 0.7.
+7. Journal index retitled to "Microgreen Tea & Herbal Tea Guides", new categories (Ingredients, Wellness, Brewing, Tea Guide, Farm).
+8. Trust/E-E-A-T: honest "what research does and doesn't show" sections, doctor caveats, no fabricated prices or delivery claims.
 
-## Priority 3 — partner/B2B and niche
-| # | Slug | Target keyword | Category |
-|---|------|----------------|----------|
-| 13 | how-to-start-a-microgreens-business-in-india | how to grow microgreens business / how much can you make | Farm |
-| 14 | sunflower-and-pea-shoots-benefits | sunflower microgreens benefits/protein | Nutrition |
-| 15 | microgreens-for-kids | growing/eating microgreens with kids | Kitchen |
-
-## Notes
-- Each post needs: unique title (<60 chars), 150-char excerpt, 700-1200 words, one h2 per sub-question (matches autocomplete phrasing), internal links to relevant `/shop/<slug>` products, and a 16:9 hero image with descriptive alt text.
-- Avoid unverifiable health claims (cancer, diabetes cure). Frame as "may support", cite general nutrition facts only.
-- Add each post to `lib/journal.ts` (sitemap and article JSON-LD pick it up automatically).
-- Images: `public/images/journal/<slug>.png`, generated with Kling `kling-image-v3_0`, 16:9.
+## Not done (needs you)
+- Hero images: prompts in `BLOG_IMAGE_PROMPTS.md`; placeholders are live until replaced.
+- Off-page: Google Business Profile (Bangalore), Pinterest pins from the vertical image exports, backlinks (food/Kerala blogs, Bangalore directories), reviews on product pages.
+- Product pages: add a "read about the ingredients" link row pointing at the ingredient posts (strong internal-link win, small code change).
+- Measure: connect Search Console, then check impressions per post after ~4 weeks and double down on what ranks.

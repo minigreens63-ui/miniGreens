@@ -1,0 +1,150 @@
+import type { JournalBlock, JournalPost } from "./journal";
+
+const p = (text: string): JournalBlock => ({ type: "p", text });
+const h = (text: string): JournalBlock => ({ type: "h2", text });
+const l = (...items: string[]): JournalBlock => ({ type: "list", items });
+const img = (slug: string) => `/images/journal/${slug}.webp`;
+
+// Tea bag / sachet cluster: targets "tea bags online india", "tea sachets vs loose leaf",
+// "tea bags microplastics", "microgreen tea bags". Packaging claims stay limited to what the
+// shop states (10 sachets a box, plastic-free packaging); we never state the bag material here.
+export const TEA_BAG_POSTS: JournalPost[] = [
+  {
+    slug: "microgreen-tea-bags",
+    title: "Microgreen Tea Bags: What's Inside And How To Use",
+    date: "14 December 2026",
+    readTime: "5 min read",
+    category: "Tea Guide",
+    excerpt:
+      "What is inside a microgreen tea bag, how it differs from a regular tea bag, how many to use and how to get the most flavour from one sachet.",
+    image: img("microgreen-tea-bags"),
+    imageAlt: "A tea sachet being lifted from a glass cup of pale green microgreen tea with a small bowl of dried microgreens beside it",
+    keywords: ["microgreen tea bags", "microgreens tea bags", "tea sachets", "herbal tea bags"],
+    products: ["green-detox-bag", "daily-green-nutrition", "immunity-shield"],
+    body: [
+      p("A microgreen tea bag is a single-serve sachet filled with a blend of dried microgreens and herbs, made to be steeped in hot water. There is no tea leaf inside, so there is no caffeine. If you are used to masala chai or green tea bags, here is what is different."),
+      h("What is inside a microgreen tea bag?"),
+      p("Dried microgreens such as broccoli, sunflower, arugula or pea shoots, blended with herbs and leaves like mint, guava leaf, lemon leaf, tulsi or panikoorka. Our boxes list every ingredient on the product page, for example Green Detox (broccoli and arugula microgreens with mint and coriander)."),
+      h("How is it different from a regular tea bag?"),
+      l(
+        "No Camellia sinensis, so no caffeine and no tannin bitterness.",
+        "Pale green to golden colour, mild and herbal rather than dark and strong.",
+        "It can be steeped a little longer without turning harsh.",
+        "You usually do not add milk or sugar, though lemon or honey works.",
+      ),
+      h("How many microgreen tea bags a day?"),
+      p("Up to about three cups a day is a sensible habit for most healthy adults, one sachet per cup. Herbs such as guava leaf, tulsi and moringa can interact with some medicines, so more is not better."),
+      h("How to use one sachet well"),
+      l(
+        "Place one sachet in a cup and pour over about 250 ml of freshly boiled water.",
+        "Cover the cup so the aroma stays in the drink.",
+        "Steep for 3 to 4 minutes, then lift out the sachet without wringing it hard.",
+        "Re-steep once if you like a lighter second cup.",
+      ),
+      h("What a 10-sachet box gives you"),
+      p("Ten cups, enough for about a week and a half of one cup a day. If you drink tea daily, a subscription keeps the box coming. For brewing tips, see how to brew herbal tea, and for keeping sachets fresh, how to store herbal tea."),
+      p("This article is general information, not medical advice. If you are pregnant, breastfeeding or on regular medication, check any new herbal tea with your doctor first."),
+    ],
+  },
+  {
+    slug: "tea-bags-vs-loose-leaf-tea",
+    title: "Tea Bags Vs Loose Leaf Tea: Which Is Better?",
+    date: "13 December 2026",
+    readTime: "5 min read",
+    category: "Tea Guide",
+    excerpt:
+      "Tea sachets or loose leaf? How they differ in flavour, convenience, cost and waste, and which suits herbal and microgreen teas best.",
+    image: img("tea-bags-vs-loose-leaf-tea"),
+    imageAlt: "A tea sachet and a small pile of loose dried herbs and microgreens side by side on a wooden table",
+    keywords: ["tea sachets vs loose leaf", "tea bags vs loose leaf", "tea sachets vs bags"],
+    products: ["green-detox-bag", "ginger-mint-chill"],
+    body: [
+      p("Tea people love to argue about this. For herbal and microgreen teas, the honest answer depends on what you value: convenience or the last 10 per cent of flavour."),
+      h("Flavour"),
+      p("Loose leaf has more room to open up in the water, which can give a rounder, fuller cup. A good tea bag with well-cut herbs gets most of the way there. With herbal blends, how finely the herbs are cut matters more than the format."),
+      h("Convenience"),
+      p("A sachet wins easily. No strainer, no measuring, no cleaning wet leaves, and it works at the office, while travelling or in a hostel kitchen. That consistency is why most people drink tea from bags every day."),
+      h("Cost"),
+      p("Loose leaf can be cheaper per cup if you buy in bulk, but you need the equipment and the habit. Divide the box price by the number of sachets to compare fairly."),
+      h("Freshness and storage"),
+      p("Both lose aroma over months. Sachets in a sealed box are protected from air and handling, while loose leaf in an open tin goes flat faster. Either way, keep it airtight, dry and out of sunlight. See how to store herbal tea."),
+      h("Waste and materials"),
+      p("This is where bags can lose. Some bags contain plastic, and extra wrappers add waste. Loose leaf with a metal infuser has the least packaging. If you choose bags, ask what the bag and the seal are made of. We cover that in are tea bags plastic."),
+      h("Which should you pick?"),
+      l(
+        "Choose sachets for daily convenience, travel and office use.",
+        "Choose loose leaf if you like experimenting and have a good infuser.",
+        "Choose a brand that names every ingredient and is open about packaging, whichever format you pick.",
+      ),
+    ],
+  },
+  {
+    slug: "are-tea-bags-plastic",
+    title: "Are Tea Bags Plastic? What To Check Before You Buy",
+    date: "12 December 2026",
+    readTime: "5 min read",
+    category: "Tea Guide",
+    excerpt:
+      "Some tea bags contain plastic and can release microplastics into your cup. Which bags are the concern, which are not, and how to check a brand.",
+    image: img("are-tea-bags-plastic"),
+    imageAlt: "A close-up of a paper tea bag and a mesh tea bag side by side to compare their materials",
+    keywords: ["are tea bags plastic", "tea bags microplastics", "tea sachets microplastics", "plastic free tea bags"],
+    products: ["green-detox-bag", "immunity-shield"],
+    body: [
+      p("Many people are surprised to learn that some tea bags contain plastic. It is a fair question to ask before you pour boiling water over one every day."),
+      h("Which tea bags contain plastic?"),
+      l(
+        "Silky 'pyramid' or mesh bags are often made of nylon or PET, which are plastics.",
+        "Many ordinary paper bags are heat-sealed with a small amount of polypropylene, a plastic, to stop them coming apart.",
+        "Some 'biodegradable' bags use PLA, a plant-based plastic that usually needs industrial composting.",
+      ),
+      h("What does the research say?"),
+      p("A 2019 study from McGill University found that a single plastic tea bag steeped at brewing temperature could release billions of microplastic and nanoplastic particles into the cup. What this means for human health is not yet established, but it is reason enough to prefer bags made of other materials."),
+      h("How to check a brand"),
+      l(
+        "Look for a statement about what the bag and the seal are made of. Vague words like 'eco-friendly' are not an answer.",
+        "Prefer unbleached paper or plant-fibre bags that are stitched, stapled or sealed without plastic.",
+        "Ask the brand directly if the pack does not say. A good brand will answer.",
+        "Remember that outer packaging and the bag itself are two separate questions.",
+      ),
+      h("Other options"),
+      p("Loose leaf with a stainless steel or ceramic infuser avoids the question entirely. Cotton or muslin bags you fill yourself are another route."),
+      h("Where B2Greens stands"),
+      p("Our teas come in 10-sachet boxes with plastic-free outer packaging, and every blend lists its ingredients. If you want to know the details of the sachet material for any box, send us a message through the contact page and we will tell you."),
+    ],
+  },
+  {
+    slug: "herbal-tea-bags-online-india",
+    title: "Herbal Tea Bags Online In India: What To Check",
+    date: "11 December 2026",
+    readTime: "5 min read",
+    category: "Tea Guide",
+    excerpt:
+      "Buying herbal tea bags online in India? How to read a listing, avoid stale or mislabelled stock and get fresh microgreen tea delivered in Bangalore.",
+    image: img("herbal-tea-bags-online-india"),
+    imageAlt: "A laptop showing a tea shop page next to a box of tea sachets and a cup of herbal tea",
+    keywords: ["herbal tea bags online india", "tea bags online india", "buy herbal tea online india", "herbal tea bags india"],
+    products: ["mini-greens-signature-15", "immunity-shield", "green-detox-bag"],
+    body: [
+      p("Online listings make every herbal tea sound the same. Here is a short checklist for telling a good box from a stale or misleading one."),
+      h("1. Read the full ingredient list"),
+      p("You want named ingredients, not 'herbal blend' or 'natural flavours'. Check that the tea is caffeine-free if that matters to you, because many 'green tea' bags contain Camellia sinensis."),
+      h("2. Check freshness"),
+      p("Look for a packing or best-before date. Marketplaces can hold stock for months, which flattens the aroma of dried herbs."),
+      h("3. Count the sachets and compare price per cup"),
+      p("Divide the price by the number of bags. A box of 10 at a fair price is better than 100 stale ones."),
+      h("4. Ask what the bag is made of"),
+      p("Some bags contain plastic. See are tea bags plastic for what to look for."),
+      h("5. Look for honest claims"),
+      p("Skip teas that promise to cure disease, burn fat or detox your organs. Good sellers describe taste and tradition."),
+      h("6. Check the seller"),
+      l(
+        "A valid FSSAI licence number on the pack or page.",
+        "Clear contact details and a returns policy.",
+        "Real reviews that mention taste, not just delivery.",
+      ),
+      h("Buying microgreen tea from B2Greens"),
+      p("We sell direct from our Bangalore farm in 10-sachet boxes. Delivery is within about 25 km of the farm, six days a week, free above Rs. 499 and on every subscription. See our shipping policy for slots. If you are outside that radius, message us: we sometimes add stops where there is demand."),
+    ],
+  },
+];

@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import { JOURNAL_POSTS, getJournalPost, toIsoDate } from "@/lib/journal";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import { createLinker } from "@/lib/journal-links";
+import { JOURNAL_PRODUCTS } from "@/lib/journal-products";
 
 export function generateStaticParams() {
   return JOURNAL_POSTS.map((post) => ({ slug: post.slug }));
@@ -25,6 +26,7 @@ export async function generateMetadata({
   return {
     title: `${post.title} | ${SITE_NAME}`,
     description: post.excerpt,
+    keywords: post.keywords,
     alternates: { canonical: url },
     openGraph: {
       type: "article",
@@ -62,6 +64,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     .map((b) => (b.type === "list" ? b.items.join(" ") : b.text))
     .join(" ")
     .split(/\s+/).length;
+  const products = (post.products ?? []).filter((slug) => JOURNAL_PRODUCTS[slug]);
   const logo = { "@type": "ImageObject", url: `${SITE_URL}/images/B2Greens_logo_dark.png` };
 
   const articleJsonLd = {
@@ -73,6 +76,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     datePublished: isoDate,
     dateModified: isoDate,
     articleSection: post.category,
+    keywords: post.keywords?.join(", "),
+    about: post.keywords?.[0] ? { "@type": "Thing", name: post.keywords[0] } : undefined,
     wordCount,
     inLanguage: "en-IN",
     author: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
@@ -162,12 +167,37 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           })}
         </div>
 
+        {products.length > 0 && (
+          <aside className="mt-12 rounded-3xl bg-white p-6 shadow-[0_2px_14px_rgba(31,58,36,0.08)] sm:p-8">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-(--color-leaf)">
+              Blends mentioned
+            </p>
+            <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+              {products.map((slug) => (
+                <li key={slug}>
+                  <Link
+                    href={`/shop/${slug}`}
+                    className="group block rounded-2xl border border-(--color-forest)/10 p-4 transition-colors hover:border-(--color-forest)/40"
+                  >
+                    <span className="font-serif-display block text-lg text-(--color-forest)">
+                      {JOURNAL_PRODUCTS[slug].name}
+                    </span>
+                    <span className="mt-1 block text-xs leading-relaxed text-(--color-forest)/65">
+                      {JOURNAL_PRODUCTS[slug].note}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </aside>
+        )}
+
         <div className="mt-14 flex flex-wrap gap-3 border-t border-black/5 pt-8">
           <Link
             href="/shop"
             className="inline-flex items-center gap-2 rounded-full bg-(--color-forest) px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-(--color-forest)/90"
           >
-            Shop Greens
+            Shop Microgreen Teas
             <ArrowRight size={15} weight="bold" />
           </Link>
           <Link
